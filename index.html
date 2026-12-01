@@ -228,7 +228,7 @@ body.sheet-open{overflow:hidden}
 </div>
 <!-- ============ ☁ Supabase 실시간 공유 ============ -->
 <div class="sbfix" id="sbBd"></div>
-<section class="sheet" id="sbSheet" role="dialog" aria-modal="true" aria-labelledby="sbTitle">
+<section class="sheet" id="sbSheet" role="dialog" aria-modal="true" aria-labelledby="sbTitle" aria-hidden="true" inert>
   <div class="sheet-head">
     <div class="grab"></div>
     <div class="sheet-title-row">
@@ -729,8 +729,9 @@ function sbPanel(open){
     else if(SB.url&&SB.key)sbState('저장된 설정이 있어요 · “연결하기”를 눌러 다시 연결하세요','warn');
     else sbState('아직 연결하지 않았어요 · 이 기기에만 저장 중','');
     b.classList.add('open');s.classList.add('open');document.body.classList.add('sheet-open');
+    s.removeAttribute('inert');s.setAttribute('aria-hidden','false');
     s.querySelector('.sheet-body').scrollTop=0;
-  }else{b.classList.remove('open');s.classList.remove('open');document.body.classList.remove('sheet-open')}
+  }else{b.classList.remove('open');s.classList.remove('open');document.body.classList.remove('sheet-open');s.setAttribute('inert','');s.setAttribute('aria-hidden','true')}
 }
 $('#sbOpen').onclick=function(){sbPanel(true)};
 $('#mode').onclick=function(){sbPanel(true)};
