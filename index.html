@@ -251,6 +251,7 @@ body.sheet-open{overflow:hidden}
         <button id="sbCopyCode" type="button">공유 코드 복사</button>
         <button id="sbPasteCode" type="button">코드로 붙여넣기</button>
       </div>
+      <input class="tinput" id="sbCodeOut" readonly hidden spellcheck="false" aria-label="공유 코드" style="font:12px/1.4 monospace;margin-top:8px" onclick="this.select()">
       <div class="set-row">
         <button id="sbUpload" type="button">이 기기 데이터 업로드</button>
         <button id="sbPull" type="button">클라우드에서 새로고침</button>
@@ -695,10 +696,21 @@ function sbCopyText(t,done){
   try{navigator.clipboard.writeText(t).then(function(){done('복사됨 ✓')},function(){done('자동 복사 실패 · 직접 선택해 복사하세요')})}
   catch(e){done('자동 복사 실패 · 직접 선택해 복사하세요')}
 }
-function sbCopyCode(){
+function sbMakeCode(){
   var u=((SB.url||($('#sbUrl').value||''))||'').trim(),k=((SB.key||($('#sbKey').value||''))||'').trim();
-  if(!u||!k){sbState('URL과 anon key를 먼저 넣어 주세요','warn');return}
-  var code='WEDDING1:'+btoa(unescape(encodeURIComponent(JSON.stringify({u:u,k:k}))));
+  if(!u||!k)return '';
+  return 'WEDDING1:'+btoa(unescape(encodeURIComponent(JSON.stringify({u:u,k:k}))));
+}
+function sbShowCode(){
+  var el=$('#sbCodeOut');if(!el)return '';
+  var code=sbMakeCode();
+  if(code){el.value=code;el.hidden=false}else{el.value='';el.hidden=true}
+  return code;
+}
+function sbCopyCode(){
+  var code=sbShowCode();
+  if(!code){sbState('URL과 anon key를 먼저 넣어 주세요','warn');return}
+  var el=$('#sbCodeOut');if(el){el.focus();el.select()}
   sbCopyText(code,function(m){sbState('공유 코드 '+m+' · 상대 폰에서 “코드로 붙여넣기”','ok')});
 }
 function sbPasteCode(){
@@ -726,6 +738,7 @@ function sbPanel(open){
   if(open){
     $('#sbUrl').value=SB.url||'';$('#sbKey').value=SB.key||'';
     if(!$('#sbSql').value)$('#sbSql').value=SBSQL;
+    sbShowCode();
     if(SB.ready)sbState('연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건','ok');
     else if(SB.lastErr)sbState('지난 연결 실패 · '+SB.lastErr,'err');
     else if(SB.url&&SB.key)sbState('저장된 설정이 있어요 · “연결하기”를 눌러 다시 연결하세요','warn');
