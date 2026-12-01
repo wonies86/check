@@ -27,6 +27,9 @@ create trigger wedding_touch
 -- ---------------------------------------------------------
 alter table public.wedding_state enable row level security;
 
+grant usage on schema public to anon, authenticated;
+grant all on table public.wedding_state to anon, authenticated;
+
 drop policy if exists "wedding all for anon" on public.wedding_state;
 create policy "wedding all for anon"
   on public.wedding_state
