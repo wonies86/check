@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>결혼 비용 관리</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#faf6f4;--card:#fff;--ink:#2b2523;--mute:#7a6f6a;--line:#ece4df;--accent:#c4577a;--soft:#f9e6ed;--ok:#2f8f6b;--warn:#d98324;--bad:#d1453b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1618;--card:#252022;--ink:#f1eae7;--mute:#a79c97;--line:#382f32;--accent:#e58aa8;--soft:#3a2630;--ok:#5cc79c;--warn:#f0a54f;--bad:#f27a70;color-scheme:dark}}
@@ -115,13 +116,54 @@ td.empty{display:block}
 tfoot tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 2px}
 tfoot td{display:block;border:0;padding:0}
 }
+/* ---------- ☁ 공유 설정 시트 ---------- */
+.hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+#mode{cursor:pointer;min-height:0}
+#sbOpen{font-size:12px;padding:6px 11px;border-radius:99px;min-height:0;white-space:nowrap}
+.sbfix{position:fixed;inset:0;z-index:60;background:rgba(43,37,35,.42);opacity:0;pointer-events:none;transition:opacity .2s ease;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sbfix.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;margin:0 auto;max-width:620px;background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2);max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;transform:translateY(103%);transition:transform .28s cubic-bezier(.22,1,.36,1);overflow:hidden;pointer-events:none}
+.sheet.open{transform:translateY(0);pointer-events:auto}
+.sheet-head{flex:0 0 auto;padding:8px 16px 10px;border-bottom:1px solid var(--line)}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+.sheet-title-row{display:flex;align-items:center;gap:8px}
+.sheet-title-row h2{margin:0;font-size:16px;flex:1;min-width:0}
+.sheet-close{width:34px;height:34px;padding:0;border-radius:10px;background:var(--bg);color:var(--mute);font-size:14px;flex:0 0 auto}
+.sheet-body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 6px;-webkit-overflow-scrolling:touch}
+.sheet-foot{flex:0 0 auto;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card);display:flex;gap:8px}
+.sheet-foot button{flex:1}
+.set-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.set-card h3{font-size:13.5px;margin:0 0 4px}
+.set-card .desc{font-size:11.5px;color:var(--mute);line-height:1.6;margin:0 0 10px}
+.set-card .tinput{display:block;width:100%;margin-bottom:7px;font-size:13px}
+.set-row{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.set-row button{flex:1 1 130px;font-size:12.5px;padding:8px 10px}
+.set-state{font-size:11.5px;color:var(--mute);margin-top:8px;line-height:1.5}
+.set-state.ok{color:var(--ok)}.set-state.err{color:var(--bad)}.set-state.warn{color:var(--warn)}
+.sql{width:100%;font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px;white-space:pre;overflow:auto;max-height:200px;resize:vertical}
+details.howto{font-size:11.5px;color:var(--mute);line-height:1.7;margin:2px 0 8px}
+details.howto summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:12px}
+details.howto ol{padding-left:17px;margin:7px 0 0}
+details.howto li{margin-bottom:4px}
+details.howto code{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 4px;font-size:10.5px}
+@media (max-width:760px){.set-card .tinput{font-size:16px}.sql{font-size:10.5px}.sheet-title-row h2{font-size:15px}}
+@media (min-width:761px){
+.sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-46%) scale(.97);width:min(560px,calc(100vw - 48px));max-height:86vh;border-radius:18px;opacity:0;transition:transform .24s ease,opacity .2s ease}
+.sheet.open{transform:translate(-50%,-50%) scale(1);opacity:1}
+.grab{display:none}
+.sheet-head{padding-top:14px}
+body.sheet-open{overflow:hidden}
+}
 </style>
 </head>
 <body data-tab="home">
 <div class="wrap">
 <header>
   <div><h1>💍 결혼 비용 관리</h1><p class="sub" id="dday"></p></div>
-  <span class="chip" id="mode">연결 중…</span>
+  <div class="hdr-r">
+    <button class="chip" id="mode" type="button" title="눌러서 공유 설정 열기">연결 중…</button>
+    <button id="sbOpen" type="button">☁ 공유 설정</button>
+  </div>
 </header>
 <div class="layout">
 <section class="band t-home">
@@ -184,6 +226,53 @@ tfoot td{display:block;border:0;padding:0}
 </main>
 </div>
 </div>
+<!-- ============ ☁ Supabase 실시간 공유 ============ -->
+<div class="sbfix" id="sbBd"></div>
+<section class="sheet" id="sbSheet" role="dialog" aria-modal="true" aria-labelledby="sbTitle">
+  <div class="sheet-head">
+    <div class="grab"></div>
+    <div class="sheet-title-row">
+      <h2 id="sbTitle">☁ Supabase 실시간 공유</h2>
+      <button class="sheet-close" id="sbClose" type="button" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="sheet-body">
+    <div class="set-card">
+      <h3>두 사람 폰에서 같이 쓰기</h3>
+      <p class="desc">Supabase 무료 프로젝트의 <b>URL</b>과 <b>anon key</b>를 넣으면 두 폰의 지출·예산이 <b>실시간</b>으로 맞춰져요. 넣지 않으면 이 폰에만 저장됩니다.</p>
+      <input class="tinput" id="sbUrl" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off" spellcheck="false" inputmode="url">
+      <input class="tinput" id="sbKey" placeholder="anon public key (eyJhbGciOi...)" autocomplete="off" spellcheck="false">
+      <div class="set-row">
+        <button id="sbConnect" type="button" class="pri">연결하기</button>
+        <button id="sbDisconnect" type="button">연결 해제</button>
+      </div>
+      <div class="set-state" id="sbState">아직 연결하지 않았어요 · 이 기기에만 저장 중</div>
+      <div class="set-row">
+        <button id="sbCopyCode" type="button">공유 코드 복사</button>
+        <button id="sbPasteCode" type="button">코드로 붙여넣기</button>
+      </div>
+      <div class="set-row">
+        <button id="sbUpload" type="button">이 기기 데이터 업로드</button>
+        <button id="sbPull" type="button">클라우드에서 새로고침</button>
+      </div>
+    </div>
+    <div class="set-card">
+      <h3>① Supabase SQL (한 번만 실행)</h3>
+      <p class="desc">supabase.com → <b>New project</b> → 왼쪽 <b>SQL Editor</b>에 아래를 통째로 붙여넣고 <b>Run</b>. 이미 만들었다면 건너뛰세요.</p>
+      <textarea class="sql" id="sbSql" rows="10" readonly spellcheck="false"></textarea>
+      <div class="set-row"><button id="sbCopySql" type="button" class="pri">SQL 복사</button></div>
+    </div>
+    <details class="howto">
+      <summary>준비 방법 · 두 폰 연결 3단계</summary>
+      <ol>
+        <li>supabase.com → <b>New project</b> (무료) → 왼쪽 <b>SQL Editor</b>에 위 SQL을 붙여넣고 <b>Run</b><br><span class="m">— 테이블·권한·실시간이 한 번에 준비돼요</span></li>
+        <li><b>Project Settings → API</b>의 <b>Project URL</b>과 <b>anon public</b> 키를 위 두 칸에 넣고 <b>연결하기</b></li>
+        <li>이 폰에서 <b>공유 코드 복사</b> → 카톡으로 상대에게 → 상대 폰에서 이 페이지를 열고 <b>코드로 붙여넣기</b></li>
+      </ol>
+    </details>
+  </div>
+  <div class="sheet-foot"><button id="sbDone" type="button" class="pri">닫기</button></div>
+</section>
 <nav class="tabs" id="tabs"><button data-t="home">🔔 일정·결제</button><button data-t="sum">📊 요약</button><button data-t="list">🧾 지출 목록</button></nav>
 <script>
 var CATS=['예식장','스드메','예물·예단','예복·한복','혼수·가전','신혼여행','청첩장·답례품','본식 스냅·영상','상견례·양가','뷰티·관리','기타'];
@@ -211,16 +300,13 @@ function lsSave(){try{localStorage.setItem(LS,JSON.stringify({expenses:expenses,
 function saveExp(e){
   var i=expenses.findIndex(function(x){return x.id===e.id});
   if(i>=0)expenses[i]=e;else expenses.push(e);
-  render();
-  if(db)db.collection('expenses').doc(e.id).set(e).catch(function(){setMode('저장 실패 – 권한을 확인하세요')});else lsSave();
+  render();lsSave();cloudPut(e);
 }
 function delExp(id){
-  expenses=expenses.filter(function(x){return x.id!==id});render();
-  if(db)db.collection('expenses').doc(id).delete().catch(function(){});else lsSave();
+  expenses=expenses.filter(function(x){return x.id!==id});render();lsSave();cloudDel(id);
 }
 function saveBudget(){
-  render();
-  if(db)db.doc('meta/budget').set(budgets).catch(function(){setMode('저장 실패 – 권한을 확인하세요')});else lsSave();
+  render();lsSave();cloudBudget();
 }
 function setMode(t){$('#mode').textContent=t}
 
@@ -380,16 +466,303 @@ function doImportData(replace){
 $('#bkm1').onclick=function(){doImport(false)};
 $('#bkm2').onclick=function(){doImport(true)};
 
+/* =========================================================
+   ☁ Supabase 실시간 공유
+   - 설정은 localStorage(wedding-budget-sb-v1)에만 저장. 코드에 키를 박지 않음.
+   - 테이블 1개(wedding_state): id text pk, data jsonb, updated_at timestamptz
+     · 예산은 id='budget' 행, 지출은 지출 1건당 1행. 삭제는 data._del=true (양쪽 폰에 전달)
+   - 미설정·오프라인이면 그대로 localStorage(이 기기에만 저장)로 동작
+   ========================================================= */
+var SB={url:'',key:'',client:null,ch:null,ready:false,busy:false,retryN:0,ts:{},retry:{},lastErr:''};
+var SB_LS='wedding-budget-sb-v1',SB_TBL='wedding_state',SB_BUD='budget';
+var SB_CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+var SBSQL='create table if not exists public.wedding_state (\n'+'  id         text primary key,\n'+'  data       jsonb not null default \'{}\'::jsonb,\n'+'  updated_at timestamptz not null default now()';
+SBSQL+='\n);\n\n';
+SBSQL+='-- 저장할 때마다 수정 시각을 서버가 찍어 줍니다(두 폰 순서 판단용)\n';
+SBSQL+='create or replace function public.wedding_touch() returns trigger\n';
+SBSQL+='language plpgsql as $$ begin new.updated_at := now(); return new; end $$;\n\n';
+SBSQL+='drop trigger if exists wedding_touch on public.wedding_state;\n';
+SBSQL+='create trigger wedding_touch before insert or update on public.wedding_state\n';
+SBSQL+='for each row execute function public.wedding_touch();\n\n';
+SBSQL+='-- 두 사람만 아는 anon key로 접근: 읽기/쓰기 열어 둡니다\n';
+SBSQL+='alter table public.wedding_state enable row level security;\n';
+SBSQL+='drop policy if exists "wedding all for anon" on public.wedding_state;\n';
+SBSQL+='create policy "wedding all for anon" on public.wedding_state\n';
+SBSQL+='  for all to anon, authenticated using (true) with check (true);\n\n';
+SBSQL+='-- 실시간(Realtime) 구독 켜기\n';
+SBSQL+='do $$ begin\n';
+SBSQL+='  alter publication supabase_realtime add table public.wedding_state;\n';
+SBSQL+='exception when duplicate_object then null; end $$;\n';
+
+try{var _sbc=JSON.parse(localStorage.getItem(SB_LS)||'null');if(_sbc&&_sbc.url&&_sbc.key){SB.url=String(_sbc.url);SB.key=String(_sbc.key)}}catch(e){}
+function sbSaveCfg(){try{localStorage.setItem(SB_LS,JSON.stringify({url:SB.url||'',key:SB.key||''}))}catch(e){}}
+function sbState(t,k){var el=$('#sbState');if(!el)return;el.className='set-state'+(k?' '+k:'');el.textContent=t}
+function sbMode(){$('#mode').textContent=SB.ready?'☁ 실시간 공유 중':'이 기기에만 저장';$('#mode').title=SB.ready?'두 폰이 실시간으로 함께 쓰는 중':'이 기기에만 저장 중 · 눌러서 공유 설정 열기'}
+function sbT(s){var t=Date.parse(s);return isNaN(t)?0:t}
+function sbJSON(o){try{return JSON.stringify(o)}catch(e){return ''}}
+function sbTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error('시간 초과 · 네트워크와 URL을 확인해 주세요'))},ms||10000)})])}
+function sbLoadSDK(){
+  return new Promise(function(res,rej){
+    if(window.supabase&&window.supabase.createClient)return res(window.supabase);
+    var s=document.createElement('script');
+    s.src=SB_CDN;
+    s.onload=function(){window.supabase?res(window.supabase):rej(new Error('SDK 로드 실패'))};
+    s.onerror=function(){rej(new Error('네트워크 · SDK 로드 실패'))};
+    document.head.appendChild(s);
+  });
+}
+/* --- 행 ↔ 지출 객체 --- */
+function sbExpToData(e){return {date:e.date||'',cat:e.cat||'기타',item:e.item||'',vendor:e.vendor||'',amount:e.amount||0,type:e.type||'전액',side:e.side||'공동',method:e.method||'카드',paid:!!e.paid,note:e.note||'',link:e.link||'',detail:e.detail||'',udate:e.udate||'',udone:!!e.udone}}
+function sbRowToExp(r){
+  var d=r&&r.data;if(!d||d._del)return null;
+  return {id:r.id,date:String(d.date||''),cat:d.cat||'기타',item:String(d.item||''),vendor:String(d.vendor||''),amount:snum(d.amount),type:d.type||'전액',side:d.side||'공동',method:d.method||'카드',paid:!!d.paid,note:String(d.note||''),link:String(d.link||''),detail:String(d.detail||''),udate:String(d.udate||''),udone:!!d.udone};
+}
+/* --- 쓰기(큐 + 재시도) --- */
+function sbUpsert(id,data){
+  if(!SB.ready||!SB.client||!SB.url)return;
+  SB.retry[id]={data:data,n:0};
+  sbSend(id);
+}
+function sbSend(id){
+  var it=SB.retry[id];if(!it||!SB.client)return;
+  sbTimeout(SB.client.from(SB_TBL).upsert({id:id,data:it.data}).select('updated_at'),10000).then(function(r){
+    if(r&&r.error)throw r.error;
+    var row=r&&r.data&&r.data[0];
+    if(row&&row.updated_at){SB.ts[id]=row.updated_at;var ex=expenses.find(function(x){return x.id===id});if(ex)ex._ts=row.updated_at}
+    if(SB.retry[id]===it){
+      delete SB.retry[id];
+      if(!Object.keys(SB.retry).length){sbMode();if($('#sbSheet')&&$('#sbSheet').classList.contains('open'))sbState('연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건','ok')}
+    }
+  }).catch(function(){
+    if(SB.retry[id]!==it)return;
+    it.n++;
+    if(it.n<=3){setMode('⏳ 저장 재시도 중…');setTimeout(function(){sbSend(id)},1200*it.n)}
+    else{delete SB.retry[id];setMode('⚠ 저장 실패 · ☁ 공유 설정 확인');sbState('클라우드 저장에 실패했어요 · 이 기기에는 저장됐어요','err')}
+  });
+}
+function cloudPut(e){if(SB.ready){sbUpsert(e.id,sbExpToData(e));return}if(db){db.collection('expenses').doc(e.id).set(e).catch(function(){setMode('저장 실패 – 권한을 확인하세요')})}}
+function cloudDel(id){if(SB.ready){sbUpsert(id,{_del:true});return}if(db){db.collection('expenses').doc(id).delete().catch(function(){})}}
+function cloudBudget(){if(SB.ready){sbUpsert(SB_BUD,{total:budgets.total||0,cats:budgets.cats||{}});return}if(db){db.doc('meta/budget').set(budgets).catch(function(){setMode('저장 실패 – 권한을 확인하세요')})}}
+/* --- 받기 --- */
+function sbRemove(id){
+  var b=expenses.length;expenses=expenses.filter(function(x){return x.id!==id});
+  if(expenses.length!==b){render();lsSave()}
+}
+function sbApplyRow(row){
+  var id=row.id,ts=row.updated_at||'';
+  if(SB.ts[id]&&sbT(ts)&&sbT(SB.ts[id])>sbT(ts))return;
+  SB.ts[id]=ts;
+  if(id===SB_BUD){
+    if(row.data&&row.data._del)return;
+    var b=row.data||{},nx={total:num(b.total),cats:b.cats||{}};
+    if(sbJSON({t:budgets.total||0,c:budgets.cats||{}})===sbJSON({t:nx.total,c:nx.cats}))return;
+    budgets=nx;render();lsSave();
+    if($('#sbSheet')&&$('#sbSheet').classList.contains('open'))sbState('예산이 방금 갱신됐어요 · 실시간 공유 중','ok');
+    return;
+  }
+  if(row.data&&row.data._del){sbRemove(id);return}
+  var e=sbRowToExp(row);if(!e)return;
+  var i=expenses.findIndex(function(x){return x.id===id});
+  if(i>=0&&sbJSON(sbExpToData(expenses[i]))===sbJSON(sbExpToData(e)))return;
+  if(i>=0)expenses[i]=e;else expenses.push(e);
+  render();lsSave();
+}
+/* 클라우드 전체와 이 기기를 맞추고, 어느 쪽에도 없는 것은 올림 */
+function sbMerge(rows){
+  var R={},res={pushed:0,applied:0};
+  (rows||[]).forEach(function(r){if(r&&r.id)R[r.id]=r});
+  var gone={},gn=0;
+  (rows||[]).forEach(function(r){if(r&&r.id&&r.data&&r.data._del){gone[r.id]=1;gn++}});
+  if(gn){
+    var b=expenses.length;
+    expenses=expenses.filter(function(e){return !gone[e.id]});
+    if(expenses.length!==b)res.applied+=b-expenses.length;
+  }
+  expenses.slice().forEach(function(e){
+    var r=R[e.id];
+    if(!r||sbT(e._ts)>sbT(r.updated_at)){sbUpsert(e.id,sbExpToData(e));res.pushed++}
+  });
+  (rows||[]).forEach(function(r){
+    if(!r||!r.id||r.id===SB_BUD)return;
+    if(r.data&&r.data._del){SB.ts[r.id]=r.updated_at||'';return}
+    if(SB.ts[r.id]&&sbT(SB.ts[r.id])>sbT(r.updated_at))return;
+    var e=sbRowToExp(r);if(!e)return;
+    SB.ts[r.id]=r.updated_at||'';
+    var i=expenses.findIndex(function(x){return x.id===r.id});
+    if(i>=0){if(sbJSON(sbExpToData(expenses[i]))===sbJSON(sbExpToData(e)))return;expenses[i]=e}
+    else expenses.push(e);
+    res.applied++;
+  });
+  var br=R[SB_BUD];
+  if(br&&!(br.data&&br.data._del)){
+    var bd=br.data||{},nx={total:num(bd.total),cats:bd.cats||{}};
+    if(sbJSON({t:budgets.total||0,c:budgets.cats||{}})!==sbJSON({t:nx.total,c:nx.cats})){budgets=nx;res.applied++}
+    SB.ts[SB_BUD]=br.updated_at||'';
+  }else if((budgets.total||0)>0||Object.keys(budgets.cats||{}).length){
+    sbUpsert(SB_BUD,{total:budgets.total||0,cats:budgets.cats||{}});res.pushed++;
+  }
+  render();lsSave();
+  return res;
+}
+/* --- 실시간 구독 --- */
+function sbSubscribe(){
+  if(!SB.client)return;
+  if(SB.ch){try{SB.client.removeChannel(SB.ch)}catch(e){}SB.ch=null}
+  SB.retryN=0;
+  SB.ch=SB.client.channel('wedding-sync-'+Math.random().toString(36).slice(2,8))
+    .on('postgres_changes',{event:'*',schema:'public',table:SB_TBL},function(p){
+      if(!SB.ready)return;
+      var row=p.new||p.old;if(!row||!row.id)return;
+      if(p.eventType==='DELETE'){sbRemove(row.id);return}
+      sbApplyRow(row);
+    })
+    .subscribe(function(st){
+      if(st==='SUBSCRIBED'){SB.retryN=0;if(SB.ready&&$('#sbSheet')&&$('#sbSheet').classList.contains('open'))sbState('연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건','ok')}
+      else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){
+        if(!SB.ready)return;
+        SB.retryN++;
+        if(SB.retryN<=5){setMode('☁ 실시간 재연결 중…');setTimeout(function(){if(SB.ready)sbSubscribe()},3000*SB.retryN)}
+        else setMode('⚠ 실시간 끊김 · ☁ 공유 설정 확인');
+      }
+    });
+}
+/* --- 연결 / 해제 --- */
+function sbErrMsg(m){
+  m=String(m||'');
+  if(/relation|does not exist|42P01|schema cache/i.test(m))return '테이블이 없어요 · 위 SQL을 Supabase SQL Editor에서 먼저 실행해 주세요';
+  if(/Invalid API key|JWT|401|403|permission denied|row-level security/i.test(m))return 'anon key 또는 권한(RLS)을 확인해 주세요';
+  if(/Failed to fetch|NetworkError|ERR_NAME|시간 초과|Load failed/i.test(m))return '연결할 수 없어요 · URL과 인터넷을 확인해 주세요';
+  return '연결 실패 · '+m;
+}
+function sbConnect(fromBoot){
+  if(SB.busy)return;
+  var url=(fromBoot?(SB.url||''):(($('#sbUrl')&&$('#sbUrl').value)||'')).trim().replace(/\/+$/,'');
+  var key=(fromBoot?(SB.key||''):(($('#sbKey')&&$('#sbKey').value)||'')).trim();
+  if(!/^https?:\/\//i.test(url)||!key){sbState('URL과 anon key를 모두 넣어 주세요','err');if(fromBoot)sbMode();return}
+  SB.busy=true;
+  sbState('연결하는 중…','warn');setMode('☁ 연결 중…');
+  sbLoadSDK().then(function(sdk){
+    SB.client=sdk.createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
+    return sbTimeout(SB.client.from(SB_TBL).select('*'),12000);
+  }).then(function(res){
+    if(res&&res.error)throw res.error;
+    SB.url=url;SB.key=key;SB.ready=true;SB.busy=false;SB.lastErr='';sbSaveCfg();
+    var m=sbMerge(res.data||[]);
+    sbSubscribe();sbMode();
+    var msg='연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건';
+    if(m.pushed)msg+=' (이 기기 '+m.pushed+'건 올림)';
+    sbState(msg,'ok');
+  }).catch(function(e){
+    SB.ready=false;SB.busy=false;
+    if(SB.ch&&SB.client){try{SB.client.removeChannel(SB.ch)}catch(_){}}
+    SB.ch=null;SB.client=null;
+    SB.lastErr=sbErrMsg(e&&e.message);
+    setMode('이 기기에만 저장');
+    sbState(SB.lastErr,'err');
+    if(fromBoot)claudeDB();
+  });
+}
+function sbDisconnect(){
+  if(SB.ch&&SB.client){try{SB.client.removeChannel(SB.ch)}catch(e){}}
+  SB.ch=null;SB.client=null;SB.ready=false;SB.ts={};SB.retry={};
+  SB.url='';SB.key='';SB.lastErr='';sbSaveCfg();
+  if($('#sbUrl'))$('#sbUrl').value='';
+  if($('#sbKey'))$('#sbKey').value='';
+  sbState('연결을 끊었어요 · 이 기기에만 저장 중','');
+  sbMode();
+}
+function sbPull(){
+  if(!SB.ready||!SB.client){sbState('먼저 연결해 주세요','warn');return}
+  sbState('불러오는 중…','warn');
+  sbTimeout(SB.client.from(SB_TBL).select('*'),12000).then(function(r){
+    if(r&&r.error)throw r.error;
+    var m=sbMerge(r.data||[]);
+    sbState('불러왔어요 · 지출 '+expenses.length+'건'+(m.pushed?' · 올림 '+m.pushed+'건':''),'ok');
+  }).catch(function(e){sbState(sbErrMsg(e&&e.message),'err')});
+}
+function sbUpload(){
+  if(!SB.ready){sbState('먼저 연결해 주세요','warn');return}
+  if(!expenses.length&&!(budgets.total||0)&&!Object.keys(budgets.cats||{}).length){sbState('이 기기에 올릴 지출이 없어요','warn');return}
+  var n=expenses.length;
+  expenses.forEach(function(e){sbUpsert(e.id,sbExpToData(e))});
+  sbUpsert(SB_BUD,{total:budgets.total||0,cats:budgets.cats||{}});
+  sbState('이 기기 지출 '+n+'건을 클라우드로 올렸어요','ok');
+}
+/* --- 공유 코드 --- */
+function sbCopyText(t,done){
+  try{navigator.clipboard.writeText(t).then(function(){done('복사됨 ✓')},function(){done('자동 복사 실패 · 직접 선택해 복사하세요')})}
+  catch(e){done('자동 복사 실패 · 직접 선택해 복사하세요')}
+}
+function sbCopyCode(){
+  var u=((SB.url||($('#sbUrl').value||''))||'').trim(),k=((SB.key||($('#sbKey').value||''))||'').trim();
+  if(!u||!k){sbState('URL과 anon key를 먼저 넣어 주세요','warn');return}
+  var code='WEDDING1:'+btoa(unescape(encodeURIComponent(JSON.stringify({u:u,k:k}))));
+  sbCopyText(code,function(m){sbState('공유 코드 '+m+' · 상대 폰에서 “코드로 붙여넣기”','ok')});
+}
+function sbPasteCode(){
+  var put=function(txt){
+    try{
+      var body=String(txt||'').trim().replace(/^WEDDING1:/,'');
+      if(!body)throw new Error('empty');
+      var o=JSON.parse(decodeURIComponent(escape(atob(body.replace(/\s+/g,'')))));
+      if(!o.u||!o.k)throw new Error('bad');
+      $('#sbUrl').value=o.u;$('#sbKey').value=o.k;
+      sbState('코드를 읽었어요 · 연결하는 중…','warn');
+      sbConnect(false);
+    }catch(e){sbState('공유 코드가 올바르지 않아요 · 코드를 통째로 복사했는지 확인하세요','err')}
+  };
+  var manual=function(){var t=null;try{t=prompt('공유 코드(WEDDING1:…)를 붙여넣어 주세요')}catch(e){}if(t&&t.trim())put(t);else sbState('공유 코드를 붙여넣지 않았어요','warn')};
+  try{
+    if(navigator.clipboard&&navigator.clipboard.readText){
+      navigator.clipboard.readText().then(function(t){ if(t&&String(t).trim())put(t); else manual() },manual);
+    }else manual();
+  }catch(e){manual()}
+}
+/* --- 패널 열기/닫기 --- */
+function sbPanel(open){
+  var s=$('#sbSheet'),b=$('#sbBd');if(!s||!b)return;
+  if(open){
+    $('#sbUrl').value=SB.url||'';$('#sbKey').value=SB.key||'';
+    if(!$('#sbSql').value)$('#sbSql').value=SBSQL;
+    if(SB.ready)sbState('연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건','ok');
+    else if(SB.lastErr)sbState('지난 연결 실패 · '+SB.lastErr,'err');
+    else if(SB.url&&SB.key)sbState('저장된 설정이 있어요 · “연결하기”를 눌러 다시 연결하세요','warn');
+    else sbState('아직 연결하지 않았어요 · 이 기기에만 저장 중','');
+    b.classList.add('open');s.classList.add('open');document.body.classList.add('sheet-open');
+    s.querySelector('.sheet-body').scrollTop=0;
+  }else{b.classList.remove('open');s.classList.remove('open');document.body.classList.remove('sheet-open')}
+}
+$('#sbOpen').onclick=function(){sbPanel(true)};
+$('#mode').onclick=function(){sbPanel(true)};
+$('#sbClose').onclick=function(){sbPanel(false)};
+$('#sbDone').onclick=function(){sbPanel(false)};
+$('#sbBd').onclick=function(){sbPanel(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#sbSheet').classList.contains('open'))sbPanel(false)});
+$('#sbConnect').onclick=function(){sbConnect(false)};
+$('#sbDisconnect').onclick=sbDisconnect;
+$('#sbCopyCode').onclick=sbCopyCode;
+$('#sbPasteCode').onclick=sbPasteCode;
+$('#sbUpload').onclick=sbUpload;
+$('#sbPull').onclick=sbPull;
+$('#sbCopySql').onclick=function(){sbCopyText(SBSQL,function(m){sbState('SQL '+m+' · Supabase SQL Editor에 붙여넣고 Run','ok')})};
+
 /* ---------- boot ---------- */
+lsLoad();
+if(!budgets)budgets={total:0,cats:{}};
+sbMode();
 render();
-(async function(){
-  try{db=(typeof claude!=='undefined'&&claude.use)?await claude.use('db'):null}catch(e){db=null}
-  if(db){
-    setMode('☁ 공유 저장 중');
-    db.collection('expenses').onSnapshot(function(s){expenses=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});render()},function(){setMode('불러오기 실패')});
-    db.doc('meta/budget').onSnapshot(function(s){var x=s.exists?s.data():null;if(x){budgets={total:x.total||0,cats:x.cats||{}};render()}},function(){});
-  }else{lsLoad();setMode('이 기기에만 저장');render()}
-})();
+setMode(SB.url&&SB.key?'☁ 연결 중…':'이 기기에만 저장');
+if(SB.url&&SB.key)sbConnect(true);else claudeDB();
+function claudeDB(){
+  (async function(){
+    try{db=(typeof claude!=='undefined'&&claude.use)?await claude.use('db'):null}catch(e){db=null}
+    if(db){
+      setMode('☁ 공유 저장 중');
+      db.collection('expenses').onSnapshot(function(s){expenses=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});render()},function(){setMode('불러오기 실패')});
+      db.doc('meta/budget').onSnapshot(function(s){var x=s.exists?s.data():null;if(x){budgets={total:x.total||0,cats:x.cats||{}};render()}},function(){});
+    }else{sbMode()}
+  })();
+}
 </script>
 </body>
 </html>
