@@ -209,6 +209,60 @@ body.sheet-open{overflow:hidden}
 .ckprog .pct{font-size:24px}
 .cksh{font-size:13.5px;padding:10px 11px}
 }
+/* ---------- 🤵 신랑 체크리스트 ---------- */
+.gprog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.gprog .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gprog .pct{font-size:27px;font-weight:800;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.gprog .cnt{font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.55}
+.gprog .cnt b{color:var(--ink)}
+.gsync{display:inline-block;margin-top:2px;font-size:11px;color:var(--accent)}
+.gtools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.gtools button{flex:1 1 118px;font-size:12.5px;padding:8px 10px}
+.gtools #gPrint{flex:1 1 190px;font-weight:700}
+.ghint{font-size:11.5px;color:var(--mute);line-height:1.6;margin:0 0 10px;word-break:keep-all}
+.gpart{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.gph{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:12px;font-size:13.5px;font-weight:700;color:var(--ink);min-height:0}
+.gph .n{flex:1 1 auto;min-width:0;word-break:keep-all}
+.gph .mini{flex:0 0 40px;height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.gph .mini i{display:block;height:100%;background:var(--accent)}
+.gph .c{flex:0 0 auto;font-size:11.5px;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
+.gph .arw{flex:0 0 auto;color:var(--mute);font-size:10px;transition:transform .15s}
+.gpart.open .gph .arw{transform:rotate(180deg)}
+.gpb{display:none;border-top:1px solid var(--line)}
+.gpart.open .gpb{display:block}
+.ggh{font-size:12px;font-weight:700;color:var(--accent);background:var(--bg);padding:8px 12px;border-bottom:1px solid var(--line);word-break:keep-all}
+.gi{display:flex;gap:8px;align-items:flex-start;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.gi:last-child{border-bottom:0}
+.gi.on .gt{color:var(--mute)}
+.gck{flex:0 0 auto;width:26px;height:26px;min-height:0;border:0;background:none;font-size:17px;line-height:1;color:var(--mute);padding:0;margin-top:-2px}
+.gi.on .gck{color:var(--ok)}
+.gt{flex:1 1 auto;min-width:0;word-break:keep-all}
+.gtip{background:var(--soft);border-bottom:1px solid var(--line);padding:9px 12px;font-size:12px;line-height:1.6;color:var(--ink);word-break:keep-all}
+.gtip b{color:var(--accent)}
+.gtip ul{margin:4px 0 0;padding-left:15px}
+.gtip li{margin:1px 0}
+.gtable{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:11.5px}
+.gtable th{background:var(--bg);color:var(--mute);font-size:11px;font-weight:700;padding:6px 5px;border-bottom:1px solid var(--line);text-align:left}
+.gtable td{padding:6px 5px;border-bottom:1px solid var(--line);vertical-align:top;word-break:keep-all;line-height:1.45;white-space:normal}
+.gtable th+th,.gtable td+td{border-left:1px solid var(--line)}
+.gtable td.g7a{font-weight:700}
+.gtable td .gck{width:18px;height:18px;font-size:13px;margin-right:1px;margin-top:0;vertical-align:-3px}
+.gtable tr.on td{color:var(--mute)}
+.gprt{display:none}
+@media (max-width:760px){
+.topnav button{padding:5px 9px;font-size:11.5px}
+#tabs button{font-size:11px;padding:11px 2px}
+.gprog .pct{font-size:24px}
+.gph{font-size:13px;padding:11px}
+.gi{font-size:13px;padding:9px 11px}
+.gtable{font-size:11px}
+.gtable th{font-size:10.5px}
+.gtable{display:table!important;width:100%!important;table-layout:fixed!important}
+.gtable thead{display:table-header-group!important}
+.gtable tbody{display:table-row-group!important}
+.gtable tr{display:table-row!important}
+.gtable th,.gtable td{display:table-cell!important;white-space:normal!important}
+}
 /* ---------- 탭 뷰 / 홈 ---------- */
 .view{display:block}
 .view[hidden]{display:none!important}
@@ -262,6 +316,36 @@ body{background:#fff!important;color:#111!important}
 #printArea td,#printArea th{border:1px solid #999;padding:5px 7px;font-size:11.5px;white-space:normal;vertical-align:top;word-break:keep-all}
 #printArea th{background:#f2f2f2;text-align:left;width:30%}
 }
+/* ---------- 🤵 신랑 체크리스트 인쇄 (A4) ---------- */
+@media print{
+@page{size:A4;margin:12mm 11mm}
+body[data-tab="groom"] .wrap{display:block!important;max-width:none!important;padding:0!important;margin:0!important}
+body[data-tab="groom"] #printArea{display:none!important}
+body[data-tab="groom"] .gnoprint,body[data-tab="groom"] .gprog,body[data-tab="groom"] .ghint{display:none!important}
+body[data-tab="groom"] .gprt{display:block!important;margin:0 0 4mm;color:#111!important}
+body[data-tab="groom"] .gprt h1{font-size:15pt;margin:0 0 1.5mm;color:#111!important}
+body[data-tab="groom"] .gprt p{margin:0;font-size:8.5pt;color:#555!important;line-height:1.5}
+body[data-tab="groom"] .gpart{background:#fff!important;border:1px solid #b5b5b5!important;border-radius:0!important;margin:0 0 4mm!important;box-shadow:none!important;break-inside:auto;page-break-inside:auto;overflow:visible}
+body[data-tab="groom"] .gpb{display:block!important;border-top:0!important}
+body[data-tab="groom"] .gph{display:flex!important;background:#ededed!important;color:#111!important;border:0!important;border-bottom:1px solid #b5b5b5!important;padding:1.6mm 2.2mm!important;font-size:9.5pt!important;font-weight:800!important;break-after:avoid;page-break-after:avoid}
+body[data-tab="groom"] .gph .mini,body[data-tab="groom"] .gph .arw{display:none!important}
+body[data-tab="groom"] .gph .c{color:#444!important;font-size:8.5pt!important}
+body[data-tab="groom"] .ggh{background:#f7f7f7!important;color:#111!important;border-bottom:1px solid #d6d6d6!important;padding:1.3mm 2.2mm!important;font-size:9pt!important;break-after:avoid;page-break-after:avoid}
+body[data-tab="groom"] .gi{color:#111!important;border-bottom:1px dotted #cfcfcf!important;padding:0.9mm 2.2mm!important;font-size:8.8pt!important;line-height:1.4;break-inside:avoid;page-break-inside:avoid}
+body[data-tab="groom"] .gi .gck{width:auto!important;height:auto!important;font-size:10.5pt!important;color:#111!important;margin:0!important}
+body[data-tab="groom"] .gi.on .gck{color:#111!important}
+body[data-tab="groom"] .gi.on .gt{color:#666!important}
+body[data-tab="groom"] .gtip{background:#f6f6f6!important;color:#222!important;border:0!important;border-bottom:1px solid #dedede!important;padding:1.2mm 2.2mm!important;font-size:8.3pt!important;break-inside:avoid;page-break-inside:avoid}
+body[data-tab="groom"] .gtip b{color:#111!important}
+body[data-tab="groom"] .gtable{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed!important;break-inside:avoid;page-break-inside:avoid;border:1px solid #999!important}
+body[data-tab="groom"] .gtable thead{display:table-header-group!important}
+body[data-tab="groom"] .gtable tbody{display:table-row-group!important}
+body[data-tab="groom"] .gtable tr{display:table-row!important}
+body[data-tab="groom"] .gtable th,body[data-tab="groom"] .gtable td{display:table-cell!important;white-space:normal!important;border:1px solid #999!important;padding:1.3mm 1.6mm!important;font-size:8.5pt!important;color:#111!important;background:#fff!important}
+body[data-tab="groom"] .gtable th{background:#eee!important;font-weight:700!important}
+body[data-tab="groom"] .gtable tr.on td{color:#555!important}
+body[data-tab="groom"] .gtable td .gck{font-size:9pt!important}
+}
 </style>
 </head>
 <body data-tab="home">
@@ -278,6 +362,7 @@ body{background:#fff!important;color:#111!important}
   <button type="button" data-t="home">🏠 홈</button>
   <button type="button" data-t="cost">💰 비용 관리</button>
   <button type="button" data-t="chk">📋 체크리스트</button>
+  <button type="button" data-t="groom">🤵 신랑 체크리스트</button>
   <button type="button" data-t="mnl">💌 축의대 매뉴얼</button>
 </nav>
 <section class="view" id="v-home">
@@ -360,6 +445,16 @@ body{background:#fff!important;color:#111!important}
   <div class="ckf" id="ckStats" aria-label="상태 필터"></div>
   <div class="cktools"><input id="ckq" placeholder="🔍 항목·분류·메모 검색"><button class="pri" type="button" id="ckAdd">＋ 항목 추가</button></div>
   <div id="ckList"></div>
+</section>
+<section class="view" id="v-groom" hidden>
+  <div class="gprt" id="gPrt"></div>
+  <div class="gprog" id="gProg"></div>
+  <div class="gtools gnoprint">
+    <button class="pri" type="button" id="gPrint">🖨️ 체크리스트 인쇄</button>
+    <button type="button" id="gFoldAll">모두 펼치기</button>
+  </div>
+  <p class="ghint gnoprint">☐ 를 누르면 체크돼요. 체크 상태는 이 기기와 ☁ 공유 중인 상대 폰에 바로 저장되고, 인쇄하면 접힌 PART까지 전부 펼쳐진 채 A4로 출력돼요.</p>
+  <div id="gList"></div>
 </section>
 <section class="view" id="v-mnl" hidden>
   <div class="mtips"><b>축의대 담당자에게 이 화면을 그대로 보여주거나, 아래 “공유용 텍스트 복사”로 보내면 돼요.</b><br>돌발상황이 생기면 개인적으로 판단하지 말고 웨딩홀 직원이나 신랑·신부가 정한 담당자에게 알린 뒤 대처하세요. 축의대는 비우지 말고 깔끔한 복장으로!</div>
@@ -486,13 +581,13 @@ body{background:#fff!important;color:#111!important}
   </div>
   <div class="sheet-foot"><button id="ckCancel" type="button">취소</button><button id="ckSaveBtn" type="button" class="pri">저장</button></div>
 </section>
-<nav class="tabs" id="tabs"><button data-t="home">🏠 홈</button><button data-t="cost">💰 비용</button><button data-t="chk">📋 체크</button><button data-t="mnl">💌 축의대</button></nav>
+<nav class="tabs" id="tabs"><button data-t="home">🏠 홈</button><button data-t="cost">💰 비용</button><button data-t="chk">📋 체크</button><button data-t="groom">🤵 신랑</button><button data-t="mnl">💌 축의대</button></nav>
 <script>
 var CATS=['예식장','스드메','예물·예단','예복·한복','혼수·가전','신혼여행','청첩장·답례품','본식 스냅·영상','상견례·양가','뷰티·관리','기타'];
 var TYPES=['전액','계약금','중도금','잔금','추가금'];
 var SIDES=['공동','신랑측','신부측'];
 var WED=new Date('2027-03-28T11:00:00');
-var expenses=[],budgets={total:0,cats:{}},db=null,pendingDel=null,LS='wedding-budget-v1',checklist=null,manual=null;
+var expenses=[],budgets={total:0,cats:{}},db=null,pendingDel=null,LS='wedding-budget-v1',checklist=null,manual=null,groomChk={};
 var $=function(s){return document.querySelector(s)};
 var won=function(n){return (Math.round(n)||0).toLocaleString('ko-KR')+'원'};
 var num=function(v){return parseInt(String(v).replace(/[^\d]/g,''),10)||0};
@@ -508,8 +603,8 @@ opts($('#fcat'),CATS,'전체 분류');opts($('#fside'),SIDES,'전체 부담');
 $('#date').value=today();
 
 /* ---------- storage ---------- */
-function lsLoad(){try{var d=JSON.parse(localStorage.getItem(LS)||'null');if(d){expenses=d.expenses||[];budgets=d.budgets||budgets;checklist=Array.isArray(d.checklist)?d.checklist:null;manual=d.manual||null}}catch(e){}}
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify({expenses:expenses,budgets:budgets,checklist:checklist||[],manual:manual||null}))}catch(e){}}
+function lsLoad(){try{var d=JSON.parse(localStorage.getItem(LS)||'null');if(d){expenses=d.expenses||[];budgets=d.budgets||budgets;checklist=Array.isArray(d.checklist)?d.checklist:null;manual=d.manual||null;groomChk=(d.groom&&typeof d.groom==='object')?d.groom:{}}}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({expenses:expenses,budgets:budgets,checklist:checklist||[],manual:manual||null,groom:groomChk||{}}))}catch(e){}}
 function saveExp(e){
   var i=expenses.findIndex(function(x){return x.id===e.id});
   if(i>=0)expenses[i]=e;else expenses.push(e);
@@ -765,12 +860,14 @@ function cloudDel(id){if(SB.ready){sbUpsert(id,{_del:true});return}if(db){db.col
 function cloudBudget(){if(SB.ready){sbUpsert(SB_BUD,{total:budgets.total||0,cats:budgets.cats||{}});return}if(db){db.doc('meta/budget').set(budgets).catch(function(){setMode('저장 실패 – 권한을 확인하세요')})}}
 /* --- 받기 --- */
 function sbRemove(id){
+  if(id.indexOf(GP)===0){var gk=id.slice(GP.length);if(groomChk[gk]){delete groomChk[gk];lsSave();gRefresh()}return}
   if(id.indexOf(CKP)===0){var kb=checklist.length;checklist=checklist.filter(function(x){return x.id!==id.slice(CKP.length)});if(checklist.length!==kb){lsSave();ckRefresh();renderHome()}return}
   var b=expenses.length;expenses=expenses.filter(function(x){return x.id!==id});
   if(expenses.length!==b){render();lsSave()}
 }
 function sbApplyRow(row){
   var id=row.id,ts=row.updated_at||'';
+  if(id.indexOf(GP)===0){gApplyRow(row);return}
   if(id.indexOf(CKP)===0){sbApplyCk(id,row);return}
   if(id==='manual'){mnlApply(row);return}
   if(SB.ts[id]&&sbT(ts)&&sbT(SB.ts[id])>sbT(ts))return;
@@ -797,6 +894,8 @@ function sbMerge(rows){
   var ckRows=(rows||[]).filter(function(r){return r&&r.id&&r.id.indexOf(CKP)===0});
   if(ckRows.length)ckMerge(ckRows);
   else if(checklist&&checklist.length)checklist.forEach(function(it){sbUpsert(CKP+it.id,ckToData(it))});
+  var gRows=(rows||[]).filter(function(r){return r&&r.id&&r.id.indexOf(GP)===0});
+  if(gRows.length||Object.keys(groomChk||{}).length)gMerge(gRows);
   var mr=R['manual'];
   if(mr&&mr.data&&!mr.data._del){
     if(!manual||sbT(mr.updated_at)>sbT(manual._ts)){manual=mnlFromData(mr.data);manual._ts=mr.updated_at||'';lsSave();mnlFill();renderHome()}
@@ -814,7 +913,7 @@ function sbMerge(rows){
     if(!r||sbT(e._ts)>sbT(r.updated_at)){sbUpsert(e.id,sbExpToData(e));res.pushed++}
   });
   (rows||[]).forEach(function(r){
-    if(!r||!r.id||r.id===SB_BUD||r.id==='manual'||r.id.indexOf(CKP)===0)return;
+    if(!r||!r.id||r.id===SB_BUD||r.id==='manual'||r.id.indexOf(CKP)===0||r.id.indexOf(GP)===0)return;
     if(r.data&&r.data._del){SB.ts[r.id]=r.updated_at||'';return}
     if(SB.ts[r.id]&&sbT(SB.ts[r.id])>sbT(r.updated_at))return;
     var e=sbRowToExp(r);if(!e)return;
@@ -919,6 +1018,7 @@ function sbUpload(){
   sbUpsert(SB_BUD,{total:budgets.total||0,cats:budgets.cats||{}});
   if(checklist&&checklist.length)checklist.forEach(function(it){sbUpsert(CKP+it.id,ckToData(it))});
   if(manual&&manual._ts)sbUpsert('manual',mnlToData(manual));
+  Object.keys(groomChk||{}).forEach(function(id){sbUpsert(GP+id,{done:!!groomChk[id].done})});
   sbState('이 기기 데이터를 클라우드로 올렸어요 · 지출 '+n+'건 · 체크리스트 '+(checklist?checklist.length:0)+'개','ok');
 }
 /* --- 공유 코드 --- */
@@ -1627,6 +1727,394 @@ function mnlPrint(){
  pa.innerHTML=h;
  setTimeout(function(){try{window.print()}catch(e){}},60);
 }
+/* =========================================================
+   🤵 신랑 체크리스트 · 노션 「신랑님 필독! 결혼식 준비물 & 본식 당일 체크리스트」 원문
+   저장: localStorage(wedding-budget-v1.groom) + Supabase wedding_state 'groom:<id>' 행
+   ========================================================= */
+var GP='groom:';
+var GROOM=[
+{t:"PART 1. 결혼식 전 신랑님 준비 체크리스트",g:[
+ {n:"1-1. 신랑 예복 & 패션 준비물 (15)",tips:[{l:"TIP",a:["예복은 미리 입어 소매·바지·허리 길이를 확인하세요.","새 구두는 미리 신어 길들이세요.","양말은 앉아도 발목이 드러나지 않는 길이로.","셔츠·양말은 여분을 준비하세요.","대여라면 반납 장소·시간·구성품을 확인하세요."]}],items:[
+ "본식 예복 / 턱시도 준비",
+ "예복 셔츠 준비 (여벌 셔츠가 있으면 더욱 좋아요!)",
+ "넥타이 또는 보타이",
+ "예복에 어울리는 구두",
+ "검정색 또는 예복에 어울리는 정장 양말",
+ "벨트 또는 서스펜더",
+ "커프스 버튼 (사용하는 경우)",
+ "넥타이핀 (사용하는 경우)",
+ "포켓치프 (행커치프)",
+ "부토니에 (가슴에 꽂는 꽃 장식)",
+ "시계 및 개인 액세서리",
+ "구두에 맞는 깔창 및 뒤꿈치 패드",
+ "예식 후 갈아입을 편한 옷",
+ "2부 예식 의상 (진행하는 경우)",
+ "2부용 구두 또는 한복 신발 (필요한 경우)"]},
+ {n:"1-2. 신랑 그루밍 & 개인 관리 (12)",tips:[{l:"TIP",a:["직전에 새로운 시술은 피하세요.","면도는 당일 상태에 맞춰 평소 쓰던 제품으로.","향수는 은은하게.","반지·손 클로즈업 촬영을 위해 손톱을 정리하세요."]}],items:[
+ "헤어 스타일 사전 상담 및 원하는 스타일 정하기",
+ "본식 헤어·메이크업 예약 시간 확인",
+ "피부 컨디션 관리 및 보습",
+ "면도 및 수염 라인 정리",
+ "코털 및 눈썹 정리",
+ "손톱 및 발톱 정리",
+ "입 냄새 관리용 구강 스프레이",
+ "립밤",
+ "인공눈물",
+ "손수건 또는 티슈",
+ "향수 (은은하게 사용할 것)",
+ "렌즈 착용 시 여분 렌즈 및 보관용품"]},
+ {n:"1-3. 결혼식 필수 준비물 (15)",tips:[{l:"TIP",a:["결혼반지 보관 및 사회자·진행자 전달 담당자를 사전에 지정하세요."]}],items:[
+ "신랑·신부 결혼반지",
+ "반지 케이스 (필요한 경우)",
+ "예식 식순 최종본",
+ "혼인서약서",
+ "성혼선언문 (직접 준비하는 경우)",
+ "식전 영상 최종 파일",
+ "신랑 입장곡 및 행진곡 음원 확인",
+ "축가 및 축사 음원 확인",
+ "사회자 대본 최종본",
+ "양가 부모님 인사 및 가족사진 촬영 순서",
+ "부토니에 및 코사지 수령 여부 확인",
+ "포토테이블용 액자 및 사진",
+ "답례품 (진행하는 경우)",
+ "폐백 의상 및 준비물 (진행하는 경우)",
+ "2부 예식 관련 준비물 (진행하는 경우)"]},
+ {n:"1-4. 비용 & 현금 준비물 (12)",tips:[{l:"TIP",a:["감사 봉투는 전날 이름을 적어 준비하세요.","사례비 전달 담당자를 지정하세요.","웨딩홀 잔금은 계약서와 대조 확인하세요.","현금·카드·축의금 보관 담당자를 지정하세요."]}],items:[
+ "웨딩홀 잔금 결제 수단 (카드 또는 현금)",
+ "웨딩홀 추가 비용 확인",
+ "식대 및 보증 인원 최종 확인",
+ "메이크업샵 잔금 확인",
+ "예복 및 기타 업체 잔금 확인",
+ "사회자 사례비 봉투",
+ "축가자 사례비 봉투",
+ "축사자 사례비 봉투 (해당하는 경우)",
+ "축의대 담당자 감사 봉투",
+ "기타 도움을 주신 분들의 감사 봉투",
+ "현금 및 비상용 지폐",
+ "지갑 및 신분증"]}
+]},
+{t:"PART 2. 결혼식 전날 최종 점검",g:[
+ {n:"🌙 예식 전날 반드시 확인할 것! (15)",items:[
+ "예복 및 셔츠 다림질 상태 확인",
+ "구두 오염 및 상태 확인",
+ "양말과 액세서리 한곳에 보관",
+ "반지 위치 및 보관 담당자 확인",
+ "예식 당일 헤어·메이크업 예약 시간 확인",
+ "예식장 도착 시간 및 이동 경로 확인",
+ "예식장 주차 및 혼주 주차 안내 확인",
+ "사회자와 최종 식순 공유",
+ "축가자와 MR 및 음향 확인",
+ "식전 영상 재생 여부 확인",
+ "포토테이블 준비물 전달 여부 확인",
+ "웨딩홀 담당자 연락처 저장",
+ "사진 및 영상 업체 연락처 저장",
+ "신랑·신부 당일 준비물 가방 정리",
+ "신혼여행 당일 출발 시 여권 및 짐 확인"]},
+ {n:"📱 당일 연락처 미리 저장하기 (12)",tips:[{l:"TIP",a:["업체 연락을 대신 받아줄 ‘당일 총괄 담당자’ 한 명을 정하세요."]}],items:[
+ "웨딩홀 담당자",
+ "웨딩플래너",
+ "메이크업샵 담당자",
+ "스냅 촬영 작가",
+ "영상 촬영 작가",
+ "사회자",
+ "축가자",
+ "축의대 담당자",
+ "신랑 측 혼주 담당자",
+ "신부 측 혼주 담당자",
+ "신랑 측 당일 도우미",
+ "신부 측 당일 도우미"]}
+]},
+{t:"PART 3. 결혼식 당일 신랑님 행동 체크리스트",g:[
+ {n:"3-1. 예식장 도착 후 준비 (11)",tips:[{l:"TIP",a:["신부보다 먼저 도착해 본인 준비와 예식장 상황을 확인하세요. (별도 동선이면 사전 조율)"]}],items:[
+ "예약된 시간에 맞춰 헤어·메이크업 진행",
+ "신랑 예복 및 액세서리 최종 착용",
+ "구두 및 양말 상태 확인",
+ "부토니에 착용 여부 확인",
+ "결혼반지 담당자에게 보관 상태 확인",
+ "웨딩홀 담당자와 당일 진행 사항 확인",
+ "사회자와 식순 및 입장 타이밍 확인",
+ "축가자 및 축사자 도착 여부 확인",
+ "식전 영상 및 음원 재생 최종 확인",
+ "신랑 대기 장소 및 하객 인사 위치 확인",
+ "신부님 도착 및 준비 상황 확인"]},
+ {n:"3-2. 하객 맞이 & 인사 (12)",tips:[{l:"TIP",a:["눈을 맞추고 밝게 인사하세요.","안내는 가족·친구에게 적절히 분담하세요."]}],items:[
+ "신랑 측 하객 맞이 위치 확인",
+ "신랑 측 친척 및 가족분들께 인사",
+ "직장 상사 및 직장 동료분들께 인사",
+ "은사님 및 어른들께 인사",
+ "오랜만에 찾아와 주신 친구들에게 감사 인사",
+ "먼 지역에서 와주신 하객들에게 감사 인사",
+ "양가 부모님 지인분들께 인사",
+ "하객들이 예식장 및 식장 위치를 찾는 데 불편함이 없는지 확인",
+ "하객 식권 및 식사 장소 안내",
+ "주차 관련 문의 시 안내 담당자 연결",
+ "신랑 측 축의대 담당자와 소통",
+ "미처 인사드리지 못한 하객이 있는지 확인"]},
+ {n:"3-3. 양가 혼주 케어 (12)",tips:[{l:"TIP",a:["부모님 식사·물·컨디션을 중간중간 확인하세요."]}],items:[
+ "양가 부모님 헤어·메이크업 및 준비 시간 확인",
+ "혼주 의상 및 소품 착용 상태 확인",
+ "양가 부모님 이동 및 도착 여부 확인",
+ "부모님 식사 및 물 챙겨드리기",
+ "부모님 휴대전화 및 개인 소지품 확인",
+ "혼주 코사지 및 부토니에 착용 확인",
+ "화촉점화 순서 및 이동 동선 확인",
+ "부모님 입장 순서 및 위치 확인",
+ "부모님 인사드릴 하객 위치 안내",
+ "가족사진 촬영 순서 및 대기 위치 안내",
+ "부모님이 인사드리지 못한 하객이 있는지 확인",
+ "예식 후 혼주 의상 반납 및 소지품 확인"]},
+ {n:"3-4. 신부님 케어 (12)",tips:[{l:"TIP",a:["간단한 간식과 물을 챙기고, 예식 직전 따뜻한 응원을 건네세요."]}],items:[
+ "신부님 메이크업 및 준비 상황 확인",
+ "신부대기실 도착 여부 확인",
+ "신부님 식사 및 간식 챙겼는지 확인",
+ "물 또는 음료 준비",
+ "신부님 개인 소지품 담당자 확인",
+ "신부님 휴대전화 및 귀중품 보관 확인",
+ "드레스 및 베일 상태 확인",
+ "부케 전달 및 보관 담당자 확인",
+ "신부님 이동 시 드레스 정리 도움",
+ "신부님과 예식 전 마지막 식순 확인",
+ "신부님 컨디션 및 긴장 상태 확인",
+ "예식 직전 따뜻한 응원과 격려 전하기"]}
+]},
+{t:"PART 4. 예식 진행 중 신랑님 체크리스트",g:[
+ {n:"4-1. 본식 시작 전 (9)",items:[
+ "신랑 입장 위치 및 대기 장소 확인",
+ "신랑 입장 음악 확인",
+ "신랑 입장 타이밍 확인",
+ "사회자와 최종 눈인사 및 신호 확인",
+ "결혼반지 전달 상태 확인",
+ "혼인서약서 준비 상태 확인",
+ "성혼선언문 준비 상태 확인",
+ "축가 및 축사 순서 확인",
+ "양가 부모님 입장 및 화촉점화 준비 확인"]},
+ {n:"4-2. 본식 진행 중 (11)",tips:[{l:"촬영 TIP",a:["반지 교환은 천천히.","어깨·몸 방향은 자연스럽게.","행진 시 신부님과 보폭을 맞추세요.","카메라를 보고 웃어주세요.","신부님을 바라보는 순간을 남기세요."]}],items:[
+ "입장 시 여유 있는 걸음으로 이동",
+ "신부 입장 시 신부님을 바라보고 맞이하기",
+ "신부님에게 다가갈 때 드레스 밟지 않도록 주의",
+ "맞절 시 허리와 자세 신경 쓰기",
+ "혼인서약서 낭독 시 또박또박 읽기",
+ "반지 교환 시 사진 촬영을 고려해 천천히 진행",
+ "신부님 손을 부드럽게 잡아주기",
+ "양가 부모님께 감사 인사드리기",
+ "하객들에게 감사 인사드리기",
+ "행진 시 신부님과 보폭 맞추기",
+ "행진 후 포토타임 및 촬영 안내 따르기"]}
+]},
+{t:"PART 5. 예식 종료 후 신랑님 체크리스트",g:[
+ {n:"5-1. 하객 감사 인사 & 피로연 (9)",tips:[{l:"TIP",a:["먼 곳에서 오셨거나 오랜만에 뵌 하객에게는 당일이나 다음 날 별도로 감사 연락을 드리세요."]}],items:[
+ "예식 후 하객들에게 감사 인사",
+ "양가 부모님과 함께 하객 인사",
+ "먼 곳에서 오신 하객들에게 별도 감사 인사",
+ "직장 상사 및 은사님께 감사 인사",
+ "친척 어른들께 감사 인사",
+ "식사 장소 및 피로연 위치 안내",
+ "하객들이 식사하는 데 불편함이 없는지 확인",
+ "식사 중 인사드리지 못한 분들 확인",
+ "축의대 담당자와 축의금 인수인계 확인"]},
+ {n:"5-2. 축의금 및 정산 확인 (10)",tips:[{l:"주의",a:["접수·보관 담당자를 구분하고 양측이 함께 인수인계를 확인하세요."]}],items:[
+ "신랑 측 축의금 담당자 확인",
+ "신부 측 축의금 담당자 확인",
+ "축의금 및 방명록 인수인계",
+ "축의금 보관 가방 전달 여부 확인",
+ "식권 사용 및 잔여 수량 확인",
+ "웨딩홀 최종 정산서 확인",
+ "추가 비용 및 결제 내역 확인",
+ "웨딩홀 영수증 보관",
+ "사회자 및 축가자 사례비 전달 여부 확인",
+ "도와주신 지인들 감사 봉투 전달 여부 확인"]},
+ {n:"5-3. 예식장 퇴장 전 마지막 확인 (11)",items:[
+ "신랑 예복 및 개인 소지품 회수",
+ "신부님 개인 소지품 회수",
+ "결혼반지 및 예물 확인",
+ "신부대기실에 두고 온 물건 확인",
+ "탈의실 및 대기실 물건 확인",
+ "폐백실 소지품 확인 (진행한 경우)",
+ "웨딩홀에서 받아야 할 물품 확인",
+ "포토테이블 액자 및 사진 회수",
+ "예복 및 드레스 반납 일정 확인",
+ "축의금 및 정산 서류 안전하게 보관",
+ "신혼여행 출발 준비물 확인"]}
+]},
+{t:"PART 6. 신혼여행 당일 출발한다면? (14)",g:[
+ {n:"",tips:[{l:"TIP",a:["예식 준비물과 신혼여행 짐은 반드시 분리하고, 최종 확인 담당자를 지정하세요."]}],items:[
+ "여권 유효기간 확인",
+ "항공권 및 탑승 시간 확인",
+ "숙소 예약 확인",
+ "해외 결제 가능한 카드 준비",
+ "현지 통화 및 비상금 준비",
+ "여행자보험 가입 확인",
+ "유심 / eSIM / 로밍 준비",
+ "휴대전화 충전기 및 보조배터리",
+ "여행용 어댑터",
+ "상비약 및 개인 복용약",
+ "여행용 의류 및 속옷",
+ "세면도구 및 화장품",
+ "짐 무게 및 수하물 규정 확인",
+ "공항 이동 차량 및 픽업 시간 확인"]}
+]},
+{t:"PART 7. 신랑님이 미리 정해두면 좋은 담당자",
+ table:[
+ ["당일 총괄","플래너 또는 친한 지인","전체 일정 및 업체 연락"],
+ ["결혼반지","형제·자매 또는 친구","반지 보관 및 전달"],
+ ["신랑 개인 소지품","친한 친구","휴대전화 및 준비물 보관"],
+ ["축의금 접수","신랑 측 친척·지인","축의금 및 방명록 관리"],
+ ["축의금 보관","가족 중 신뢰할 수 있는 사람","안전한 보관 및 인수인계"],
+ ["사례비 전달","형제·자매 또는 친구","감사 봉투 전달"],
+ ["하객 안내","친한 친구·친척","주차 및 식사 장소 안내"],
+ ["혼주 케어","형제·자매 또는 가족","부모님 이동 및 준비물 확인"],
+ ["신부 케어","신부 측 친구·가족","신부 소지품 및 드레스 관리"],
+ ["촬영 담당","스냅 작가 및 영상 작가","필수 촬영 장면 확인"]
+ ],
+ tips:[{l:"TIP",a:["실제 이름과 연락처로 바꿔 적어두면 당일에 훨씬 수월해요."]}]},
+{t:"PART 8. 신랑님을 위한 최종 D-DAY 체크리스트",g:[
+ {n:"절대 잊으면 안 되는 필수 10가지",items:[
+ "예복 / 셔츠 / 넥타이 / 구두",
+ "검정 양말 및 벨트",
+ "결혼반지",
+ "부토니에",
+ "혼인서약서 및 식순 확인",
+ "잔금 결제 수단 및 감사 봉투",
+ "휴대전화 및 보조배터리",
+ "신랑·신부 및 혼주 준비 상황 확인",
+ "사회자 / 축가자 / 웨딩홀 담당자 연락",
+ "하객 맞이 및 인사 동선 확인"]}
+]}
+];
+function gIds(){
+ var o=[];
+ GROOM.forEach(function(p,pi){
+  if(p.table){p.table.forEach(function(r,ri){o.push('g'+(pi+1)+'-'+(ri+1))});return}
+  (p.g||[]).forEach(function(gr,gi){(gr.items||[]).forEach(function(t,ii){o.push('g'+(pi+1)+'-'+(gi+1)+'-'+(ii+1))})});
+ });
+ return o;
+}
+var GIDS=gIds();
+var gOpen={g1:1};
+function gDone(id){return !!(groomChk[id]&&groomChk[id].done)}
+function gStats(){
+ var parts={},tot=0,dn=0;
+ GIDS.forEach(function(id){var k=id.split('-')[0],s=parts[k]||(parts[k]={t:0,d:0});s.t++;if(gDone(id)){s.d++;dn++}tot++});
+ return {parts:parts,tot:tot,done:dn};
+}
+function gProgHtml(st){
+ var pct=st.tot?Math.round(st.done/st.tot*100):0;
+ return '<div class="top"><div><div class="pct">'+pct+'%</div><div class="cnt">체크 <b>'+st.done+'</b> / 전체 <b>'+st.tot+'</b> · 남은 <b>'+(st.tot-st.done)+'</b></div></div>'+
+  '<div class="cnt" style="text-align:right">'+ckDdayText()+'<br><span class="gsync">'+(SB.ready?'☁ 실시간 공유 중':'이 기기에만 저장')+'</span></div></div>'+
+  '<div class="ckbar"><i class="d" style="width:'+pct+'%"></i></div>';
+}
+function gPrtHtml(st){
+ return '<h1>신랑님 결혼식 준비 &amp; 본식 당일 체크리스트</h1><p>예식 2027.03.28(일) 11:00 · 인쇄 '+today()+' · 체크 '+st.done+' / '+st.tot+'</p>';
+}
+function gCounts(){
+ var st=gStats(),p=document.getElementById('gProg'),pr=document.getElementById('gPrt');
+ if(p)p.innerHTML=gProgHtml(st);
+ if(pr)pr.innerHTML=gPrtHtml(st);
+ Object.keys(st.parts).forEach(function(k){
+  var c=document.querySelector('[data-gc="'+k+'"]');if(c)c.textContent=st.parts[k].d+'/'+st.parts[k].t;
+  var mi=document.querySelector('.gpart[data-gp="'+k+'"] .mini i');if(mi)mi.style.width=(st.parts[k].t?st.parts[k].d/st.parts[k].t*100:0)+'%';
+ });
+ return st;
+}
+function gTipHtml(tp){
+ if(!tp||!tp.a||!tp.a.length)return '';
+ return '<div class="gtip"><b>💡 '+esc(tp.l||'TIP')+'</b><ul>'+tp.a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+}
+function gItem(id,txt){
+ var on=gDone(id);
+ return '<div class="gi'+(on?' on':'')+'" data-gid="'+id+'"><button class="gck" type="button" data-gtoggle aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(txt)+' 체크">'+(on?'☑':'☐')+'</button><span class="gt">'+esc(txt)+'</span></div>';
+}
+function gRender(){
+ var box=document.getElementById('gList');if(!box)return;
+ var st=gStats(),pr=document.getElementById('gPrt'),p=document.getElementById('gProg');
+ if(p)p.innerHTML=gProgHtml(st);
+ if(pr)pr.innerHTML=gPrtHtml(st);
+ var h='';
+ GROOM.forEach(function(pt,pi){
+  var k='g'+(pi+1),s=st.parts[k]||{t:0,d:0},open=!!gOpen[k],body='';
+  if(pt.table){
+   body+='<table class="gtable"><colgroup><col style="width:21%"><col style="width:31%"><col style="width:48%"></colgroup>'+
+    '<thead><tr><th>담당 업무</th><th>추천 담당자</th><th>주요 역할</th></tr></thead><tbody>';
+   pt.table.forEach(function(r,ri){
+    var id='g'+(pi+1)+'-'+(ri+1),on=gDone(id);
+    body+='<tr class="g7r'+(on?' on':'')+'" data-gid="'+id+'"><td class="g7a"><button class="gck" type="button" data-gtoggle aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(r[0])+' 정함">'+(on?'☑':'☐')+'</button>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>';
+   });
+   body+='</tbody></table>';
+   (pt.tips||[]).forEach(function(tp){body+=gTipHtml(tp)});
+  }else{
+   (pt.g||[]).forEach(function(gr,gi){
+    if(gr.n)body+='<div class="ggh">'+esc(gr.n)+'</div>';
+    (gr.items||[]).forEach(function(t,ii){body+=gItem('g'+(pi+1)+'-'+(gi+1)+'-'+(ii+1),t)});
+    (gr.tips||[]).forEach(function(tp){body+=gTipHtml(tp)});
+   });
+  }
+  h+='<div class="gpart'+(open?' open':'')+'" data-gp="'+k+'">'+
+   '<button class="gph" type="button" data-gfold aria-expanded="'+(open?'true':'false')+'"><span class="n">'+esc(pt.t)+'</span><span class="mini"><i style="width:'+(s.t?s.d/s.t*100:0)+'%"></i></span><span class="c" data-gc="'+k+'">'+s.d+'/'+s.t+'</span><span class="arw">▼</span></button>'+
+   '<div class="gpb">'+body+'</div></div>';
+ });
+ box.innerHTML=h||'<div class="ckempty">항목을 불러오지 못했어요.</div>';
+}
+function gPush(id){if(SB.ready)sbUpsert(GP+id,{done:gDone(id)})}
+function gSet(id,on){
+ on=!!on;
+ if(gDone(id)===on)return;
+ groomChk[id]={done:on,_ts:new Date().toISOString()};
+ lsSave();gPush(id);
+ var row=document.querySelector('.gi[data-gid="'+id+'"],.g7r[data-gid="'+id+'"]');
+ if(row){row.classList.toggle('on',on);var b=row.querySelector('[data-gtoggle]');if(b){b.textContent=on?'☑':'☐';b.setAttribute('aria-pressed',on?'true':'false')}}
+ gCounts();
+}
+function gApplyRow(row){
+ if(!row||!row.id)return;
+ var id=String(row.id).slice(GP.length),ts=row.updated_at||'';
+ if(!id)return;
+ if(SB.ts[row.id]&&sbT(ts)&&sbT(SB.ts[row.id])>sbT(ts))return;
+ SB.ts[row.id]=ts;
+ var cur=groomChk[id],data=row.data||{};
+ if(cur&&cur._ts&&sbT(cur._ts)>sbT(ts))return;
+ if(data._del){if(cur){delete groomChk[id];lsSave();gRefresh()}return}
+ var d=!!data.done;
+ if(cur&&!!cur.done===d){cur._ts=ts;return}
+ groomChk[id]={done:d,_ts:ts};
+ lsSave();gRefresh();
+}
+function gMerge(rows){
+ var R={};
+ (rows||[]).forEach(function(r){if(r&&r.id)R[r.id]=r});
+ Object.keys(groomChk||{}).forEach(function(id){
+  var cur=groomChk[id],r=R[GP+id];
+  if(!cur)return;
+  if(!r||sbT(cur._ts)>sbT(r.updated_at))sbUpsert(GP+id,{done:!!cur.done});
+ });
+ (rows||[]).forEach(function(r){
+  if(!r||!r.id)return;
+  var id=r.id.slice(GP.length),cur=groomChk[id],ts=r.updated_at||'';
+  if(cur&&cur._ts&&sbT(cur._ts)>sbT(ts))return;
+  SB.ts[r.id]=ts;
+  if(r.data&&r.data._del){if(cur){delete groomChk[id]}return}
+  var d=!!(r.data&&r.data.done);
+  if(cur&&!!cur.done===d){cur._ts=ts;return}
+  groomChk[id]={done:d,_ts:ts};
+ });
+ lsSave();gRefresh();
+}
+function gRefresh(){var v=document.getElementById('v-groom');if(v&&!v.hidden)gRender()}
+(function(){
+ document.addEventListener('click',function(ev){
+  if(!ev.target||!ev.target.closest)return;
+  var b=ev.target.closest('[data-gtoggle]');
+  if(b){var box=b.closest('[data-gid]');if(!box)return;var id=box.getAttribute('data-gid');gSet(id,!gDone(id));return}
+  var f=ev.target.closest('[data-gfold]');
+  if(f){var part=f.closest('.gpart');if(!part)return;var k=part.getAttribute('data-gp');gOpen[k]=!gOpen[k];part.classList.toggle('open',!!gOpen[k]);f.setAttribute('aria-expanded',gOpen[k]?'true':'false');return}
+  var st=ev.target.closest('#gPrint');
+  if(st){try{window.print()}catch(e){}return}
+  var fa=ev.target.closest('#gFoldAll');
+  if(fa){var any=GROOM.some(function(pp,i){return !gOpen['g'+(i+1)]});
+   if(any){GROOM.forEach(function(p,i){gOpen['g'+(i+1)]=1})}else{gOpen={}}
+   GROOM.forEach(function(p,i){var el=document.querySelector('.gpart[data-gp="g'+(i+1)+'"]');if(el){var op=!!gOpen['g'+(i+1)];el.classList.toggle('open',op);var hb=el.querySelector('[data-gfold]');if(hb)hb.setAttribute('aria-expanded',op?'true':'false')}});
+   fa.textContent=any?'모두 접기':'모두 펼치기';return}
+ });
+})();
 function renderHome(){
  if(!document.getElementById('hKpi'))return;
  var d=Math.ceil((WED-new Date())/864e5);
@@ -1659,7 +2147,7 @@ function renderHome(){
  document.getElementById('hMnl').innerHTML='<div class="hrow"><span>예식일시</span><span>'+esc((M.date||'')+' '+(M.time||''))+'</span></div><div class="hrow"><span>축의대 도착</span><span>'+esc(M.arrive||'미입력')+'</span></div><div class="hrow"><span>최종 인계자</span><span>'+esc(M.owner||'미입력')+'</span></div>';
 }
 function setTab(t){
- var ids={home:'v-home',cost:'v-cost',chk:'v-chk',mnl:'v-mnl'};
+ var ids={home:'v-home',cost:'v-cost',chk:'v-chk',groom:'v-groom',mnl:'v-mnl'};
  if(!ids[t])t='home';
  document.body.dataset.tab=t;
  Object.keys(ids).forEach(function(k){var el=document.getElementById(ids[k]);if(el)el.hidden=(k!==t)});
@@ -1667,6 +2155,7 @@ function setTab(t){
  try{localStorage.setItem('wedding-tab',t)}catch(e){}
  window.scrollTo(0,0);
  if(t==='chk')ckRender();
+ if(t==='groom')gRender();
  if(t==='mnl')mnlFill();
  if(t==='home')renderHome();
 }
