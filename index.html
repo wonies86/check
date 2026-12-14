@@ -423,6 +423,13 @@ body[data-tab="groom"] .gtable td .gck{font-size:9pt!important}
 .eb-chk.off{color:var(--mute)}
 .eb-kv{padding-left:17px;margin:4px 0 0}
 .eb-kv li{margin:2px 0;font-size:12px;line-height:1.65;word-break:keep-all}
+/* ---------- 📖 전자책 범용 가이드북 (빈 양식) ---------- */
+.eb-notice{border:1px solid var(--accent);background:var(--soft);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.7;color:var(--ink);margin:0 0 12px;word-break:keep-all}
+.eb-notice b{color:var(--accent);font-size:12.5px}
+.eb-ws td{height:32px}
+.eb-sub{font-size:12px;font-weight:800;color:var(--ink);margin:12px 0 3px;padding-top:3px;border-top:1px dashed var(--line)}
+.eb-tip{font-size:11.5px;color:var(--mute);line-height:1.65;margin:5px 0 0;word-break:keep-all}
+.eb-when{font-size:11px;color:var(--mute)}
 .hkpi .k.main{background:var(--soft);border-color:transparent}
 .hkpi .k.main .v{color:var(--accent)}
 @media (max-width:420px){
@@ -502,6 +509,15 @@ body[data-tab="ebook"] .eb-toc li span{color:#555!important;font-size:9pt}
 body[data-tab="ebook"] .eb-chk{font-size:9.2pt;line-height:1.5;page-break-inside:avoid;break-inside:avoid}
 body[data-tab="ebook"] .eb-chk.off{color:#444!important}
 body[data-tab="ebook"] .eb-kv li{font-size:9.2pt;line-height:1.5}
+body[data-tab="ebook"] #ebNotice{border:.6pt solid #666!important;background:#f4f4f4!important;color:#111!important;border-radius:0!important;font-size:9pt;line-height:1.5;padding:2mm 2.4mm;margin:0 0 6mm!important}
+body[data-tab="ebook"] #ebNotice b{color:#111!important}
+body[data-tab="ebook"] .eb-notice b{color:#111!important}
+body[data-tab="ebook"] .eb-cover{min-height:196mm;padding:0!important;display:flex;flex-direction:column;justify-content:center}
+body[data-tab="ebook"] .eb-notice{border:.6pt solid #999!important;background:#f4f4f4!important;color:#111!important;border-radius:0!important;font-size:8.8pt;line-height:1.5;padding:2mm 2.4mm;margin:0 0 4mm}
+body[data-tab="ebook"] .eb-ws td{height:9mm}
+body[data-tab="ebook"] .eb-sub{font-size:9.2pt;color:#111!important;border-top:.5pt dashed #aaa!important;margin:3mm 0 1mm;padding-top:1mm;page-break-after:avoid;break-after:avoid}
+body[data-tab="ebook"] .eb-tip{font-size:8.4pt;color:#555!important;margin:1mm 0 0}
+body[data-tab="ebook"] .eb-when{font-size:7.8pt;color:#666!important}
 }
 /* ================= 2026-12-14 · 모바일 가독성 개편 ================= */
 body{word-break:keep-all;overflow-wrap:break-word}
@@ -822,7 +838,8 @@ details.sc[open]::details-content,details.acc[open]::details-content{height:auto
     <button type="button" class="pri" id="ebPrint">🖨️ 인쇄 · PDF로 저장</button>
     <button type="button" id="ebHome">닫기</button>
   </div>
-  <p class="eb-note" id="ebHint" style="margin:0 0 10px">인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 한 권짜리 PDF가 돼요. A4 기준으로 장이 나뉘고, 메뉴·버튼은 인쇄되지 않아요.</p>
+  <p class="eb-notice" id="ebNotice"><b>출판·공유용 범용 가이드북</b><br>개인 지출·축의금·연락처 등 개인정보는 포함되지 않은 출판·공유용 범용 가이드북입니다.</p>
+  <p class="eb-note" id="ebHint" style="margin:0 0 10px">저장된 개인 기록과 상관없이 항상 같은 빈 양식·매뉴얼로 나옵니다. 인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 A4 한 권이 되고, 메뉴·버튼은 인쇄되지 않아요.</p>
   <div class="eb" id="ebBody"></div>
 </section>
 </div>
@@ -2788,112 +2805,239 @@ function gzRefresh(){
 }
 
 /* =========================================================
-   📖 전자책(PDF) — 지금 기록으로 책 한 권을 만든다
+   📖 전자책(PDF) — 출판·공유용 범용 가이드북
+   ⚠ 저장된 지출(expenses)·축의금(gifts)·체크 상태(checklist/groomChk)·
+     매뉴얼 입력값(manual)을 참조하지 않는다. 전부 정적 템플릿만 사용.
    ========================================================= */
+var EB_NOTICE='개인 지출·축의금·연락처 등 개인정보는 포함되지 않은 출판·공유용 범용 가이드북입니다.';
 function ebRow(k,v){return '<tr><th style="width:34%">'+esc(k)+'</th><td>'+esc(v)+'</td></tr>'}
-function ebGroomBlock(pi){
- var p=GROOM[pi];if(!p)return '';
+function ebRawCk(){
+ return CK_RAW.map(function(l){var a=String(l).split('|');
+  return {stage:a[0],cat:a[1]||'기타',title:a[2]||'',owner:a[3]||'',due:a[4]||''}});
+}
+function ebWhen(off){
+ var s=String(off||''),m;
+ if((m=/^pm(\d+)$/.exec(s)))return '예식 '+m[1]+'개월 후';
+ if((m=/^m(\d+)$/.exec(s)))return '약 '+m[1]+'개월 전';
+ if((m=/^w(\d+)$/.exec(s)))return '약 '+m[1]+'주 전';
+ if((m=/^d(\d+)$/.exec(s)))return m[1]==='0'?'예식 당일':'약 '+m[1]+'일 전';
+ if((m=/^p(\d+)$/.exec(s)))return m[1]==='0'?'예식 당일':'예식 '+m[1]+'일 후';
+ return '';
+}
+function ebChkLine(t,extra){
+ return '<div class="eb-chk">☐ '+esc(t)+(extra?' <span class="eb-when">'+esc(extra)+'</span>':'')+'</div>';
+}
+function ebTipLines(arr){
+ return (arr||[]).map(function(t){return '<p class="eb-tip">※ '+esc(t)+'</p>'}).join('');
+}
+function ebBlankRows(n,cols){
+ var h='',i,c;
+ for(i=0;i<n;i++){h+='<tr>';for(c=0;c<cols;c++)h+='<td>&nbsp;</td>';h+='</tr>'}
+ return h;
+}
+function ebGroomCount(){
+ var n=0;
+ GROOM.forEach(function(p){
+  if(p.table){n+=p.table.length;return}
+  (p.g||[]).forEach(function(gr){n+=(gr.items||[]).length});
+ });
+ return n;
+}
+function ebGroomAll(){
  var h='';
- (p.g||[]).forEach(function(gr,gi){
-  if(gr.n)h+='<h3>'+esc(gr.n)+'</h3>';
-  (gr.items||[]).forEach(function(t,ii){
-   var on=gDone('g'+(pi+1)+'-'+(gi+1)+'-'+(ii+1));
-   h+='<div class="eb-chk'+(on?' off':'')+'">'+(on?'☑':'☐')+' '+esc(t)+'</div>';
+ GROOM.forEach(function(p,pi){
+  if(p.t)h+='<h3>'+esc(p.t)+'</h3>';
+  if(p.table){
+   h+='<table class="eb-table eb-ws"><thead><tr><th style="width:20%">역할</th><th style="width:24%">추천 담당</th><th>주요 업무</th><th style="width:22%">우리 담당 (기입)</th></tr></thead><tbody>'+
+    p.table.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>&nbsp;</td></tr>'}).join('')+
+    '</tbody></table>';
+   (p.tips||[]).forEach(function(tp){h+=ebTipLines(tp.a)});
+   return;
+  }
+  (p.g||[]).forEach(function(gr){
+   if(gr.n)h+='<div class="eb-sub">'+esc(gr.n)+'</div>';
+   (gr.tips||[]).forEach(function(tp){h+=ebTipLines(tp.a)});
+   (gr.items||[]).forEach(function(t){h+=ebChkLine(t)});
   });
  });
  return h;
 }
 function ebRender(){
  var box=document.getElementById('ebBody');if(!box)return;
- var tot=sum(expenses),paid=sum(expenses.filter(function(e){return e.paid})),un=tot-paid,B=budgets.total||0,rem=B-tot;
- var T=giftTotals(gifts),net=tot-T.total;
- var d=Math.ceil((WED-new Date())/864e5);
- var ck=checklist||[],ckt=ck.length,ckd=0;ck.forEach(function(it){if(it.status==='done')ckd++});
+ var ck=ebRawCk(),ckt=ck.length,gcnt=ebGroomCount(),gtbl=0;
+ GROOM.forEach(function(p){if(p.table)gtbl+=p.table.length});
+ var gcnt_g=gcnt-gtbl;
+ var MONEY=['예산','계약금','잔금','합계'];
  var h='';
- h+='<section class="eb-cover"><div class="ebk">Our Wedding Guide</div><h1>우리의 실전<br>결혼준비 가이드북</h1>'+
-  '<p class="ebsub">2027.03.28 (일) 11:00 · '+(d>0?'D-'+d:d===0?'D-DAY':'D+'+(-d))+'</p>'+
-  '<p class="ebmeta">신랑 &amp; 신부<br>올인원 결혼 준비 기록</p></section>';
- var M0=manual||mnlDefault();
- h+='<section class="eb-sec"><h2>목차</h2><ol class="eb-toc">'+
-  '<li><b>총 결혼 예산 및 최종 실부담금 정산표</b><span>예산·총지출·결제완료, 분류별 집행, 축의금을 빈 실부담금까지</span></li>'+
-  '<li><b>선금 및 축의금 정산 내역서</b><span>선금·본식 구분, 측별 합계, 하객별 상세 내역과 식권 수량</span></li>'+
-  '<li><b>D-365부터 D-Day까지 실전 체크리스트 '+ckt+'선</b><span>7개 시기·분류별 진행률 요약</span></li>'+
-  '<li><b>신랑 필독 본식 당일 체크리스트 &amp; 시간표</b><span>당일 시간표, 필수 10가지, 도착 후·본식 중 체크</span></li>'+
-  '<li><b>축의대 운영 매뉴얼 &amp; 정산 가이드</b><span>인원별 역할, 식권 넘버링 수칙, 마감·정산, 돌발상황 대처</span></li></ol>'+
-  '<table class="eb-table" style="margin-top:18px"><tbody>'+
-  ebRow('발행일',today().replace(/-/g,'.'))+
-  ebRow('예식일',(M0.date||'2027-03-28').replace(/-/g,'.')+' (일) '+(M0.time||'11:00'))+
-  ebRow('기록 기준','결혼 준비 페이지(check)에 저장된 지출 '+expenses.length+'건 · 축의금 '+gifts.length+'건 · 체크리스트 '+ckt+'개')+
+/* ---------- 표지 (개인 정보 없음) ---------- */
+ h+='<section class="eb-cover"><div class="ebk">Wedding Preparation Bible</div><h1>예비부부 실전<br>결혼준비 바이블</h1>'+
+  '<p class="ebsub">체크리스트 340선 · 예산 정산표 · 신랑/축의대 매뉴얼 올인원 가이드</p>'+
+  '<p class="ebmeta">출판 · 배포용 범용 가이드북<br>예비부부 · 혼주 · 축의대 담당자용</p></section>';
+/* ---------- 안내 + 목차 ---------- */
+ h+='<section class="eb-sec"><h2>이 책에 대하여</h2>'+
+  '<div class="eb-notice"><b>이 책의 안내</b><br>이 책에는 특정 예식일·업체·금액·연락처가 담기지 않습니다. 표지는 범용으로 만들었고, 모든 표와 체크리스트는 빈칸 상태로 인쇄되어 누구나 그대로 채워 쓸 수 있습니다.</div>'+
+  '<table class="eb-table"><tbody>'+
+  ebRow('이 책의 성격','누구나 그대로 인쇄해 쓸 수 있는 빈 양식 + 실전 매뉴얼 모음')+
+  ebRow('사용 방법','① 필요한 장을 인쇄한다 ② 빈칸을 손으로 채운다 ③ 체크리스트는 완료한 항목에 ✓ 표시')+
+  ebRow('금액 단위','원(₩) · 모든 금액 칸은 직접 기입')+
   '</tbody></table>'+
-  '<p class="eb-note">이 책은 이 페이지에 기록된 실제 데이터로 자동 작성돼요. 인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 A4 한 권으로 나옵니다.</p></section>';
-/* 1 */
- h+='<section class="eb-sec"><h2>1. 총 결혼 예산 및 최종 실부담금 정산표</h2>'+
-  '<div class="eb-kpis"><div class="eb-kpi main"><div class="l">실부담금 (총 지출 − 총 축의금)</div><div class="v">'+won(net)+'</div></div>'+
-  '<div class="eb-kpi"><div class="l">총 예산</div><div class="v">'+(B?won(B):'미입력')+'</div></div></div>'+
-  '<h3>정산 요약</h3><table class="eb-table"><tbody>'+
-  ebRow('총 예산',B?won(B):'미입력')+
-  ebRow('총 지출 (예정 포함)',won(tot))+
-  ebRow('결제 완료',won(paid))+
-  ebRow('결제 예정 (잔금·예정)',won(un))+
-  ebRow('총 축의금',won(T.total)+' · 선금 '+T.pre+'건 '+won(T.preAmt)+' / 본식 '+T.day+'건 '+won(T.dayAmt))+
-  ebRow('실부담금',won(net))+
-  ebRow('예산 대비 지출',B?(tot/B*100).toFixed(1)+'%':'–')+
-  ebRow('남은 예산',B?won(rem):'–')+
+  '<h3>목차</h3><ol class="eb-toc">'+
+  '<li><b>결혼 예산 &amp; 지출 정산 워크시트</b><span>예산 배분 원칙, 분류별 예산·계약금·잔금 표, 지출 기록표, 최종 정산</span></li>'+
+  '<li><b>축의금 &amp; 식권 정산 양식</b><span>선금 접수부, 본식 당일 접수부(18줄), 측별 정산 요약, 정산 팁</span></li>'+
+  '<li><b>D-365부터 D-Day까지 실전 체크리스트 '+ckt+'선</b><span>시기·분류별 전체 항목 미체크 서식 + 시기별 팁</span></li>'+
+  '<li><b>신랑 필독 당일 체크리스트 '+gcnt+'선 &amp; 시간표</b><span>범용 당일 시간표, 역할 분담표, PART 1~8 전체 체크리스트</span></li>'+
+  '<li><b>축의대 운영 매뉴얼 &amp; 자체 식권 넘버링 수칙</b><span>당일 전달사항(빈칸), 인원별 역할, 식권 넘버링, 마감·정산, 돌발상황</span></li>'+
+  '</ol>'+
+  '<p class="eb-note">이 책은 특정 예식일·업체·금액에 맞춰 만들어진 기록물이 아니라, 결혼 준비를 처음 시작하는 예비부부와 축의대 담당자가 그대로 활용할 수 있도록 만든 범용 가이드북입니다. 인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 A4 한 권으로 저장됩니다.</p></section>';
+/* ---------- 1장 ---------- */
+ h+='<section class="eb-sec"><h2>1. 결혼 예산 &amp; 지출 정산 워크시트</h2>'+
+  '<p class="eb-note">이 장은 빈 양식입니다. 종이에 인쇄해 손으로 채우거나 스프레드시트에 그대로 옮겨 적으세요.</p>'+
+  '<h3>1-1. 예산 배분 기본 원칙</h3><ol class="eb-kv">'+
+  '<li>총예산을 먼저 확정합니다. 양가 지원금 + 두 사람의 준비 자금 + 예상 축의금을 더하고, 예식 후 생활자금은 빼고 계산하세요.</li>'+
+  '<li>예식장(대관·식대·꽃장식)에 총예산의 35~45%를 배분하는 경우가 가장 많습니다.</li>'+
+  '<li>스드메(스튜디오·드레스·메이크업)는 10~18%, 예물·예단은 10~20%, 혼수·가전은 10~20% 선에서 조정하세요.</li>'+
+  '<li>청첩장·답례품·본식 스냅·사회자·축가처럼 소액인 항목은 합치면 커지므로 5~10%를 따로 잡아 두세요.</li>'+
+  '<li>전체의 5~10%는 ‘여유·예비비’로 남겨 둡니다. 계약 후 추가금이 붙는 일이 반드시 생깁니다.</li>'+
+  '<li>계약 전에는 총액만 보지 말고 부가세·봉사료·원본 파일비·철회 조건까지 확인해 같은 항목으로 비교하세요.</li></ol>'+
+  '<h3>1-2. 분류별 예산 · 계약금 · 잔금 표</h3>'+
+  '<table class="eb-table eb-ws"><colgroup><col style="width:21%"><col style="width:23%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:14%"></colgroup>'+
+  '<thead><tr><th>분류</th><th>업체·내용</th><th class="n">예산</th><th class="n">계약금</th><th class="n">잔금</th><th class="n">합계</th></tr></thead><tbody>'+
+  CATS.map(function(c){return '<tr><td>'+esc(c)+'</td><td>&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>'}).join('')+
+  '<tr><td>여유·예비비</td><td>&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>'+
+  '<tr><td>&nbsp;</td><td>&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>'+
+  '<tr><td><b>합계</b></td><td>&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>'+
   '</tbody></table>'+
-  '<h3>분류별 집행</h3><table class="eb-table"><thead><tr><th>분류</th><th class="n">예산</th><th class="n">지출</th><th class="n">완료</th><th class="n">잔여</th></tr></thead><tbody>'+
-  CATS.map(function(c){var l=expenses.filter(function(e){return e.cat===c}),t=sum(l),p=sum(l.filter(function(e){return e.paid})),cb=budgets.cats[c]||0;return '<tr><td>'+esc(c)+'</td><td class="n">'+(cb?won(cb):'–')+'</td><td class="n">'+won(t)+'</td><td class="n">'+won(p)+'</td><td class="n">'+(cb?(cb<t?'초과 '+won(t-cb):won(cb-t)):'–')+'</td></tr>'}).join('')+
-  '<tr><td><b>합계</b></td><td class="n"><b>'+won(Object.keys(budgets.cats||{}).reduce(function(s,k){return s+num(budgets.cats[k])},0))+'</b></td><td class="n"><b>'+won(tot)+'</b></td><td class="n"><b>'+won(paid)+'</b></td><td class="n"></td></tr>'+
+  '<p class="eb-note">합계 = 계약금 + 중도금 + 잔금 + 추가금. 계약서에 적힌 금액과 결제 예정일을 그대로 옮겨 적고, 결제일이 다가오면 지출 기록표에 한 줄씩 남기세요.</p>'+
+  '<h3>1-3. 지출 기록표</h3>'+
+  '<table class="eb-table eb-ws"><colgroup><col style="width:14%"><col style="width:16%"><col style="width:28%"><col style="width:16%"><col style="width:12%"><col style="width:14%"></colgroup>'+
+  '<thead><tr><th>결제일</th><th>분류</th><th>항목 · 업체</th><th class="n">금액</th><th>결제</th><th>비고</th></tr></thead><tbody>'+
+  ebBlankRows(14,6)+
+  '<tr><td colspan="3"><b>합계</b></td><td class="n">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table>'+
+  '<p class="eb-note">결제 칸에는 ‘완료 / 예정’을 적습니다. 예정 금액까지 모두 더한 값이 총지출이고, 완료된 금액만 더한 값이 이미 나간 돈입니다.</p>'+
+  '<h3>1-4. 최종 정산 (실부담금)</h3>'+
+  '<table class="eb-table eb-ws"><tbody>'+
+  '<tr><th style="width:46%">총예산</th><td>&nbsp;</td></tr>'+
+  '<tr><th>총지출 (예정 포함)</th><td>&nbsp;</td></tr>'+
+  '<tr><th>결제 완료</th><td>&nbsp;</td></tr>'+
+  '<tr><th>결제 예정 (잔금·예정)</th><td>&nbsp;</td></tr>'+
+  '<tr><th>총 축의금</th><td>&nbsp;</td></tr>'+
+  '<tr><th>실부담금 = 총지출 − 총 축의금</th><td>&nbsp;</td></tr>'+
+  '<tr><th>예산 대비 지출 (%)</th><td>&nbsp;</td></tr>'+
+  '<tr><th>남은 예산 = 총예산 − 총지출</th><td>&nbsp;</td></tr>'+
   '</tbody></table>'+
-  (expenses.length?'':'<p class="eb-note">아직 등록된 지출이 없어요. 비용 탭에서 추가하면 이 표가 채워집니다.</p>')+'</section>';
-/* 2 */
- h+='<section class="eb-sec"><h2>2. 선금 및 축의금 정산 내역서</h2>'+
-  '<div class="eb-kpis"><div class="eb-kpi main"><div class="l">총 축의금</div><div class="v">'+won(T.total)+'</div></div>'+
-  '<div class="eb-kpi"><div class="l">식권 지급 합계</div><div class="v">'+T.tk+'매</div></div></div>'+
-  '<h3>측별 · 구분별 합계</h3><table class="eb-table"><thead><tr><th>구분</th><th class="n">신랑측</th><th class="n">신부측</th><th class="n">합계</th></tr></thead><tbody>'+
-  G_KINDS.map(function(k){var l=gifts.filter(function(g){return g.kind===k});return '<tr><td>'+esc(k)+'</td><td class="n">'+won(gzSumAmt(l.filter(function(g){return g.side!=='신부측'})))+'</td><td class="n">'+won(gzSumAmt(l.filter(function(g){return g.side==='신부측'})))+'</td><td class="n"><b>'+won(gzSumAmt(l))+'</b></td></tr>'}).join('')+
-  '<tr><td><b>합계</b></td><td class="n"><b>'+won(T.gt)+'</b></td><td class="n"><b>'+won(T.bt)+'</b></td><td class="n"><b>'+won(T.total)+'</b></td></tr></tbody></table>'+
-  (gifts.length?'<h3>상세 내역 ('+gifts.length+'건)</h3><table class="eb-table"><colgroup><col style="width:14%"><col style="width:9%"><col style="width:19%"><col style="width:15%"><col style="width:17%"><col style="width:14%"><col style="width:12%"></colgroup><thead><tr><th>날짜</th><th>측</th><th>이름</th><th>관계</th><th>구분</th><th class="n">금액</th><th>답례·식권</th></tr></thead><tbody>'+
-   gzSorted(gifts).slice().reverse().map(function(g){return '<tr><td>'+esc(g.date||'예식 당일')+'</td><td>'+gzSideTxt(g.side)+'</td><td>'+esc(g.name||'')+'</td><td>'+esc(g.rel||'')+'</td><td>'+esc(g.kind)+'</td><td class="n">'+won(g.amount)+'</td><td>'+(g.thanks?'답례완료':'답례예정')+(g.ticket?' · '+g.ticket+'매':'')+(g.recv?' · #'+esc(g.recv):'')+'</td></tr>'}).join('')+
-   '<tr><td colspan="5"><b>합계</b></td><td class="n"><b>'+won(T.total)+'</b></td><td><b>식권 '+T.tk+'매</b></td></tr></tbody></table>'
-   :'<p class="eb-note">아직 축의금 기록이 없어요. 축의금 탭에서 남기면 이 장에 자동으로 들어갑니다.</p>')+
-  '<p class="eb-note">선금 = 예식 전에 계좌이체·현금으로 받은 축의금, 본식 = 예식 당일 접수한 축의금. 답례 예정 '+T.notThx+'건.</p></section>';
-/* 3 */
+  '<h3>1-5. 예산 관리 팁</h3><ol class="eb-kv">'+
+  '<li>같은 항목은 같은 이름으로 적으세요. ‘스드메’와 ‘스튜디오’를 섞으면 합계가 어긋납니다.</li>'+
+  '<li>계약금을 낸 날 바로 기록하세요. 나중에 몰아서 적으면 누락이 생깁니다.</li>'+
+  '<li>추가금(원본 추가·드레스 등급 업·헬퍼비·봉사료)은 계약 전에 항목별로 물어보고 예산에 미리 넣어 두세요.</li>'+
+  '<li>잔금은 예식 1~2주 전에 몰립니다. 그 주에 필요한 현금·카드 한도를 미리 확인하세요.</li>'+
+  '<li>축의금은 예식 후에 들어오는 돈입니다. 예식 전 자금 계획에서는 축의금을 빼고 계산하는 편이 안전합니다.</li></ol></section>';
+/* ---------- 2장 ---------- */
+ h+='<section class="eb-sec"><h2>2. 축의금 &amp; 식권 정산 양식</h2>'+
+  '<p class="eb-note">인쇄해서 축의대에 그대로 두고 쓰는 기록 양식입니다. 접수번호는 봉투를 받는 순서대로 001부터 적고, 봉투 겉면에도 같은 번호를 적어 두면 장부와 봉투를 맞출 때 편합니다.</p>'+
+  '<h3>2-1. 선금 접수 기록 (예식 전 계좌이체 · 현금)</h3>'+
+  '<table class="eb-table eb-ws"><colgroup><col style="width:14%"><col style="width:18%"><col style="width:12%"><col style="width:16%"><col style="width:16%"><col style="width:12%"><col style="width:12%"></colgroup>'+
+  '<thead><tr><th>날짜</th><th>성함</th><th>신랑·신부</th><th>관계</th><th class="n">금액</th><th>입금 수단</th><th>답례</th></tr></thead><tbody>'+
+  ebBlankRows(10,7)+'</tbody></table>'+
+  '<h3>2-2. 본식 당일 접수 기록 (18줄)</h3>'+
+  '<table class="eb-table eb-ws"><colgroup><col style="width:12%"><col style="width:19%"><col style="width:12%"><col style="width:15%"><col style="width:16%"><col style="width:12%"><col style="width:14%"></colgroup>'+
+  '<thead><tr><th>접수번호</th><th>성함</th><th>신랑·신부</th><th>관계</th><th class="n">금액</th><th>식권</th><th>답례</th></tr></thead><tbody>'+
+  ebBlankRows(18,7)+
+  '<tr><td colspan="4"><b>합계</b></td><td class="n">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table>'+
+  '<p class="eb-note">이름이 없거나 애매한 봉투는 추측해서 적지 말고 접수번호만 적고 ‘성함 미확인’으로 표시하세요. 식권 칸에는 실제로 건넨 장수를 적어 두면 나중에 식권 집계와 맞출 수 있습니다.</p>'+
+  '<h3>2-3. 정산 요약 (측별 · 구분별)</h3>'+
+  '<table class="eb-table eb-ws"><thead><tr><th style="width:28%">구분</th><th class="n">신랑측</th><th class="n">신부측</th><th class="n">합계</th></tr></thead><tbody>'+
+  ['선금·계좌이체','선금·현금','본식'].map(function(k){return '<tr><td>'+esc(k)+'</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>'}).join('')+
+  '<tr><td><b>금액 합계</b></td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>'+
+  '<tr><td>건수 합계</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>'+
+  '<tr><td>식권 지급 합계</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>'+
+  '<tr><td>답례 예정</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>'+
+  '</tbody></table>'+
+  '<h3>2-4. 정산 팁</h3><ol class="eb-kv">'+
+  '<li>선금은 예식 전에 계좌이체·현금으로 받은 축의금, 본식은 예식 당일 접수한 축의금으로 나눠 기록합니다.</li>'+
+  '<li>봉투를 열 때는 두 사람이 함께 확인하고, 금액은 봉투가 아닌 장부에 먼저 적으세요.</li>'+
+  '<li>장부 합계와 실제 현금이 다르면 접수번호 순서대로 다시 확인하고, 차액은 메모해 인계할 때 함께 넘기세요.</li>'+
+  '<li>현금은 5만원·1만원·5천원·1천원 권종별로 분류해 묶고, 큰 가방에 넣어 자리를 비우지 않습니다.</li>'+
+  '<li>답례품은 하객별로 수량이 달라지므로 받은 즉시 ‘답례’ 칸에 표시해 두면 중복·누락이 줄어듭니다.</li></ol></section>';
+/* ---------- 3장 ---------- */
  h+='<section class="eb-sec"><h2>3. D-365부터 D-Day까지 실전 체크리스트 '+ckt+'선</h2>'+
-  '<div class="eb-kpis"><div class="eb-kpi main"><div class="l">전체 진행률</div><div class="v">'+(ckt?Math.round(ckd/ckt*100):0)+'%</div></div>'+
-  '<div class="eb-kpi"><div class="l">완료 / 전체</div><div class="v">'+ckd+' / '+ckt+'</div></div></div>'+
-  '<table class="eb-table"><thead><tr><th>시기</th><th class="n">완료</th><th class="n">전체</th><th class="n">진행률</th></tr></thead><tbody>'+
-  CK_STAGES.map(function(s){var a=ck.filter(function(it){return it.stage===s.id}),dn=0;a.forEach(function(i){if(i.status==='done')dn++});return '<tr><td>'+esc(s.n)+'</td><td class="n">'+dn+'</td><td class="n">'+a.length+'</td><td class="n">'+(a.length?Math.round(dn/a.length*100):0)+'%</td></tr>'}).join('')+
-  '</tbody></table>';
+  '<p class="eb-note">전체 항목이 미체크 상태로 인쇄됩니다. 시기별·분류별로 묶었고, 항목 옆의 작은 글씨는 권장 시점입니다. 예식일을 정한 뒤 이 책의 시기 표를 우리 일정으로 바꿔 보세요.</p>';
+ var stageIdx={};
+ CK_STAGES.forEach(function(s){stageIdx[s.id]=s.n});
  CK_STAGES.forEach(function(s){
-  var a=ck.filter(function(it){return it.stage===s.id});if(!a.length)return;
-  var cats=[];a.forEach(function(it){if(cats.indexOf(it.cat)<0)cats.push(it.cat)});
-  h+='<h3>'+esc(s.n)+'</h3><table class="eb-table"><thead><tr><th>분류</th><th class="n">완료</th><th class="n">전체</th></tr></thead><tbody>'+
-   cats.map(function(cn){var l=a.filter(function(it){return it.cat===cn}),dn=0;l.forEach(function(i){if(i.status==='done')dn++});return '<tr><td>'+esc(cn)+'</td><td class="n">'+dn+'</td><td class="n">'+l.length+'</td></tr>'}).join('')+
-   '</tbody></table>';
+  var arr=ck.filter(function(it){return it.stage===s.id});
+  if(!arr.length)return;
+  h+='<h3>'+esc(s.n)+' — '+arr.length+'항목</h3>';
+  var tips=(CK_TIPS[s.id]||[]).filter(function(t){return String(t).indexOf('11:00')<0});
+  h+=ebTipLines(tips);
+  var cats=[];
+  arr.forEach(function(it){if(cats.indexOf(it.cat)<0)cats.push(it.cat)});
+  cats.forEach(function(cn){
+   var items=arr.filter(function(it){return it.cat===cn});
+   h+='<div class="eb-sub">'+esc(cn)+'</div>';
+   items.forEach(function(it){
+    var ex=[ebWhen(it.due),it.owner].filter(Boolean).join(' · ');
+    h+=ebChkLine(it.title,ex);
+   });
+  });
  });
- h+='<p class="eb-note">항목별 체크 상태는 앱의 체크리스트 탭에서 바로 바꿀 수 있어요.</p></section>';
-/* 4 */
- h+='<section class="eb-sec"><h2>4. 신랑 필독 본식 당일 체크리스트 &amp; 시간표</h2>'+
-  '<h3>본식 당일 시간표 (예식 11:00 기준)</h3><table class="eb-table"><thead><tr><th style="width:22%">시간</th><th>할 일</th></tr></thead><tbody>'+
-  [['06:30','기상 · 가벼운 식사'],['07:30','헤어 · 메이크업'],['09:30','웨딩홀 도착 · 리허설'],['11:00','예식'],['13:30','정산 · 소품 정리 · 귀가']].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>'}).join('')+
-  '</tbody></table>'+ebGroomBlock(7)+ebGroomBlock(2)+ebGroomBlock(3)+
-  '<p class="eb-note">☑ 는 앱에서 체크한 항목이에요. 인쇄해서 당일 들고 다니면 그대로 체크리스트가 됩니다.</p></section>';
-/* 5 */
- var M=manual||mnlDefault();
- var mrows=[['예식일시',((M.date||'')+' '+(M.time||'')).trim()],['축의대 도착',M.arrive],['신랑측 담당자',[M.groom,M.groomTel].filter(Boolean).join(' / ')],['신부측 담당자',[M.bride,M.brideTel].filter(Boolean).join(' / ')],['주차',[M.parkLoc,M.parkFree,M.parkHow].filter(Boolean).join(' · ')],['식당',[M.hallLoc,M.hallTime].filter(Boolean).join(' · ')],['식권',[M.tkG&&'신랑 '+M.tkG+'장',M.tkB&&'신부 '+M.tkB+'장',M.tkE&&'여분 '+M.tkE+'장'].filter(Boolean).join(' / ')],['대인·소인 기준',M.adult],['식사 안 한 하객',M.swap+(M.swapPlace?' ('+M.swapPlace+')':'')],['식권 추가 승인',[M.approver,M.approverTel].filter(Boolean).join(' / ')],['축의금 최종 인계',[M.owner,M.ownerTel].filter(Boolean).join(' / ')],['ATM · 봉투 보관',[M.atm,M.env].filter(Boolean).join(' / ')],['화장실',M.toilet],['기타',M.note]];
- h+='<section class="eb-sec"><h2>5. 축의대 운영 매뉴얼 &amp; 정산 가이드</h2>'+
-  '<h3>당일 전달사항</h3>'+(mrows.filter(function(r){return r[1]}).length?'<table class="eb-table"><tbody>'+mrows.filter(function(r){return r[1]}).map(function(r){return ebRow(r[0],r[1])}).join('')+'</tbody></table>':'<p class="eb-note">아직 입력 전이에요. 축의대 탭에서 담당자·주차·식권 등을 채우면 이 장에 그대로 들어갑니다.</p>')+
-  '<h3>운영 방법</h3><table class="eb-table"><thead><tr><th style="width:16%">인원</th><th>역할</th></tr></thead><tbody>'+
-  '<tr><td>3명</td><td>1번 식권 담당(하객 측 확인·봉투 받기·식권 지급·봉투 겉면에 식권 수 적기) / 2번 금액 확인(봉투 열어 금액 확인·접수번호·금액 기입) / 3번 장부 담당(이름·금액·식권 수량 기록·현금과 봉투 보관·순서대로 넘기기)</td></tr>'+
-  '<tr><td>2명</td><td>1번 봉투 받기 + 식권 지급 + 수량 기록 / 2번 금액 확인 + 접수번호·금액 기입 + 장부 + 보관 (봉투 하나씩 끝내기)</td></tr></tbody></table>'+
-  '<p class="eb-note">이름이 없거나 애매하면 추측해서 적지 말고 표시만 해주세요.</p>'+
-  '<h3>자체 제작 식권 넘버링 수칙</h3><ol class="eb-kv"><li>001부터 일련번호를 인쇄하고, 신랑측·신부측·소인(어린이)은 색이나 디자인을 다르게.</li><li>봉투 겉면 접수번호와 건넨 식권 번호를 장부에 1:1로 적기.</li><li>혼자 여러 장을 요구하면 “누구 하객이세요?”로 확인하고, 애매하면 명단 확인이나 신랑·신부측 가족에게 연결한 뒤 지급.</li><li>줄이 길어도 봉투 확인 → 식권 지급 순서를 지키고, 몰려오면 한 명씩 세워 순서대로.</li><li>인쇄 전 웨딩홀에 자체 식권 사용 규정(직인·샘플 제출)을 확인.</li></ol>'+
-  '<h3>마감 · 정산</h3><ol class="eb-kv"><li>하객이 거의 안 오면 장부 합계와 실제 받은 돈을 비교</li><li>5만원 / 1만원 / 5천원 / 1천원 권종별 분류</li><li>현금은 큰 가방에 보관하고 자리를 비우지 않기</li><li>봉투는 한곳에 모아 장부·현금·봉투·남은 식권을 인계자에게 직접 전달</li></ol>'+
-  '<h3>돌발상황 대처</h3><table class="eb-table"><thead><tr><th style="width:38%">상황</th><th>대처</th></tr></thead><tbody>'+
-  [['돈을 다시 들려달라고 할 때','현장에서 바로 반환하지 말고 신랑·신부 또는 혼주 확인 후 안내'],['식권을 더 달라고 할 때','기준 확인 후 승인자에게 연락 · 추가 지급 시 봉투와 장부에 추가 수량 기록'],['이름 없는 봉투','접수번호만 적고 ‘성함 미확인’으로 표시'],['수상한 사람','현금·가방·장부를 맡기지 말고 담당자나 웨딩홀 직원 호출'],['장부와 현금이 다를 때','접수번호 순서대로 다시 확인하고 차액은 메모 후 인계']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+
+ h+='<p class="eb-note">이 목록은 결혼 준비의 일반적인 흐름을 기준으로 만든 표준 항목입니다. 거주 지역·예식 형태·양가 관행에 따라 항목을 더하거나 빼서 쓰세요.</p></section>';
+/* ---------- 4장 ---------- */
+ h+='<section class="eb-sec"><h2>4. 신랑 필독 당일 체크리스트 '+gcnt+'선 &amp; 시간표</h2>'+
+  '<p class="eb-note">신랑이 직접 챙겨야 할 준비물과 본식 당일 동선을 모았습니다. 전체 항목이 미체크 상태이니 인쇄해서 하나씩 지워 가세요.</p>'+
+  '<h3>4-1. 범용 본식 당일 시간표</h3>'+
+  '<p class="eb-note">예식 시작 시각을 0분으로 두고 역산한 표준 예시입니다. 가운데 칸에 우리 예식 기준 시각을 직접 적어 쓰세요.</p>'+
+  '<table class="eb-table eb-ws"><thead><tr><th style="width:24%">예식 기준</th><th style="width:26%">우리 시각 (기입)</th><th>할 일</th></tr></thead><tbody>'+
+  [['−4시간 30분','기상 · 가벼운 식사 · 세면'],['−3시간 30분','헤어 · 메이크업 (신랑은 그루밍·예복 준비)'],['−1시간 30분','웨딩홀 도착 · 리허설 · 혼주·하객 맞이 준비'],['0분','예식 · 입장 · 서약 · 행진'],['+30분','가족·하객 사진 촬영 · 인사'],['+1시간 30분','식사 인사 · 축의대·접수 마감 확인'],['+2시간 30분','잔금 정산 · 소품 정리 · 귀가']].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>&nbsp;</td><td>'+r[1]+'</td></tr>'}).join('')+
   '</tbody></table>'+
-  '<h3>필수 준비물</h3><p class="eb-chk">□ 축의금 보관용 큰 가방 &nbsp; □ 식권 &nbsp; □ 장부 &nbsp; □ 볼펜 3개 이상 &nbsp; □ 계산기 &nbsp; □ 권종별 분류용 봉투</p>'+
-  '<p class="eb-note" style="text-align:center;margin-top:14px">— 우리의 실전 결혼준비 가이드북 끝 —</p></section>';
+  '<h3>4-2. 전체 체크리스트 (체크 '+gcnt_g+'+ 역할 분담 10항목 = '+gcnt+')</h3>'+
+  ebGroomAll()+
+  '<p class="eb-note">위 체크 항목은 인쇄 후 완료한 것에 ✓를 하세요. 항목은 예식 규모·진행 방식에 따라 필요한 것만 골라 쓰면 됩니다.</p></section>';
+/* ---------- 5장 ---------- */
+ var BL='<b>담당자</b> ────────── &nbsp;<b>연락처</b> ──────────';
+ h+='<section class="eb-sec"><h2>5. 축의대 운영 매뉴얼 &amp; 자체 식권 넘버링 수칙</h2>'+
+  '<p class="eb-note">축의대 담당자에게 이 장을 그대로 건네고, 빈칸만 손으로 채워 주세요. 당일에는 개인적으로 판단하지 말고 웨딩홀 직원이나 신랑·신부가 정한 담당자에게 알린 뒤 움직입니다.</p>'+
+  '<h3>5-1. 당일 전달사항 (직접 기입)</h3>'+
+  '<table class="eb-table eb-ws"><colgroup><col style="width:30%"><col></colgroup><tbody>'+
+  ebRow('예식일시','')+
+  ebRow('축의대 도착 시간','')+
+  '<tr><th>신랑측 담당자</th><td>'+BL+'</td></tr>'+
+  '<tr><th>신부측 담당자</th><td>'+BL+'</td></tr>'+
+  ebRow('주차 안내','')+
+  ebRow('식당 위치 · 시간','')+
+  ebRow('식권 수량 (신랑 / 신부 / 여분)','')+
+  ebRow('대인 · 소인 기준','')+
+  ebRow('식사 안 한 하객 처리','')+
+  '<tr><th>식권 추가 승인</th><td>'+BL+'</td></tr>'+
+  '<tr><th>축의금 최종 인계</th><td>'+BL+'</td></tr>'+
+  ebRow('ATM · 봉투 보관 장소','')+
+  ebRow('화장실 · 기타 안내','')+
+  ebRow('특이사항','')+
+  '</tbody></table>'+
+  '<h3>5-2. 인원별 역할 분담</h3>'+
+  '<table class="eb-table"><thead><tr><th style="width:14%">인원</th><th>역할</th></tr></thead><tbody>'+
+  '<tr><td>3명</td><td>1번 식권 담당(하객 측 확인 · 봉투 받기 · 식권 지급 · 봉투 겉면에 식권 수 적기) / 2번 금액 확인(봉투 열어 금액 확인 · 접수번호와 금액 기입) / 3번 장부 담당(성함·금액·식권 수량 기록 · 현금과 봉투 보관 · 순서대로 넘기기)</td></tr>'+
+  '<tr><td>2명</td><td>1번 봉투 받기 + 식권 지급 + 수량 기록 / 2번 금액 확인 + 접수번호·금액 기입 + 장부 + 보관 (봉투 하나씩 끝내기)</td></tr>'+
+  '</tbody></table>'+
+  '<p class="eb-note">이름이 없거나 애매하면 추측해서 적지 말고 표시만 해주세요. 한 사람이 몰려오는 인원을 혼자 처리하지 않도록, 줄이 길면 한 명씩 세워 순서대로 받습니다.</p>'+
+  '<h3>5-3. 자체 제작 식권 넘버링 수칙</h3><ol class="eb-kv">'+
+  '<li>001부터 일련번호를 인쇄하고, 신랑측·신부측·소인(어린이)은 색이나 디자인을 다르게 만듭니다.</li>'+
+  '<li>봉투 겉면 접수번호와 건넨 식권 번호를 장부에 1:1로 적습니다.</li>'+
+  '<li>혼자 여러 장을 요구하면 “누구 하객이세요?”로 확인하고, 애매하면 명단 확인이나 신랑·신부측 가족에게 연결한 뒤 지급합니다.</li>'+
+  '<li>줄이 길어도 봉투 확인 → 식권 지급 순서를 지키고, 몰려오면 한 명씩 세워 순서대로 처리합니다.</li>'+
+  '<li>인쇄 전 웨딩홀에 자체 식권 사용 규정(직인·샘플 제출 등)을 확인합니다.</li>'+
+  '<li>남은 식권은 번호대별로 묶어 몇 장이 남았는지 마감 때 바로 확인할 수 있게 합니다.</li></ol>'+
+  '<h3>5-4. 마감 · 정산</h3><ol class="eb-kv">'+
+  '<li>하객이 거의 오지 않으면 장부 합계와 실제 받은 돈을 비교합니다.</li>'+
+  '<li>현금은 5만원 / 1만원 / 5천원 / 1천원 권종별로 분류합니다.</li>'+
+  '<li>현금은 큰 가방에 보관하고 자리를 비우지 않습니다.</li>'+
+  '<li>봉투는 한곳에 모아 장부·현금·봉투·남은 식권을 인계자에게 직접 전달하고, 인계 시간과 금액을 장부에 남깁니다.</li>'+
+  '<li>식권 잔량과 식사 인원을 웨딩홀 담당자와 함께 확인한 뒤 마감합니다.</li></ol>'+
+  '<h3>5-5. 돌발상황 대처</h3>'+
+  '<table class="eb-table"><thead><tr><th style="width:38%">상황</th><th>대처</th></tr></thead><tbody>'+
+  [['돈을 다시 들려달라고 할 때','현장에서 바로 반환하지 말고 신랑·신부 또는 혼주 확인 후 안내'],['식권을 더 달라고 할 때','기준 확인 후 승인자에게 연락 · 추가 지급 시 봉투와 장부에 추가 수량 기록'],['이름 없는 봉투','접수번호만 적고 ‘성함 미확인’으로 표시'],['수상한 사람','현금·가방·장부를 맡기지 말고 담당자나 웨딩홀 직원 호출'],['장부와 현금이 다를 때','접수번호 순서대로 다시 확인하고 차액은 메모 후 인계'],['하객이 몰릴 때','한 명씩 세워 순서대로 · 봉투 확인과 식권 지급을 분리']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+
+  '</tbody></table>'+
+  '<h3>5-6. 필수 준비물</h3><p class="eb-chk">☐ 축의금 보관용 큰 가방 &nbsp; ☐ 식권 &nbsp; ☐ 장부 &nbsp; ☐ 볼펜 3개 이상 &nbsp; ☐ 계산기 &nbsp; ☐ 권종별 분류용 봉투 &nbsp; ☐ 접수번호 스티커(선택)</p>'+
+  '<p class="eb-note" style="text-align:center;margin-top:16px">— 예비부부 실전 결혼준비 바이블 끝 —</p></section>';
  box.innerHTML=h;
 }
 /* --- 축의금 · 전자책 이벤트 --- */
