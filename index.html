@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>결혼 준비 · 비용·체크리스트·축의대</title>
+<title>결혼 준비 · 비용·축의금·체크리스트·축의대·전자책</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E">
 <style>
 :root{--bg:#faf6f4;--card:#fff;--ink:#2b2523;--mute:#7a6f6a;--line:#ece4df;--accent:#c4577a;--soft:#f9e6ed;--ok:#2f8f6b;--warn:#d98324;--bad:#d1453b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -346,33 +346,194 @@ body[data-tab="groom"] .gtable th{background:#eee!important;font-weight:700!impo
 body[data-tab="groom"] .gtable tr.on td{color:#555!important}
 body[data-tab="groom"] .gtable td .gck{font-size:9pt!important}
 }
+/* ================= 🎁 축의금 · 📖 전자책 · 모바일 개편 ================= */
+:root{--groom:#2c6ad0;--groombg:#e7f0ff;--bride:#c8447a;--bridebg:#fde8f0}
+.hd-left{min-width:0}
+.gkpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.gkpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-width:0}
+.gkpi .l{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gkpi .v{font-size:18px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:-.4px;white-space:nowrap}
+.gkpi .c{font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gkpi.main{background:var(--soft);border-color:transparent}
+.gkpi.main .v{color:var(--accent)}
+.gseg{display:flex;gap:5px;margin:0 0 8px}
+.gseg button{flex:1 1 0;min-width:0;font-size:12px;padding:8px 2px;border-radius:99px;background:var(--card);color:var(--mute);border:1px solid var(--line);white-space:nowrap;min-height:0;font-variant-numeric:tabular-nums}
+.gseg button.on{background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:700}
+.gsearch{display:flex;gap:6px;margin-bottom:8px}
+.gsearch input{flex:1;min-width:0}
+.gsum{font-size:11.5px;color:var(--mute);margin:0 0 9px;line-height:1.5}
+.gsum b{color:var(--ink)}
+.glist{display:flex;flex-direction:column;gap:8px;padding-bottom:74px}
+.gc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;min-height:0}
+.gc:active{background:var(--bg)}
+.gc-top{display:flex;align-items:center;gap:6px;min-width:0}
+.gsb{flex:0 0 auto;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;line-height:1.5}
+.gsb.g{background:var(--groombg);color:var(--groom)}
+.gsb.b{background:var(--bridebg);color:var(--bride)}
+.gn{font-size:15px;font-weight:700;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grel{font-size:11.5px;color:var(--mute);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gamt{flex:0 0 auto;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.gc-bot{display:flex;align-items:center;gap:5px;margin-top:8px;flex-wrap:wrap}
+.gb{font-size:10.5px;padding:2px 7px;border-radius:99px;line-height:1.5;border:1px solid transparent;white-space:nowrap}
+.gb.pre{background:#fdf0e0;color:#a9682a}
+.gb.day{background:var(--bg);color:var(--mute);border-color:var(--line)}
+.gb.thk{background:#e4f6ee;color:var(--ok)}
+.gb.tkt{background:var(--bg);color:var(--ink);border-color:var(--line);font-variant-numeric:tabular-nums}
+.gdate{margin-left:auto;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.gempty{color:var(--mute);text-align:center;padding:28px 12px;line-height:1.7;font-size:13px}
+.gfab{position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--accent);border-color:var(--accent);color:#fff;font-size:13.5px;font-weight:700;padding:12px 19px;border-radius:99px;box-shadow:0 6px 18px rgba(196,87,122,.34);min-height:0}
+.g2col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px}
+.g2col>*{min-width:0}
+#gSheet select,#gSheet input,#gSheet textarea{width:100%;max-width:100%}
+#gSheet label.mf{margin-bottom:9px}
+.gdel{width:100%;color:var(--bad);border-color:var(--bad);background:var(--card);margin-top:2px}
+.ebbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;background:var(--card);border:1px dashed var(--accent);border-radius:14px;padding:11px 14px;margin:0 0 12px;text-align:left;min-height:0}
+.ebbtn span{font-size:13.5px;font-weight:700;color:var(--accent)}
+.ebbtn em{font-size:11.5px;color:var(--mute);font-style:normal}
+.eb{max-width:820px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px 26px}
+.eb-cover{text-align:center;padding:34px 10px 30px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.eb-cover .ebk{font-size:11px;letter-spacing:.34em;color:var(--mute);text-transform:uppercase}
+.eb-cover h1{font-size:30px;line-height:1.28;margin:12px 0 0;letter-spacing:-.6px}
+.eb-cover .ebsub{margin:12px 0 0;font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.06em}
+.eb-cover .ebmeta{margin:16px 0 0;font-size:12.5px;color:var(--mute);line-height:1.9}
+.eb-sec{margin:24px 0 0}
+.eb-sec h2{font-size:17px;margin:0 0 12px;padding:0 0 7px;border-bottom:2px solid var(--ink)}
+.eb-sec h3{font-size:13px;margin:15px 0 6px;color:var(--accent)}
+.eb-toc{margin:6px 0 0;padding-left:20px;font-size:13.5px;line-height:2.1}
+.eb-toc li{padding-left:3px}
+.eb-toc li b{font-weight:700}
+.eb-toc li span{display:block;font-size:11.5px;color:var(--mute);line-height:1.6;margin:1px 0 8px}
+.eb-table,.eb-table tbody,.eb-table tr,.eb-table th,.eb-table td{white-space:normal}
+.eb-table{width:100%;min-width:0;border-collapse:collapse;font-size:12px;table-layout:fixed}
+.eb-table th,.eb-table td{border:1px solid var(--line);padding:6px 7px;word-break:keep-all;vertical-align:top;line-height:1.45}
+.eb-table th{background:var(--bg);color:var(--mute);font-weight:700;text-align:left;font-size:11.5px}
+.eb-table td.n,.eb-table th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.eb-note{font-size:11.5px;color:var(--mute);line-height:1.7;margin:8px 0 0;word-break:keep-all}
+.eb-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.eb-kpi{border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+.eb-kpi .l{font-size:11px;color:var(--mute)}
+.eb-kpi .v{font-size:15px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.eb-kpi.main{background:var(--soft);border-color:transparent}
+.eb-kpi.main .v{color:var(--accent)}
+.ebbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.ebbar button{flex:1 1 150px;font-size:13px}
+.ebbar .pri{font-weight:700}
+@media (min-width:761px){#v-gift{max-width:880px;margin:0 auto}}
+.eb-chk{font-size:12px;line-height:1.75;margin:2px 0 0;padding-left:2px;word-break:keep-all}
+.eb-chk.off{color:var(--mute)}
+.eb-kv{padding-left:17px;margin:4px 0 0}
+.eb-kv li{margin:2px 0;font-size:12px;line-height:1.65;word-break:keep-all}
+.hkpi .k.main{background:var(--soft);border-color:transparent}
+.hkpi .k.main .v{color:var(--accent)}
+@media (max-width:420px){
+.gkpi{padding:9px 9px;border-radius:12px}
+.gkpi .v{font-size:15px}
+.gkpi .l{font-size:10.5px}
+.gkpi .c{font-size:10px}
+.gseg button{font-size:11.5px;padding:7px 0}
+.gamt{font-size:14px}
+.gn{font-size:14.5px}
+}
+@media (max-width:760px){
+header{gap:6px;margin-bottom:8px;align-items:center}
+h1{font-size:17px}
+#dday{font-size:11.5px;line-height:1.4;margin-top:1px}
+.hdr-r{gap:5px}
+#mode{font-size:11px;padding:4px 8px}
+#themeBtn{padding:3px 7px;min-height:0;font-size:13px}
+#sbOpen{padding:4px 8px;font-size:11px}
+.topnav{display:none}
+.hdday{padding:12px 14px;border-radius:14px;margin-bottom:10px}
+.hdday .big{font-size:34px}
+.hkpi{gap:7px;margin-bottom:10px}
+.hkpi .k{padding:9px 10px;border-radius:11px}
+.hkpi .k .l{font-size:10.5px}
+.hkpi .k .v{font-size:15px}
+#tabs{display:flex;align-items:stretch;padding-bottom:env(safe-area-inset-bottom,0px)}
+#tabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 0 5px;font-size:10.5px;line-height:1.15;border:0;border-radius:0;background:transparent;color:var(--mute);white-space:nowrap}
+#tabs button .ic{font-size:17px;line-height:1.1;font-style:normal;display:block}
+#tabs button .lb{font-size:10.5px;display:block}
+#tabs button.on{color:var(--accent);font-weight:800;box-shadow:inset 0 2px 0 var(--accent)}
+#tabs button.on .ic{transform:translateY(-1px)}
+.wrap{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+.gfab{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.eb{padding:14px 12px 20px;border-radius:12px}
+.eb-cover{padding:18px 4px 18px}
+.eb-cover h1{font-size:23px}
+.eb-cover .ebk{font-size:10px;letter-spacing:.26em}
+.eb-cover .ebmeta{margin-top:12px;font-size:11.5px}
+.eb-sec{margin-top:18px}
+.eb-sec h2{font-size:15.5px}
+.eb-table{font-size:11.5px}
+.eb-table th,.eb-table td{padding:5px 5px}
+.eb-kpi .v{font-size:13.5px}
+.mtips{font-size:12px}
+}
+/* ---------- 📖 전자책 인쇄 (A4 · 흑백 미니멀) ---------- */
+@media print{
+@page{size:A4;margin:16mm 15mm}
+body[data-tab="ebook"] .wrap{display:block!important;max-width:none!important;padding:0!important;margin:0!important}
+body[data-tab="ebook"] header,body[data-tab="ebook"] #topnav,body[data-tab="ebook"] #tabs,body[data-tab="ebook"] .ebbar,body[data-tab="ebook"] .gfab,body[data-tab="ebook"] #printArea,body[data-tab="ebook"] #ebHint{display:none!important}
+body[data-tab="ebook"] .view:not(#v-ebook){display:none!important}
+body[data-tab="ebook"] #v-ebook{display:block!important}
+body[data-tab="ebook"]{background:#fff!important;color:#111!important}
+body[data-tab="ebook"] .eb{background:#fff!important;border:0!important;border-radius:0!important;padding:0!important;max-width:none!important;color:#111!important;font:10.5pt/1.6 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+body[data-tab="ebook"] .eb-cover{page-break-after:always;break-after:page;border-bottom:0;padding:24mm 0 0;margin:0}
+body[data-tab="ebook"] .eb-cover .ebk{color:#555!important}
+body[data-tab="ebook"] .eb-cover h1{color:#111!important;font-size:26pt;margin-top:8mm}
+body[data-tab="ebook"] .eb-cover .ebsub{color:#333!important;font-size:12pt}
+body[data-tab="ebook"] .eb-cover .ebmeta{color:#444!important;font-size:10.5pt}
+body[data-tab="ebook"] .eb-sec{page-break-before:always;break-before:page;margin:0}
+body[data-tab="ebook"] .eb-sec:first-of-type{page-break-before:avoid;break-before:avoid}
+body[data-tab="ebook"] .eb-sec h2{color:#111!important;font-size:14pt;border-bottom:1.6pt solid #111;padding-bottom:2mm;margin:0 0 4mm;page-break-after:avoid;break-after:avoid}
+body[data-tab="ebook"] .eb-sec h3{color:#111!important;font-size:10.5pt;margin:5mm 0 2mm;page-break-after:avoid;break-after:avoid}
+body[data-tab="ebook"] .eb-table{font-size:8.8pt;table-layout:fixed}
+body[data-tab="ebook"] .eb-table th,body[data-tab="ebook"] .eb-table td{border:.6pt solid #999!important;padding:1.2mm 1.6mm;background:#fff!important;color:#111!important}
+body[data-tab="ebook"] .eb-table th{background:#eee!important;font-weight:700}
+body[data-tab="ebook"] .eb-table tr{page-break-inside:avoid;break-inside:avoid}
+body[data-tab="ebook"] .eb-note{color:#555!important}
+body[data-tab="ebook"] .eb-kpis{gap:3mm;margin-bottom:4mm}
+body[data-tab="ebook"] .eb-kpi{border:.6pt solid #999!important;background:#fff!important}
+body[data-tab="ebook"] .eb-kpi.main{background:#f1f1f1!important}
+body[data-tab="ebook"] .eb-kpi .v{color:#111!important;font-size:11pt}
+body[data-tab="ebook"] .eb-kpi .l{color:#444!important}
+body[data-tab="ebook"] .eb-toc{line-height:1.9;font-size:10.5pt}
+body[data-tab="ebook"] .eb-toc li span{color:#555!important;font-size:9pt}
+body[data-tab="ebook"] .eb-chk{font-size:9.2pt;line-height:1.5;page-break-inside:avoid;break-inside:avoid}
+body[data-tab="ebook"] .eb-chk.off{color:#444!important}
+body[data-tab="ebook"] .eb-kv li{font-size:9.2pt;line-height:1.5}
+}
 </style>
 </head>
 <body data-tab="home">
 <div class="wrap">
 <header>
-  <div><h1>💍 결혼 준비</h1><p class="sub" id="dday"></p></div>
+  <div class="hd-left"><h1>💍 결혼 준비</h1><p class="sub" id="dday"></p></div>
   <div class="hdr-r">
     <button class="chip" id="mode" type="button" title="눌러서 공유 설정 열기">연결 중…</button>
     <button id="themeBtn" type="button" title="다크/라이트 전환" aria-label="다크 라이트 전환">🌙</button>
-    <button id="sbOpen" type="button">☁ 공유 설정</button>
+    <button id="sbOpen" type="button" title="공유 설정" aria-label="공유 설정">☁ 공유</button>
   </div>
 </header>
 <nav class="topnav" id="topnav" aria-label="화면 전환">
   <button type="button" data-t="home">🏠 홈</button>
   <button type="button" data-t="cost">💰 비용 관리</button>
+  <button type="button" data-t="gift">🎁 축의금</button>
   <button type="button" data-t="chk">📋 체크리스트</button>
   <button type="button" data-t="groom">🤵 신랑 체크리스트</button>
   <button type="button" data-t="mnl">💌 축의대 매뉴얼</button>
+  <button type="button" data-t="ebook">📖 전자책</button>
 </nav>
 <section class="view" id="v-home">
   <div class="hcol">
     <div class="hdday"><div class="lbl">예식일</div><div class="big" id="hD">–</div><div class="sub" id="hDsub"></div></div>
     <div class="hkpi" id="hKpi"></div>
-    <div class="card"><div class="sec-h"><h2>📋 체크리스트 진행률</h2><button type="button" class="hgo-btn" data-go="chk">전체 보기 ›</button></div><div id="hChk"></div></div>
+    <button type="button" class="ebbtn" id="ebOpen" data-go="ebook"><span>📖 전자책(PDF) 발행</span><em>지금까지 기록으로 한 권 만들기</em></button>
+    <div class="card"><div class="sec-h"><h2>💸 다가오는 잔금</h2><button type="button" class="hgo-btn" data-go="cost">비용 관리 ›</button></div><div id="hPay"></div></div>
+    <div class="card"><div class="sec-h"><h2>🎁 축의금 현황</h2><button type="button" class="hgo-btn" data-go="gift">축의금 관리 ›</button></div><div id="hGift"></div></div>
   </div>
   <div class="hcol">
-    <div class="card"><div class="sec-h"><h2>💸 다가오는 결제</h2><button type="button" class="hgo-btn" data-go="cost">비용 관리 ›</button></div><div id="hPay"></div></div>
+    <div class="card"><div class="sec-h"><h2>📋 체크리스트 진행률</h2><button type="button" class="hgo-btn" data-go="chk">전체 보기 ›</button></div><div id="hChk"></div></div>
     <div class="card"><div class="sec-h"><h2>⏰ 체크리스트 마감 임박</h2><button type="button" class="hgo-btn" data-go="chk">체크리스트 ›</button></div><div id="hDue"></div></div>
     <div class="card"><div class="sec-h"><h2>💌 축의대 매뉴얼</h2><button type="button" class="hgo-btn" data-go="mnl">매뉴얼 ›</button></div><div id="hMnl"></div></div>
   </div>
@@ -439,6 +600,14 @@ body[data-tab="groom"] .gtable td .gck{font-size:9pt!important}
 </main>
 </div>
 </section>
+<section class="view" id="v-gift" hidden>
+  <div class="gkpis" id="gKpi"></div>
+  <div class="gseg" id="gSeg" aria-label="축의금 필터"></div>
+  <div class="gsearch"><input id="gq" placeholder="🔍 이름·관계 검색" autocomplete="off" spellcheck="false"></div>
+  <div class="gsum" id="gSum"></div>
+  <div class="glist" id="giftList"></div>
+  <button type="button" class="gfab" id="gAdd">＋ 축의금 추가</button>
+</section>
 <section class="view" id="v-chk" hidden>
   <div class="ckprog" id="ckProg"></div>
   <div class="ckf" id="ckStages" aria-label="시기 필터"></div>
@@ -458,6 +627,17 @@ body[data-tab="groom"] .gtable td .gck{font-size:9pt!important}
 </section>
 <section class="view" id="v-mnl" hidden>
   <div class="mtips"><b>축의대 담당자에게 이 화면을 그대로 보여주거나, 아래 “공유용 텍스트 복사”로 보내면 돼요.</b><br>돌발상황이 생기면 개인적으로 판단하지 말고 웨딩홀 직원이나 신랑·신부가 정한 담당자에게 알린 뒤 대처하세요. 축의대는 비우지 말고 깔끔한 복장으로!</div>
+  <div class="card">
+    <div class="sec-h"><h2>0) 자체 제작 식권 넘버링 수칙</h2><span class="chip">중요</span></div>
+    <p class="m" style="margin:0 0 8px">직접 인쇄한 식권은 그 자체로 우리 것만 확인되는 장치가 돼요. 당일엔 줄이 길어서 일일이 전산 확인은 못 하니, 아래 네 가지만 지키면 돼요.</p>
+    <table class="mrr"><tbody>
+      <tr><td class="k">일련번호 인쇄</td><td>001부터 순서대로 번호를 넣어 인쇄. 신랑측·신부측·소인(어린이)은 색이나 디자인을 다르게 해서 한눈에 구분</td></tr>
+      <tr><td class="k">봉투 접수번호 1:1</td><td>봉투 겉면에 접수번호를 적고, 건네는 식권 번호를 장부에 같이 적기 → 봉투와 식권이 1:1로 묶여서 나중에 대조 가능</td></tr>
+      <tr><td class="k">혼자 여러 장 요구</td><td>바로 거절하지 말고 “누구 하객이세요?”로 확인 → 애매하면 명단 확인이나 신랑·신부측 가족에게 연결한 뒤 지급</td></tr>
+      <tr><td class="k">바쁠 때</td><td>줄이 길어도 봉투 확인 → 식권 지급 순서를 지키고, 몰려오면 1번 담당이 한 명씩 세워 순서대로</td></tr>
+    </tbody></table>
+    <p class="mtips" style="margin:8px 0 0">인쇄 전 웨딩홀에 자체 식권 사용 규정(직인·샘플 제출·전날 확인 여부)을 한 번 물어보세요.</p>
+  </div>
   <div class="card">
     <div class="sec-h"><h2>1) 신랑·신부 전달사항</h2><span class="m" id="mnlState">이 기기에만 저장</span></div>
     <p class="m" style="margin:0 0 10px">여기 적은 내용이 공유용 텍스트와 인쇄본에 그대로 들어가요. 비어 있어도 템플릿으로 바로 쓸 수 있어요.</p>
@@ -508,6 +688,14 @@ body[data-tab="groom"] .gtable td .gck{font-size:9pt!important}
     <h2>5) 필수 준비물</h2>
     <div class="mchk"><span>축의금 보관용 큰 가방</span><span>식권</span><span>장부</span><span>볼펜 3개 이상</span><span>계산기</span><span>권종별 분류용 봉투</span></div>
   </div>
+</section>
+<section class="view" id="v-ebook" hidden>
+  <div class="ebbar">
+    <button type="button" class="pri" id="ebPrint">🖨️ 인쇄 · PDF로 저장</button>
+    <button type="button" id="ebHome">닫기</button>
+  </div>
+  <p class="eb-note" id="ebHint" style="margin:0 0 10px">인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 한 권짜리 PDF가 돼요. A4 기준으로 장이 나뉘고, 메뉴·버튼은 인쇄되지 않아요.</p>
+  <div class="eb" id="ebBody"></div>
 </section>
 </div>
 <div id="printArea"></div>
@@ -581,13 +769,47 @@ body[data-tab="groom"] .gtable td .gck{font-size:9pt!important}
   </div>
   <div class="sheet-foot"><button id="ckCancel" type="button">취소</button><button id="ckSaveBtn" type="button" class="pri">저장</button></div>
 </section>
-<nav class="tabs" id="tabs"><button data-t="home">🏠 홈</button><button data-t="cost">💰 비용</button><button data-t="chk">📋 체크</button><button data-t="groom">🤵 신랑</button><button data-t="mnl">💌 축의대</button></nav>
+<nav class="tabs" id="tabs" aria-label="화면 전환">
+  <button data-t="home"><span class="ic">🏠</span><span class="lb">홈</span></button>
+  <button data-t="cost"><span class="ic">💰</span><span class="lb">비용</span></button>
+  <button data-t="gift"><span class="ic">🎁</span><span class="lb">축의금</span></button>
+  <button data-t="chk"><span class="ic">📋</span><span class="lb">체크</span></button>
+  <button data-t="groom"><span class="ic">🤵</span><span class="lb">신랑</span></button>
+  <button data-t="mnl"><span class="ic">💌</span><span class="lb">축의대</span></button>
+</nav>
+<!-- ============ 🎁 축의금 입력·수정 ============ -->
+<div class="sbfix" id="gBd"></div>
+<section class="sheet" id="gSheet" role="dialog" aria-modal="true" aria-labelledby="gTitle" aria-hidden="true" inert>
+  <div class="sheet-head">
+    <div class="grab"></div>
+    <div class="sheet-title-row">
+      <h2 id="gTitle">축의금 추가</h2>
+      <button class="sheet-close" id="gClose" type="button" aria-label="닫기">✕</button>
+    </div>
+  </div>
+  <div class="sheet-body">
+    <label class="mf">이름 (필수)<input id="gName" maxlength="40" placeholder="예: 김00" autocomplete="off"></label>
+    <div class="g2col">
+      <label class="mf">측<select id="gSide"><option>신랑측</option><option>신부측</option></select></label>
+      <label class="mf">구분<select id="gKind"><option>선금·계좌이체</option><option>선금·현금</option><option>본식</option></select></label>
+      <label class="mf">관계<input id="gRel" maxlength="30" placeholder="직장·대학·친척" autocomplete="off"></label>
+      <label class="mf">금액(원)<input id="gAmt" inputmode="numeric" placeholder="0"></label>
+      <label class="mf">답례<select id="gThx"><option value="0">답례 예정</option><option value="1">답례 완료</option></select></label>
+      <label class="mf">식권 수량<input id="gTk" type="number" min="0" max="30" inputmode="numeric" value="1"></label>
+      <label class="mf">받은 날짜<input type="date" id="gDate"></label>
+      <label class="mf">접수번호 (선택)<input id="gRecv" maxlength="10" placeholder="예: 12"></label>
+    </div>
+    <label class="mf">메모<input id="gMemo" maxlength="80" placeholder="예: 2차 참석, 답례품 택배" autocomplete="off"></label>
+    <button class="gdel" id="gDel" type="button">이 축의금 삭제</button>
+  </div>
+  <div class="sheet-foot"><button id="gCancel" type="button">취소</button><button id="gSave" type="button" class="pri">저장</button></div>
+</section>
 <script>
 var CATS=['예식장','스드메','예물·예단','예복·한복','혼수·가전','신혼여행','청첩장·답례품','본식 스냅·영상','상견례·양가','뷰티·관리','기타'];
 var TYPES=['전액','계약금','중도금','잔금','추가금'];
 var SIDES=['공동','신랑측','신부측'];
 var WED=new Date('2027-03-28T11:00:00');
-var expenses=[],budgets={total:0,cats:{}},db=null,pendingDel=null,LS='wedding-budget-v1',checklist=null,manual=null,groomChk={};
+var expenses=[],budgets={total:0,cats:{}},db=null,pendingDel=null,LS='wedding-budget-v1',checklist=null,manual=null,groomChk={},gifts=[];
 var $=function(s){return document.querySelector(s)};
 var won=function(n){return (Math.round(n)||0).toLocaleString('ko-KR')+'원'};
 var num=function(v){return parseInt(String(v).replace(/[^\d]/g,''),10)||0};
@@ -603,8 +825,8 @@ opts($('#fcat'),CATS,'전체 분류');opts($('#fside'),SIDES,'전체 부담');
 $('#date').value=today();
 
 /* ---------- storage ---------- */
-function lsLoad(){try{var d=JSON.parse(localStorage.getItem(LS)||'null');if(d){expenses=d.expenses||[];budgets=d.budgets||budgets;checklist=Array.isArray(d.checklist)?d.checklist:null;manual=d.manual||null;groomChk=(d.groom&&typeof d.groom==='object')?d.groom:{}}}catch(e){}}
-function lsSave(){try{localStorage.setItem(LS,JSON.stringify({expenses:expenses,budgets:budgets,checklist:checklist||[],manual:manual||null,groom:groomChk||{}}))}catch(e){}}
+function lsLoad(){try{var d=JSON.parse(localStorage.getItem(LS)||'null');if(d){expenses=d.expenses||[];budgets=d.budgets||budgets;checklist=Array.isArray(d.checklist)?d.checklist:null;manual=d.manual||null;groomChk=(d.groom&&typeof d.groom==='object')?d.groom:{};gifts=Array.isArray(d.gifts)?d.gifts:[]}}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({expenses:expenses,budgets:budgets,checklist:checklist||[],manual:manual||null,groom:groomChk||{},gifts:gifts||[]}))}catch(e){}}
 function saveExp(e){
   var i=expenses.findIndex(function(x){return x.id===e.id});
   if(i>=0)expenses[i]=e;else expenses.push(e);
@@ -734,9 +956,9 @@ function b64d(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='='
 function pipe(u,S){var st=new S('deflate-raw'),w=st.writable.getWriter();w.write(u);w.close();return new Response(st.readable).arrayBuffer().then(function(b){return new Uint8Array(b)})}
 function packData(){
   var bc={};CATS.forEach(function(c){if(budgets.cats[c])bc[c]=budgets.cats[c]});
-  return JSON.stringify({b:[budgets.total||0,bc],e:expenses.map(function(e){return [e.id,e.date,e.cat,e.item,e.vendor||'',e.amount,e.type,e.side,e.method,e.paid?1:0,e.note||'',e.link||'',e.detail||'',e.udate||'',e.udone?1:0]})});
+  return JSON.stringify({b:[budgets.total||0,bc],e:expenses.map(function(e){return [e.id,e.date,e.cat,e.item,e.vendor||'',e.amount,e.type,e.side,e.method,e.paid?1:0,e.note||'',e.link||'',e.detail||'',e.udate||'',e.udone?1:0]}),g:gifts.map(function(g){return [g.id,g.name,g.side,g.kind,g.rel||'',g.amount,g.thanks?1:0,g.ticket||0,g.date||'',g.recv||'',g.memo||'']})});
 }
-function unpack(j){var o=JSON.parse(j);return {budgets:{total:o.b[0],cats:o.b[1]||{}},expenses:o.e.map(function(r){return {id:r[0],date:r[1],cat:r[2],item:r[3],vendor:r[4],amount:r[5],type:r[6],side:r[7],method:r[8],paid:!!r[9],note:r[10],link:r[11],detail:r[12],udate:r[13],udone:!!r[14]}})}}
+function unpack(j){var o=JSON.parse(j);return {budgets:{total:o.b[0],cats:o.b[1]||{}},expenses:o.e.map(function(r){return {id:r[0],date:r[1],cat:r[2],item:r[3],vendor:r[4],amount:r[5],type:r[6],side:r[7],method:r[8],paid:!!r[9],note:r[10],link:r[11],detail:r[12],udate:r[13],udone:!!r[14]}}),gifts:o.g?o.g.map(function(r){return {id:r[0],name:r[1],side:r[2],kind:r[3],rel:r[4],amount:r[5],thanks:!!r[6],ticket:r[7],date:r[8],recv:r[9],memo:r[10]}}):undefined}}
 function snapCode(){
   var u=new TextEncoder().encode(packData());
   if(typeof CompressionStream==='undefined')return Promise.resolve('WB1:'+b64e(u));
@@ -772,7 +994,19 @@ function doImportData(replace){
   var b=d.budgets||{};
   if(replace){budgets={total:num(b.total),cats:b.cats||{}}}
   else{if(num(b.total))budgets.total=num(b.total);Object.keys(b.cats||{}).forEach(function(k){if(num(b.cats[k]))budgets.cats[k]=num(b.cats[k])})}
-  saveBudget();bkMsg('불러오기 완료 ✓ '+inc.length+'건');
+  saveBudget();
+  if(d.gifts!==undefined){
+    var gi=d.gifts.filter(function(g){return g&&g.id&&g.name});
+    if(replace){gifts=[]}
+    gi.forEach(function(g){
+      var nx={id:String(g.id),name:String(g.name||''),side:g.side==='신부측'?'신부측':'신랑측',kind:G_KINDS.indexOf(g.kind)>=0?g.kind:'본식',rel:String(g.rel||''),amount:snum(g.amount),thanks:!!g.thanks,ticket:num(g.ticket),date:String(g.date||''),recv:String(g.recv||''),memo:String(g.memo||'')};
+      var i=-1;for(var k=0;k<gifts.length;k++){if(gifts[k].id===nx.id){i=k;break}}
+      if(i>=0)gifts[i]=nx;else gifts.push(nx);
+      gzCloudPut(nx);
+    });
+    lsSave();gzRender();renderHome();
+  }
+  bkMsg('불러오기 완료 ✓ '+inc.length+'건'+(d.gifts?' · 축의금 '+d.gifts.length+'건':''));
 }
 $('#bkm1').onclick=function(){doImport(false)};
 $('#bkm2').onclick=function(){doImport(true)};
@@ -846,7 +1080,7 @@ function sbSend(id){
       else if(id==='manual'&&manual)manual._ts=row.updated_at}
     if(SB.retry[id]===it){
       delete SB.retry[id];
-      if(!Object.keys(SB.retry).length){sbMode();if($('#sbSheet')&&$('#sbSheet').classList.contains('open'))sbState('연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건 · 체크리스트 '+(checklist?checklist.length:0)+'개','ok')}
+      if(!Object.keys(SB.retry).length){sbMode();if($('#sbSheet')&&$('#sbSheet').classList.contains('open'))sbState('연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건 · 축의금 '+gifts.length+'건 · 체크리스트 '+(checklist?checklist.length:0)+'개','ok')}
     }
   }).catch(function(){
     if(SB.retry[id]!==it)return;
@@ -860,6 +1094,7 @@ function cloudDel(id){if(SB.ready){sbUpsert(id,{_del:true});return}if(db){db.col
 function cloudBudget(){if(SB.ready){sbUpsert(SB_BUD,{total:budgets.total||0,cats:budgets.cats||{}});return}if(db){db.doc('meta/budget').set(budgets).catch(function(){setMode('저장 실패 – 권한을 확인하세요')})}}
 /* --- 받기 --- */
 function sbRemove(id){
+  if(id.indexOf(GFP)===0){if(gzFind(id)){gifts=gifts.filter(function(g){return g.id!==id});lsSave();gzRefresh()}return}
   if(id.indexOf(GP)===0){var gk=id.slice(GP.length);if(groomChk[gk]){delete groomChk[gk];lsSave();gRefresh()}return}
   if(id.indexOf(CKP)===0){var kb=checklist.length;checklist=checklist.filter(function(x){return x.id!==id.slice(CKP.length)});if(checklist.length!==kb){lsSave();ckRefresh();renderHome()}return}
   var b=expenses.length;expenses=expenses.filter(function(x){return x.id!==id});
@@ -868,6 +1103,7 @@ function sbRemove(id){
 function sbApplyRow(row){
   var id=row.id,ts=row.updated_at||'';
   if(id.indexOf(GP)===0){gApplyRow(row);return}
+  if(id.indexOf(GFP)===0){gzApplyRow(row);return}
   if(id.indexOf(CKP)===0){sbApplyCk(id,row);return}
   if(id==='manual'){mnlApply(row);return}
   if(SB.ts[id]&&sbT(ts)&&sbT(SB.ts[id])>sbT(ts))return;
@@ -896,6 +1132,8 @@ function sbMerge(rows){
   else if(checklist&&checklist.length)checklist.forEach(function(it){sbUpsert(CKP+it.id,ckToData(it))});
   var gRows=(rows||[]).filter(function(r){return r&&r.id&&r.id.indexOf(GP)===0});
   if(gRows.length||Object.keys(groomChk||{}).length)gMerge(gRows);
+  var gfRows=(rows||[]).filter(function(r){return r&&r.id&&r.id.indexOf(GFP)===0});
+  if(gfRows.length||gifts.length)gzMerge(gfRows);
   var mr=R['manual'];
   if(mr&&mr.data&&!mr.data._del){
     if(!manual||sbT(mr.updated_at)>sbT(manual._ts)){manual=mnlFromData(mr.data);manual._ts=mr.updated_at||'';lsSave();mnlFill();renderHome()}
@@ -913,7 +1151,7 @@ function sbMerge(rows){
     if(!r||sbT(e._ts)>sbT(r.updated_at)){sbUpsert(e.id,sbExpToData(e));res.pushed++}
   });
   (rows||[]).forEach(function(r){
-    if(!r||!r.id||r.id===SB_BUD||r.id==='manual'||r.id.indexOf(CKP)===0||r.id.indexOf(GP)===0)return;
+    if(!r||!r.id||r.id===SB_BUD||r.id==='manual'||r.id.indexOf(CKP)===0||r.id.indexOf(GP)===0||r.id.indexOf(GFP)===0)return;
     if(r.data&&r.data._del){SB.ts[r.id]=r.updated_at||'';return}
     if(SB.ts[r.id]&&sbT(SB.ts[r.id])>sbT(r.updated_at))return;
     var e=sbRowToExp(r);if(!e)return;
@@ -947,7 +1185,7 @@ function sbSubscribe(){
       sbApplyRow(row);
     })
     .subscribe(function(st){
-      if(st==='SUBSCRIBED'){SB.retryN=0;if(SB.ready&&$('#sbSheet')&&$('#sbSheet').classList.contains('open'))sbState('연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건 · 체크리스트 '+(checklist?checklist.length:0)+'개','ok')}
+      if(st==='SUBSCRIBED'){SB.retryN=0;if(SB.ready&&$('#sbSheet')&&$('#sbSheet').classList.contains('open'))sbState('연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건 · 축의금 '+gifts.length+'건 · 체크리스트 '+(checklist?checklist.length:0)+'개','ok')}
       else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT'){
         if(!SB.ready)return;
         SB.retryN++;
@@ -979,7 +1217,7 @@ function sbConnect(fromBoot){
     SB.url=url;SB.key=key;SB.ready=true;SB.busy=false;SB.lastErr='';sbSaveCfg();
     var m=sbMerge(res.data||[]);
     sbSubscribe();sbMode();
-    var msg='연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건 · 체크리스트 '+(checklist?checklist.length:0)+'개';
+    var msg='연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건 · 축의금 '+gifts.length+'건 · 체크리스트 '+(checklist?checklist.length:0)+'개';
     if(m.pushed)msg+=' (이 기기 '+m.pushed+'건 올림)';
     sbState(msg,'ok');
   }).catch(function(e){
@@ -1007,19 +1245,20 @@ function sbPull(){
   sbTimeout(SB.client.from(SB_TBL).select('*'),12000).then(function(r){
     if(r&&r.error)throw r.error;
     var m=sbMerge(r.data||[]);
-    sbState('불러왔어요 · 지출 '+expenses.length+'건'+(m.pushed?' · 올림 '+m.pushed+'건':''),'ok');
+    sbState('불러왔어요 · 지출 '+expenses.length+'건 · 축의금 '+gifts.length+'건'+(m.pushed?' · 올림 '+m.pushed+'건':''),'ok');
   }).catch(function(e){sbState(sbErrMsg(e&&e.message),'err')});
 }
 function sbUpload(){
   if(!SB.ready){sbState('먼저 연결해 주세요','warn');return}
-  if(!expenses.length&&!(budgets.total||0)&&!Object.keys(budgets.cats||{}).length){sbState('이 기기에 올릴 지출이 없어요','warn');return}
+  if(!expenses.length&&!(budgets.total||0)&&!Object.keys(budgets.cats||{}).length&&!gifts.length){sbState('이 기기에 올릴 데이터가 없어요','warn');return}
   var n=expenses.length;
   expenses.forEach(function(e){sbUpsert(e.id,sbExpToData(e))});
+  gifts.forEach(function(g){sbUpsert(g.id,gzToData(g))});
   sbUpsert(SB_BUD,{total:budgets.total||0,cats:budgets.cats||{}});
   if(checklist&&checklist.length)checklist.forEach(function(it){sbUpsert(CKP+it.id,ckToData(it))});
   if(manual&&manual._ts)sbUpsert('manual',mnlToData(manual));
   Object.keys(groomChk||{}).forEach(function(id){sbUpsert(GP+id,{done:!!groomChk[id].done})});
-  sbState('이 기기 데이터를 클라우드로 올렸어요 · 지출 '+n+'건 · 체크리스트 '+(checklist?checklist.length:0)+'개','ok');
+  sbState('이 기기 데이터를 클라우드로 올렸어요 · 지출 '+n+'건 · 축의금 '+gifts.length+'건 · 체크리스트 '+(checklist?checklist.length:0)+'개','ok');
 }
 /* --- 공유 코드 --- */
 function sbCopyText(t,done){
@@ -1069,7 +1308,7 @@ function sbPanel(open){
     $('#sbUrl').value=SB.url||'';$('#sbKey').value=SB.key||'';
     if(!$('#sbSql').value)$('#sbSql').value=SBSQL;
     sbShowCode();
-    if(SB.ready)sbState('연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건 · 체크리스트 '+(checklist?checklist.length:0)+'개','ok');
+    if(SB.ready)sbState('연결됨 · 실시간 공유 중 · 지출 '+expenses.length+'건 · 축의금 '+gifts.length+'건 · 체크리스트 '+(checklist?checklist.length:0)+'개','ok');
     else if(SB.lastErr)sbState('지난 연결 실패 · '+SB.lastErr,'err');
     else if(SB.url&&SB.key)sbState('저장된 설정이 있어요 · “연결하기”를 눌러 다시 연결하세요','warn');
     else sbState('아직 연결하지 않았어요 · 이 기기에만 저장 중','');
@@ -2121,11 +2360,13 @@ function renderHome(){
  document.getElementById('hD').textContent=d>0?'D-'+d:d===0?'D-DAY':'D+'+(-d);
  document.getElementById('hDsub').textContent='2027.03.28(일) 11:00 · '+(d>0?d+'일 남았어요':d===0?'오늘 예식이에요':'예식이 끝났어요');
  var tot=sum(expenses),paid=sum(expenses.filter(function(e){return e.paid})),B=budgets.total||0,rem=B-tot;
+ var GT=giftTotals(gifts),net=tot-GT.total;
  var ck=checklist||[],ckt=ck.length,ckd=0;ck.forEach(function(it){if(it.status==='done')ckd++});
  var kp='';
- kp+='<div class="k"><div class="l">총 예산</div><div class="v">'+(B?won(B):'미입력')+'</div></div>';
+ kp+='<div class="k main"><div class="l">실부담금 <span class="m">(지출−축의금)</span></div><div class="v">'+won(net)+'</div></div>';
  kp+='<div class="k"><div class="l">총 지출(예정 포함)</div><div class="v">'+won(tot)+'</div></div>';
  kp+='<div class="k"><div class="l">결제 완료</div><div class="v good">'+won(paid)+'</div></div>';
+ kp+='<div class="k"><div class="l">총 예산</div><div class="v">'+(B?won(B):'미입력')+'</div></div>';
  kp+='<div class="k"><div class="l">남은 예산</div><div class="v '+(B&&rem<0?'over':'')+'">'+(B?won(rem):'–')+'</div></div>';
  kp+='<div class="k"><div class="l">체크리스트 완료</div><div class="v">'+(ckt?Math.round(ckd/ckt*100):0)+'% <span class="m">('+ckd+'/'+ckt+')</span></div></div>';
  document.getElementById('hKpi').innerHTML=kp;
@@ -2136,8 +2377,15 @@ function renderHome(){
   hc+='<div class="hrow"><span>'+esc(s.n)+'</span><span class="m">'+dn+' / '+all.length+'</span></div>';
  });
  document.getElementById('hChk').innerHTML=hc;
- var up=expenses.filter(function(e){return !e.paid&&e.date}).sort(function(a,b){return a.date<b.date?-1:1}).slice(0,3);
- document.getElementById('hPay').innerHTML=up.length?up.map(function(e){var n=dleft(e.date);return '<div class="hrow"><span>'+esc(e.item)+' <span class="m">'+esc(e.cat)+'</span></span><span>'+won(e.amount)+' <span class="m '+(n<0?'over':'')+'">'+(n<0?'지연 '+(-n)+'일':n===0?'오늘':'D-'+n)+'</span></span></div>'}).join(''):'<div class="m">결제 예정 항목이 없어요.</div>';
+ document.getElementById('hGift').innerHTML='<div class="hrow"><span>총 축의금</span><b>'+won(GT.total)+' <span class="m">('+GT.n+'건)</span></b></div>'+
+  '<div class="hrow"><span>선금 / 본식</span><span><b>'+won(GT.preAmt)+'</b> <span class="m">('+GT.pre+'건)</span> · <b>'+won(GT.dayAmt)+'</b> <span class="m">('+GT.day+'건)</span></span></div>'+
+  '<div class="hrow"><span>신랑측 / 신부측</span><span><b>'+won(GT.gt)+'</b> <span class="m">('+GT.gn+'명)</span> · <b>'+won(GT.bt)+'</b> <span class="m">('+GT.bn+'명)</span></span></div>'+
+  '<div class="hrow"><span>식권 · 답례 예정</span><span>'+GT.tk+'매 · '+GT.notThx+'건</span></div>';
+ var bal=expenses.filter(function(e){return !e.paid&&e.date}).sort(function(a,b){return (a.date||'')<(b.date||'')?-1:1});
+ var balSum=sum(bal);
+ document.getElementById('hPay').innerHTML=(bal.length?bal.slice(0,4).map(function(e){var n=dleft(e.date);return '<div class="hrow"><span>'+esc(e.item)+' <span class="m">'+esc(e.cat)+'</span></span><span><b>'+won(e.amount)+'</b> <span class="m '+(n<0?'over':'')+'">'+(n<0?'지연 '+(-n)+'일':n===0?'오늘':'D-'+n)+'</span></span></div>'}).join('')+
+  '<div class="hrow"><span class="m">예정·잔금 합계 '+bal.length+'건</span><b>'+won(balSum)+'</b></div>'
+  :'<div class="m">예정된 잔금이 없어요.</div>');
  var t0=today(),dall=ck.filter(function(it){return it.status!=='done'&&it.due});
  var dfu=dall.filter(function(it){return it.due>=t0}).sort(function(a,b){return a.due<b.due?-1:1});
  var dpa=dall.filter(function(it){return it.due<t0}).sort(function(a,b){return a.due>b.due?-1:1});
@@ -2147,7 +2395,7 @@ function renderHome(){
  document.getElementById('hMnl').innerHTML='<div class="hrow"><span>예식일시</span><span>'+esc((M.date||'')+' '+(M.time||''))+'</span></div><div class="hrow"><span>축의대 도착</span><span>'+esc(M.arrive||'미입력')+'</span></div><div class="hrow"><span>최종 인계자</span><span>'+esc(M.owner||'미입력')+'</span></div>';
 }
 function setTab(t){
- var ids={home:'v-home',cost:'v-cost',chk:'v-chk',groom:'v-groom',mnl:'v-mnl'};
+ var ids={home:'v-home',cost:'v-cost',gift:'v-gift',chk:'v-chk',groom:'v-groom',mnl:'v-mnl',ebook:'v-ebook'};
  if(!ids[t])t='home';
  document.body.dataset.tab=t;
  Object.keys(ids).forEach(function(k){var el=document.getElementById(ids[k]);if(el)el.hidden=(k!==t)});
@@ -2155,8 +2403,10 @@ function setTab(t){
  try{localStorage.setItem('wedding-tab',t)}catch(e){}
  window.scrollTo(0,0);
  if(t==='chk')ckRender();
+ if(t==='gift')gzRender();
  if(t==='groom')gRender();
  if(t==='mnl')mnlFill();
+ if(t==='ebook')ebRender();
  if(t==='home')renderHome();
 }
 function updThemeBtn(){
@@ -2205,11 +2455,293 @@ document.addEventListener('keydown',function(ev){
  if(ev.key==='Enter'&&ev.target&&ev.target.id==='ckT'){ev.preventDefault();ckSaveForm()}
 });
 
+/* =========================================================
+   🎁 축의금 탭 · 📖 전자책
+   저장: localStorage(wedding-budget-v1.gifts) + Supabase wedding_state 'gift:<id>' 행
+   ========================================================= */
+var GFP='gift:',G_KINDS=['선금·계좌이체','선금·현금','본식'],G_FILTERS=['전체','신랑측','신부측','미답례','선금만'];
+var gzF='전체',gzQ='',gzEditId='',gzDelArmed=0;
+function gzSideTxt(s){return s==='신부측'?'신부':'신랑'}
+function gzSideCls(s){return s==='신부측'?'b':'g'}
+function gzIsPre(g){return g.kind!=='본식'}
+function gzDateTxt(d){if(!d)return '예식 당일';var p=String(d).split('-');return p.length===3?p[1]+'/'+p[2]:String(d)}
+function gzSumAmt(l){return (l||[]).reduce(function(s,g){return s+(g.amount||0)},0)}
+function giftTotals(list){
+ var o={total:0,pre:0,day:0,preAmt:0,dayAmt:0,n:0,gn:0,bn:0,gt:0,bt:0,tk:0,notThx:0};
+ (list||[]).forEach(function(g){
+  var a=g.amount||0;o.total+=a;o.n++;
+  if(gzIsPre(g)){o.pre++;o.preAmt+=a}else{o.day++;o.dayAmt+=a}
+  if(g.side==='신부측'){o.bt+=a;o.bn++}else{o.gt+=a;o.gn++}
+  o.tk+=g.ticket||0;
+  if(!g.thanks)o.notThx++;
+ });
+ return o;
+}
+function gzSorted(list){return list.slice().sort(function(a,b){var x=String(a.date||'')+'|'+String(a.id||''),y=String(b.date||'')+'|'+String(b.id||'');return x<y?1:x>y?-1:0})}
+function gzFind(id){for(var i=0;i<gifts.length;i++){if(gifts[i].id===id)return gifts[i]}return null}
+function gzVisible(){
+ var q=gzQ.trim().toLowerCase();
+ return gzSorted(gifts.filter(function(g){
+  if(gzF==='신랑측'&&g.side!=='신랑측')return false;
+  if(gzF==='신부측'&&g.side!=='신부측')return false;
+  if(gzF==='미답례'&&g.thanks)return false;
+  if(gzF==='선금만'&&!gzIsPre(g))return false;
+  if(q&&((g.name||'')+' '+(g.rel||'')+' '+(g.memo||'')).toLowerCase().indexOf(q)<0)return false;
+  return true;
+ }));
+}
+function gzRender(){
+ var box=document.getElementById('gKpi');if(!box)return;
+ var T=giftTotals(gifts);
+ box.innerHTML='<div class="gkpi main"><div class="l">총 축의금</div><div class="v">'+won(T.total)+'</div><div class="c">선금 '+T.pre+'건 · 본식 '+T.day+'건</div></div>'+
+  '<div class="gkpi"><div class="l">신랑측</div><div class="v">'+won(T.gt)+'</div><div class="c">'+T.gn+'명</div></div>'+
+  '<div class="gkpi"><div class="l">신부측</div><div class="v">'+won(T.bt)+'</div><div class="c">'+T.bn+'명</div></div>';
+ var c={'전체':gifts.length,'신랑측':0,'신부측':0,'미답례':T.notThx,'선금만':0};
+ gifts.forEach(function(g){if(g.side==='신부측')c['신부측']++;else c['신랑측']++;if(gzIsPre(g))c['선금만']++});
+ document.getElementById('gSeg').innerHTML=G_FILTERS.map(function(f){
+  var lab=(f==='신랑측'||f==='신부측')?f:f+' '+c[f];
+  return '<button type="button" data-gf="'+f+'" class="'+(gzF===f?'on':'')+'" aria-pressed="'+(gzF===f)+'">'+lab+'</button>';
+ }).join('');
+ var vis=gzVisible(),VT=giftTotals(vis);
+ document.getElementById('gSum').innerHTML='표시 <b>'+vis.length+'</b>건 · 합계 <b>'+won(VT.total)+'</b> · 식권 <b>'+VT.tk+'</b>매';
+ document.getElementById('giftList').innerHTML=vis.map(function(g){
+  var pre=gzIsPre(g);
+  return '<button type="button" class="gc" data-gid="'+esc(g.id)+'">'+
+   '<div class="gc-top"><span class="gsb '+gzSideCls(g.side)+'">'+gzSideTxt(g.side)+'</span><b class="gn">'+esc(g.name||'이름 없음')+'</b><span class="grel">'+esc(g.rel||'')+'</span><span class="gamt">'+won(g.amount)+'</span></div>'+
+   '<div class="gc-bot"><span class="gb '+(pre?'pre':'day')+'">'+esc(g.kind)+'</span>'+
+   '<span class="gb '+(g.thanks?'thk':'day')+'">'+(g.thanks?'답례 완료':'답례 예정')+'</span>'+
+   (g.ticket?'<span class="gb tkt">식권 '+g.ticket+'매</span>':'')+
+   (g.recv?'<span class="gb tkt">접수 #'+esc(g.recv)+'</span>':'')+
+   '<span class="gdate">'+esc(gzDateTxt(g.date))+'</span></div></button>';
+ }).join('')||'<div class="gempty">'+(gifts.length?'조건에 맞는 기록이 없어요. 필터를 바꿔 보세요.':'아직 기록이 없어요.<br>오른쪽 아래 <b>＋ 축의금 추가</b>로 첫 기록을 남겨 보세요.')+'</div>';
+}
+function gzPanel(open){
+ var s=document.getElementById('gSheet'),b=document.getElementById('gBd');if(!s||!b)return;
+ if(open){b.classList.add('open');s.classList.add('open');document.body.classList.add('sheet-open');s.removeAttribute('inert');s.setAttribute('aria-hidden','false');s.querySelector('.sheet-body').scrollTop=0}
+ else{b.classList.remove('open');s.classList.remove('open');document.body.classList.remove('sheet-open');s.setAttribute('inert','');s.setAttribute('aria-hidden','true');gzEditId='';gzDelArmed=0}
+}
+function gzOpenItem(g){
+ gzEditId=g?g.id:'';
+ document.getElementById('gTitle').textContent=g?'축의금 수정':'축의금 추가';
+ document.getElementById('gName').value=g?g.name:'';
+ document.getElementById('gSide').value=g&&g.side==='신부측'?'신부측':'신랑측';
+ document.getElementById('gKind').value=g&&G_KINDS.indexOf(g.kind)>=0?g.kind:'본식';
+ document.getElementById('gRel').value=g?(g.rel||''):'';
+ document.getElementById('gAmt').value=g&&g.amount?g.amount.toLocaleString('ko-KR'):'';
+ document.getElementById('gThx').value=g&&g.thanks?'1':'0';
+ document.getElementById('gTk').value=g?(g.ticket||0):1;
+ document.getElementById('gDate').value=g?(g.date||today()):today();
+ document.getElementById('gRecv').value=g?(g.recv||''):'';
+ document.getElementById('gMemo').value=g?(g.memo||''):'';
+ var d=document.getElementById('gDel');d.hidden=!g;d.textContent='이 축의금 삭제';d.style.background='';d.style.color='';
+ document.getElementById('gName').style.borderColor='';
+ gzDelArmed=0;gzPanel(true);
+ if(!g)setTimeout(function(){try{document.getElementById('gName').focus()}catch(e){}},260);
+}
+function gzSave(){
+ var nm=document.getElementById('gName'),name=nm.value.trim();
+ if(!name){nm.style.borderColor='var(--bad)';try{nm.focus()}catch(e){}return}
+ nm.style.borderColor='';
+ var id=gzEditId||(GFP+Date.now());
+ var g={id:id,name:name,side:document.getElementById('gSide').value,kind:document.getElementById('gKind').value,rel:document.getElementById('gRel').value.trim(),amount:snum(document.getElementById('gAmt').value),thanks:document.getElementById('gThx').value==='1',ticket:num(document.getElementById('gTk').value),date:document.getElementById('gDate').value||today(),recv:document.getElementById('gRecv').value.trim(),memo:document.getElementById('gMemo').value.trim()};
+ var i=-1;for(var k=0;k<gifts.length;k++){if(gifts[k].id===id){i=k;break}}
+ if(i>=0)gifts[i]=g;else gifts.push(g);
+ lsSave();gzCloudPut(g);gzPanel(false);gzRender();renderHome();
+}
+function gzDelete(){
+ var id=gzEditId;if(!id)return;
+ gifts=gifts.filter(function(g){return g.id!==id});
+ lsSave();if(SB.ready)sbUpsert(id,{_del:true});
+ gzPanel(false);gzRender();renderHome();
+}
+/* --- ☁ 동기화 --- */
+function gzToData(g){return {name:g.name||'',side:g.side||'신랑측',kind:g.kind||'본식',rel:g.rel||'',amount:g.amount||0,thanks:!!g.thanks,ticket:g.ticket||0,date:g.date||'',recv:g.recv||'',memo:g.memo||''}}
+function gzFromRow(r){
+ var d=(r&&r.data)||{};
+ return {id:r.id,name:String(d.name||''),side:d.side==='신부측'?'신부측':'신랑측',kind:G_KINDS.indexOf(d.kind)>=0?d.kind:'본식',rel:String(d.rel||''),amount:snum(d.amount),thanks:!!d.thanks,ticket:num(d.ticket),date:String(d.date||''),recv:String(d.recv||''),memo:String(d.memo||''),_ts:(r&&r.updated_at)||''};
+}
+function gzJSON(g){return JSON.stringify(gzToData(g))}
+function gzCloudPut(g){if(SB.ready)sbUpsert(g.id,gzToData(g))}
+function gzApplyRow(row){
+ if(!row||!row.id)return;
+ var id=row.id,ts=row.updated_at||'';
+ if(SB.ts[id]&&sbT(ts)&&sbT(SB.ts[id])>sbT(ts))return;
+ SB.ts[id]=ts;
+ var cur=gzFind(id);
+ if(row.data&&row.data._del){if(cur){gifts=gifts.filter(function(g){return g.id!==id});lsSave();gzRefresh()}return}
+ var nx=gzFromRow(row);
+ if(cur){if(gzJSON(cur)===gzJSON(nx))return;gifts[gifts.indexOf(cur)]=nx}
+ else gifts.push(nx);
+ lsSave();gzRefresh();
+}
+function gzMerge(rows){
+ var R={},pushed=0,applied=0;
+ (rows||[]).forEach(function(r){if(r&&r.id)R[r.id]=r});
+ gifts.slice().forEach(function(g){
+  var r=R[g.id];
+  if(!r||sbT(g._ts)>sbT(r.updated_at)){sbUpsert(g.id,gzToData(g));pushed++}
+ });
+ (rows||[]).forEach(function(r){
+  if(!r||!r.id)return;
+  var ts=r.updated_at||'',cur=gzFind(r.id);
+  if(r.data&&r.data._del){if(cur){gifts=gifts.filter(function(g){return g.id!==r.id});applied++}SB.ts[r.id]=ts;return}
+  if(SB.ts[r.id]&&sbT(SB.ts[r.id])>sbT(ts))return;
+  SB.ts[r.id]=ts;
+  var nx=gzFromRow(r);
+  if(cur){if(gzJSON(cur)===gzJSON(nx))return;gifts[gifts.indexOf(cur)]=nx}
+  else gifts.push(nx);
+  applied++;
+ });
+ lsSave();gzRefresh();
+ return {pushed:pushed,applied:applied};
+}
+function gzRefresh(){
+ var v=document.getElementById('v-gift');
+ if(v&&!v.hidden)gzRender();
+ renderHome();
+}
+
+/* =========================================================
+   📖 전자책(PDF) — 지금 기록으로 책 한 권을 만든다
+   ========================================================= */
+function ebRow(k,v){return '<tr><th style="width:34%">'+esc(k)+'</th><td>'+esc(v)+'</td></tr>'}
+function ebGroomBlock(pi){
+ var p=GROOM[pi];if(!p)return '';
+ var h='';
+ (p.g||[]).forEach(function(gr,gi){
+  if(gr.n)h+='<h3>'+esc(gr.n)+'</h3>';
+  (gr.items||[]).forEach(function(t,ii){
+   var on=gDone('g'+(pi+1)+'-'+(gi+1)+'-'+(ii+1));
+   h+='<div class="eb-chk'+(on?' off':'')+'">'+(on?'☑':'☐')+' '+esc(t)+'</div>';
+  });
+ });
+ return h;
+}
+function ebRender(){
+ var box=document.getElementById('ebBody');if(!box)return;
+ var tot=sum(expenses),paid=sum(expenses.filter(function(e){return e.paid})),un=tot-paid,B=budgets.total||0,rem=B-tot;
+ var T=giftTotals(gifts),net=tot-T.total;
+ var d=Math.ceil((WED-new Date())/864e5);
+ var ck=checklist||[],ckt=ck.length,ckd=0;ck.forEach(function(it){if(it.status==='done')ckd++});
+ var h='';
+ h+='<section class="eb-cover"><div class="ebk">Our Wedding Guide</div><h1>우리의 실전<br>결혼준비 가이드북</h1>'+
+  '<p class="ebsub">2027.03.28 (일) 11:00 · '+(d>0?'D-'+d:d===0?'D-DAY':'D+'+(-d))+'</p>'+
+  '<p class="ebmeta">신랑 &amp; 신부<br>올인원 결혼 준비 기록</p></section>';
+ var M0=manual||mnlDefault();
+ h+='<section class="eb-sec"><h2>목차</h2><ol class="eb-toc">'+
+  '<li><b>총 결혼 예산 및 최종 실부담금 정산표</b><span>예산·총지출·결제완료, 분류별 집행, 축의금을 빈 실부담금까지</span></li>'+
+  '<li><b>선금 및 축의금 정산 내역서</b><span>선금·본식 구분, 측별 합계, 하객별 상세 내역과 식권 수량</span></li>'+
+  '<li><b>D-365부터 D-Day까지 실전 체크리스트 '+ckt+'선</b><span>7개 시기·분류별 진행률 요약</span></li>'+
+  '<li><b>신랑 필독 본식 당일 체크리스트 &amp; 시간표</b><span>당일 시간표, 필수 10가지, 도착 후·본식 중 체크</span></li>'+
+  '<li><b>축의대 운영 매뉴얼 &amp; 정산 가이드</b><span>인원별 역할, 식권 넘버링 수칙, 마감·정산, 돌발상황 대처</span></li></ol>'+
+  '<table class="eb-table" style="margin-top:18px"><tbody>'+
+  ebRow('발행일',today().replace(/-/g,'.'))+
+  ebRow('예식일',(M0.date||'2027-03-28').replace(/-/g,'.')+' (일) '+(M0.time||'11:00'))+
+  ebRow('기록 기준','결혼 준비 페이지(check)에 저장된 지출 '+expenses.length+'건 · 축의금 '+gifts.length+'건 · 체크리스트 '+ckt+'개')+
+  '</tbody></table>'+
+  '<p class="eb-note">이 책은 이 페이지에 기록된 실제 데이터로 자동 작성돼요. 인쇄 창에서 대상을 ‘PDF로 저장’으로 고르면 A4 한 권으로 나옵니다.</p></section>';
+/* 1 */
+ h+='<section class="eb-sec"><h2>1. 총 결혼 예산 및 최종 실부담금 정산표</h2>'+
+  '<div class="eb-kpis"><div class="eb-kpi main"><div class="l">실부담금 (총 지출 − 총 축의금)</div><div class="v">'+won(net)+'</div></div>'+
+  '<div class="eb-kpi"><div class="l">총 예산</div><div class="v">'+(B?won(B):'미입력')+'</div></div></div>'+
+  '<h3>정산 요약</h3><table class="eb-table"><tbody>'+
+  ebRow('총 예산',B?won(B):'미입력')+
+  ebRow('총 지출 (예정 포함)',won(tot))+
+  ebRow('결제 완료',won(paid))+
+  ebRow('결제 예정 (잔금·예정)',won(un))+
+  ebRow('총 축의금',won(T.total)+' · 선금 '+T.pre+'건 '+won(T.preAmt)+' / 본식 '+T.day+'건 '+won(T.dayAmt))+
+  ebRow('실부담금',won(net))+
+  ebRow('예산 대비 지출',B?(tot/B*100).toFixed(1)+'%':'–')+
+  ebRow('남은 예산',B?won(rem):'–')+
+  '</tbody></table>'+
+  '<h3>분류별 집행</h3><table class="eb-table"><thead><tr><th>분류</th><th class="n">예산</th><th class="n">지출</th><th class="n">완료</th><th class="n">잔여</th></tr></thead><tbody>'+
+  CATS.map(function(c){var l=expenses.filter(function(e){return e.cat===c}),t=sum(l),p=sum(l.filter(function(e){return e.paid})),cb=budgets.cats[c]||0;return '<tr><td>'+esc(c)+'</td><td class="n">'+(cb?won(cb):'–')+'</td><td class="n">'+won(t)+'</td><td class="n">'+won(p)+'</td><td class="n">'+(cb?(cb<t?'초과 '+won(t-cb):won(cb-t)):'–')+'</td></tr>'}).join('')+
+  '<tr><td><b>합계</b></td><td class="n"><b>'+won(Object.keys(budgets.cats||{}).reduce(function(s,k){return s+num(budgets.cats[k])},0))+'</b></td><td class="n"><b>'+won(tot)+'</b></td><td class="n"><b>'+won(paid)+'</b></td><td class="n"></td></tr>'+
+  '</tbody></table>'+
+  (expenses.length?'':'<p class="eb-note">아직 등록된 지출이 없어요. 비용 탭에서 추가하면 이 표가 채워집니다.</p>')+'</section>';
+/* 2 */
+ h+='<section class="eb-sec"><h2>2. 선금 및 축의금 정산 내역서</h2>'+
+  '<div class="eb-kpis"><div class="eb-kpi main"><div class="l">총 축의금</div><div class="v">'+won(T.total)+'</div></div>'+
+  '<div class="eb-kpi"><div class="l">식권 지급 합계</div><div class="v">'+T.tk+'매</div></div></div>'+
+  '<h3>측별 · 구분별 합계</h3><table class="eb-table"><thead><tr><th>구분</th><th class="n">신랑측</th><th class="n">신부측</th><th class="n">합계</th></tr></thead><tbody>'+
+  G_KINDS.map(function(k){var l=gifts.filter(function(g){return g.kind===k});return '<tr><td>'+esc(k)+'</td><td class="n">'+won(gzSumAmt(l.filter(function(g){return g.side!=='신부측'})))+'</td><td class="n">'+won(gzSumAmt(l.filter(function(g){return g.side==='신부측'})))+'</td><td class="n"><b>'+won(gzSumAmt(l))+'</b></td></tr>'}).join('')+
+  '<tr><td><b>합계</b></td><td class="n"><b>'+won(T.gt)+'</b></td><td class="n"><b>'+won(T.bt)+'</b></td><td class="n"><b>'+won(T.total)+'</b></td></tr></tbody></table>'+
+  (gifts.length?'<h3>상세 내역 ('+gifts.length+'건)</h3><table class="eb-table"><colgroup><col style="width:14%"><col style="width:9%"><col style="width:19%"><col style="width:15%"><col style="width:17%"><col style="width:14%"><col style="width:12%"></colgroup><thead><tr><th>날짜</th><th>측</th><th>이름</th><th>관계</th><th>구분</th><th class="n">금액</th><th>답례·식권</th></tr></thead><tbody>'+
+   gzSorted(gifts).slice().reverse().map(function(g){return '<tr><td>'+esc(g.date||'예식 당일')+'</td><td>'+gzSideTxt(g.side)+'</td><td>'+esc(g.name||'')+'</td><td>'+esc(g.rel||'')+'</td><td>'+esc(g.kind)+'</td><td class="n">'+won(g.amount)+'</td><td>'+(g.thanks?'답례완료':'답례예정')+(g.ticket?' · '+g.ticket+'매':'')+(g.recv?' · #'+esc(g.recv):'')+'</td></tr>'}).join('')+
+   '<tr><td colspan="5"><b>합계</b></td><td class="n"><b>'+won(T.total)+'</b></td><td><b>식권 '+T.tk+'매</b></td></tr></tbody></table>'
+   :'<p class="eb-note">아직 축의금 기록이 없어요. 축의금 탭에서 남기면 이 장에 자동으로 들어갑니다.</p>')+
+  '<p class="eb-note">선금 = 예식 전에 계좌이체·현금으로 받은 축의금, 본식 = 예식 당일 접수한 축의금. 답례 예정 '+T.notThx+'건.</p></section>';
+/* 3 */
+ h+='<section class="eb-sec"><h2>3. D-365부터 D-Day까지 실전 체크리스트 '+ckt+'선</h2>'+
+  '<div class="eb-kpis"><div class="eb-kpi main"><div class="l">전체 진행률</div><div class="v">'+(ckt?Math.round(ckd/ckt*100):0)+'%</div></div>'+
+  '<div class="eb-kpi"><div class="l">완료 / 전체</div><div class="v">'+ckd+' / '+ckt+'</div></div></div>'+
+  '<table class="eb-table"><thead><tr><th>시기</th><th class="n">완료</th><th class="n">전체</th><th class="n">진행률</th></tr></thead><tbody>'+
+  CK_STAGES.map(function(s){var a=ck.filter(function(it){return it.stage===s.id}),dn=0;a.forEach(function(i){if(i.status==='done')dn++});return '<tr><td>'+esc(s.n)+'</td><td class="n">'+dn+'</td><td class="n">'+a.length+'</td><td class="n">'+(a.length?Math.round(dn/a.length*100):0)+'%</td></tr>'}).join('')+
+  '</tbody></table>';
+ CK_STAGES.forEach(function(s){
+  var a=ck.filter(function(it){return it.stage===s.id});if(!a.length)return;
+  var cats=[];a.forEach(function(it){if(cats.indexOf(it.cat)<0)cats.push(it.cat)});
+  h+='<h3>'+esc(s.n)+'</h3><table class="eb-table"><thead><tr><th>분류</th><th class="n">완료</th><th class="n">전체</th></tr></thead><tbody>'+
+   cats.map(function(cn){var l=a.filter(function(it){return it.cat===cn}),dn=0;l.forEach(function(i){if(i.status==='done')dn++});return '<tr><td>'+esc(cn)+'</td><td class="n">'+dn+'</td><td class="n">'+l.length+'</td></tr>'}).join('')+
+   '</tbody></table>';
+ });
+ h+='<p class="eb-note">항목별 체크 상태는 앱의 체크리스트 탭에서 바로 바꿀 수 있어요.</p></section>';
+/* 4 */
+ h+='<section class="eb-sec"><h2>4. 신랑 필독 본식 당일 체크리스트 &amp; 시간표</h2>'+
+  '<h3>본식 당일 시간표 (예식 11:00 기준)</h3><table class="eb-table"><thead><tr><th style="width:22%">시간</th><th>할 일</th></tr></thead><tbody>'+
+  [['06:30','기상 · 가벼운 식사'],['07:30','헤어 · 메이크업'],['09:30','웨딩홀 도착 · 리허설'],['11:00','예식'],['13:30','정산 · 소품 정리 · 귀가']].map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>'}).join('')+
+  '</tbody></table>'+ebGroomBlock(7)+ebGroomBlock(2)+ebGroomBlock(3)+
+  '<p class="eb-note">☑ 는 앱에서 체크한 항목이에요. 인쇄해서 당일 들고 다니면 그대로 체크리스트가 됩니다.</p></section>';
+/* 5 */
+ var M=manual||mnlDefault();
+ var mrows=[['예식일시',((M.date||'')+' '+(M.time||'')).trim()],['축의대 도착',M.arrive],['신랑측 담당자',[M.groom,M.groomTel].filter(Boolean).join(' / ')],['신부측 담당자',[M.bride,M.brideTel].filter(Boolean).join(' / ')],['주차',[M.parkLoc,M.parkFree,M.parkHow].filter(Boolean).join(' · ')],['식당',[M.hallLoc,M.hallTime].filter(Boolean).join(' · ')],['식권',[M.tkG&&'신랑 '+M.tkG+'장',M.tkB&&'신부 '+M.tkB+'장',M.tkE&&'여분 '+M.tkE+'장'].filter(Boolean).join(' / ')],['대인·소인 기준',M.adult],['식사 안 한 하객',M.swap+(M.swapPlace?' ('+M.swapPlace+')':'')],['식권 추가 승인',[M.approver,M.approverTel].filter(Boolean).join(' / ')],['축의금 최종 인계',[M.owner,M.ownerTel].filter(Boolean).join(' / ')],['ATM · 봉투 보관',[M.atm,M.env].filter(Boolean).join(' / ')],['화장실',M.toilet],['기타',M.note]];
+ h+='<section class="eb-sec"><h2>5. 축의대 운영 매뉴얼 &amp; 정산 가이드</h2>'+
+  '<h3>당일 전달사항</h3>'+(mrows.filter(function(r){return r[1]}).length?'<table class="eb-table"><tbody>'+mrows.filter(function(r){return r[1]}).map(function(r){return ebRow(r[0],r[1])}).join('')+'</tbody></table>':'<p class="eb-note">아직 입력 전이에요. 축의대 탭에서 담당자·주차·식권 등을 채우면 이 장에 그대로 들어갑니다.</p>')+
+  '<h3>운영 방법</h3><table class="eb-table"><thead><tr><th style="width:16%">인원</th><th>역할</th></tr></thead><tbody>'+
+  '<tr><td>3명</td><td>1번 식권 담당(하객 측 확인·봉투 받기·식권 지급·봉투 겉면에 식권 수 적기) / 2번 금액 확인(봉투 열어 금액 확인·접수번호·금액 기입) / 3번 장부 담당(이름·금액·식권 수량 기록·현금과 봉투 보관·순서대로 넘기기)</td></tr>'+
+  '<tr><td>2명</td><td>1번 봉투 받기 + 식권 지급 + 수량 기록 / 2번 금액 확인 + 접수번호·금액 기입 + 장부 + 보관 (봉투 하나씩 끝내기)</td></tr></tbody></table>'+
+  '<p class="eb-note">이름이 없거나 애매하면 추측해서 적지 말고 표시만 해주세요.</p>'+
+  '<h3>자체 제작 식권 넘버링 수칙</h3><ol class="eb-kv"><li>001부터 일련번호를 인쇄하고, 신랑측·신부측·소인(어린이)은 색이나 디자인을 다르게.</li><li>봉투 겉면 접수번호와 건넨 식권 번호를 장부에 1:1로 적기.</li><li>혼자 여러 장을 요구하면 “누구 하객이세요?”로 확인하고, 애매하면 명단 확인이나 신랑·신부측 가족에게 연결한 뒤 지급.</li><li>줄이 길어도 봉투 확인 → 식권 지급 순서를 지키고, 몰려오면 한 명씩 세워 순서대로.</li><li>인쇄 전 웨딩홀에 자체 식권 사용 규정(직인·샘플 제출)을 확인.</li></ol>'+
+  '<h3>마감 · 정산</h3><ol class="eb-kv"><li>하객이 거의 안 오면 장부 합계와 실제 받은 돈을 비교</li><li>5만원 / 1만원 / 5천원 / 1천원 권종별 분류</li><li>현금은 큰 가방에 보관하고 자리를 비우지 않기</li><li>봉투는 한곳에 모아 장부·현금·봉투·남은 식권을 인계자에게 직접 전달</li></ol>'+
+  '<h3>돌발상황 대처</h3><table class="eb-table"><thead><tr><th style="width:38%">상황</th><th>대처</th></tr></thead><tbody>'+
+  [['돈을 다시 들려달라고 할 때','현장에서 바로 반환하지 말고 신랑·신부 또는 혼주 확인 후 안내'],['식권을 더 달라고 할 때','기준 확인 후 승인자에게 연락 · 추가 지급 시 봉투와 장부에 추가 수량 기록'],['이름 없는 봉투','접수번호만 적고 ‘성함 미확인’으로 표시'],['수상한 사람','현금·가방·장부를 맡기지 말고 담당자나 웨딩홀 직원 호출'],['장부와 현금이 다를 때','접수번호 순서대로 다시 확인하고 차액은 메모 후 인계']].map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+
+  '</tbody></table>'+
+  '<h3>필수 준비물</h3><p class="eb-chk">□ 축의금 보관용 큰 가방 &nbsp; □ 식권 &nbsp; □ 장부 &nbsp; □ 볼펜 3개 이상 &nbsp; □ 계산기 &nbsp; □ 권종별 분류용 봉투</p>'+
+  '<p class="eb-note" style="text-align:center;margin-top:14px">— 우리의 실전 결혼준비 가이드북 끝 —</p></section>';
+ box.innerHTML=h;
+}
+/* --- 축의금 · 전자책 이벤트 --- */
+document.addEventListener('click',function(ev){
+ var t=ev.target;if(!t||!t.closest)return;
+ var seg=t.closest('[data-gf]');
+ if(seg){gzF=seg.getAttribute('data-gf');gzRender();return}
+ var card=t.closest('.gc');
+ if(card&&card.getAttribute('data-gid')){var g=gzFind(card.getAttribute('data-gid'));if(g)gzOpenItem(g);return}
+ if(t.closest('#gAdd')){gzOpenItem(null);return}
+ if(t.closest('#gClose')||t.closest('#gCancel')||t.closest('#gBd')){gzPanel(false);return}
+ if(t.closest('#gSave')){gzSave();return}
+ if(t.closest('#gDel')){
+  if(!gzEditId)return;
+  var el=document.getElementById('gDel');
+  if(!gzDelArmed){gzDelArmed=1;el.textContent='한 번 더 누르면 삭제돼요';el.style.background='var(--bad)';el.style.color='#fff';setTimeout(function(){gzDelArmed=0;el.textContent='이 축의금 삭제';el.style.background='';el.style.color=''},3500);return}
+  gzDelete();return;
+ }
+ if(t.closest('#ebPrint')){try{window.print()}catch(e){}return}
+ if(t.closest('#ebHome')){setTab('home');return}
+});
+document.addEventListener('input',function(ev){if(ev.target&&ev.target.id==='gq'){gzQ=ev.target.value;gzRender()}});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var s=document.getElementById('gSheet');if(s&&s.classList.contains('open'))gzPanel(false)}});
+(function(){
+ var a=document.getElementById('gAmt');
+ if(a)a.oninput=function(){var v=a.value.trim(),n=num(v);a.value=/\d/.test(v)?n.toLocaleString('ko-KR'):''};
+})();
+
 /* ---------- boot ---------- */
 lsLoad();
 if(!budgets)budgets={total:0,cats:{}};
 if(!manual)manual=mnlDefault();
 if(!checklist)checklist=ckDefaults();
+if(!Array.isArray(gifts))gifts=[];
 lsSave();
 sbMode();
 mnlBuild();
