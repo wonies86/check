@@ -1077,6 +1077,7 @@ function sbSend(id){
     var row=r&&r.data&&r.data[0];
     if(row&&row.updated_at){SB.ts[id]=row.updated_at;var ex=expenses.find(function(x){return x.id===id});if(ex)ex._ts=row.updated_at;
       if(id.indexOf(CKP)===0){var ci=ckFind(id.slice(CKP.length));if(ci)ci._ts=row.updated_at;lsSave()}
+      else if(id.indexOf(GFP)===0){var gg=gzFind(id);if(gg){gg._ts=row.updated_at;lsSave()}}
       else if(id==='manual'&&manual)manual._ts=row.updated_at}
     if(SB.retry[id]===it){
       delete SB.retry[id];
