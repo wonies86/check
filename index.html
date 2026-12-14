@@ -86,32 +86,23 @@ button{min-height:38px}
 .tools input{flex:1 1 100%}
 .kpis{grid-template-columns:1fr 1fr}.kpi .v{font-size:17px}
 .tabs{display:flex}
-.fcard h2{display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin:0}
-.fcard h2::after{content:'＋ 열기';color:var(--accent);font-size:13px}
-.fcard.open h2{margin-bottom:10px}.fcard.open h2::after{content:'닫기 ▴'}
+.fcard{padding:10px 12px}
+.fcard h2{display:flex;justify-content:space-between;align-items:center;cursor:pointer;margin:0;font-size:14px}
+.fcard h2::after{content:'＋';color:var(--accent);font-size:17px;font-weight:800;line-height:1}
+.fcard.open h2{margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.fcard.open h2::after{content:'▴';font-size:12px}
 .fcard:not(.open) form{display:none}
+.fcard.open{padding-bottom:12px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px}
+.tools input{grid-column:1/-1;flex:none;width:100%}
+.tools select{width:100%;font-size:12.5px;padding:7px 3px}
+.tools #copy{grid-column:1/2}.tools #bk{grid-column:2/4}
+.tools button{font-size:12px;padding:6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bkp .tools{display:flex;flex-wrap:wrap}
+#bkp .tools button{flex:1 1 46%;font-size:12px;padding:7px 6px}
+#bkp .tools #bkmsg{flex:1 1 100%;font-size:11.5px}
 .scroll{overflow:visible}
-table,thead,tbody,tfoot{display:block;min-width:0;width:100%}
-thead{display:none}
-tbody tr:not(.r){display:block}
-.r{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
-.r td{display:block;border:0;padding:1px 0;white-space:normal;min-width:0}
-.r td::before{color:var(--mute);font-size:11px}
-.r td:nth-child(4){order:1;grid-column:1/-1;font-size:15px}
-.r td:nth-child(7){order:2;text-align:left;font-size:16px}
-.r td:nth-child(9){order:3;text-align:right}
-.r td:nth-child(1){order:4}.r td:nth-child(1)::before{content:'결제일 '}
-.r td:nth-child(2){order:5}.r td:nth-child(2)::before{content:'진행·이용일 '}
-.r td:nth-child(3){order:6}
-.r td:nth-child(5){order:7}.r td:nth-child(5)::before{content:'구분 '}
-.r td:nth-child(6){order:8}.r td:nth-child(6)::before{content:'부담 '}
-.r td:nth-child(8){order:9}.r td:nth-child(8)::before{content:'수단 '}
-.r td:nth-child(10){order:10;grid-column:1/-1}
-.r td:nth-child(11){order:11;grid-column:1/-1;display:flex;gap:6px}
-.dr{margin:-4px 0 8px}.dr td{display:block;border:0;border-radius:10px}
-td.empty{display:block}
-tfoot tr{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 2px}
-tfoot td{display:block;border:0;padding:0}
+.tablewrap{display:none}
 }
 /* ---------- ☁ 공유 설정 시트 ---------- */
 .hdr-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
@@ -281,10 +272,19 @@ body.sheet-open{overflow:hidden}
 .hgo button{font-size:12px;padding:5px 10px;border-radius:99px;min-height:0}
 .hcol{min-width:0}
 @media (min-width:1100px){
-#v-home{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px;align-items:start}
-#v-home .hcol{display:flex;flex-direction:column;gap:16px}
-#v-home .card,#v-home .hdday,#v-home .hkpi{margin:0}
+#v-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px;align-items:start}
+#v-home>.hdday,#v-home>.hkpi,#v-home>.ebb{grid-column:1/-1}
+#v-home>.hdday,#v-home>.hkpi,#v-home>.ebb,#v-home>.sc{margin:0}
 #v-chk,#v-mnl{max-width:1000px;margin:0 auto}
+#v-cost{display:grid;grid-template-columns:340px minmax(0,1fr);gap:0 16px;align-items:start}
+#v-cost>.acc,#v-cost>#bkp{grid-column:1/-1}
+#v-cost>#fcard{grid-column:1/2}
+#v-cost>#listcard{grid-column:2/3}
+#listcard th,#listcard td{padding:9px 6px;font-size:13px}
+#listcard .scroll{border-radius:8px}
+.bud2{grid-template-columns:1fr 1fr;gap:6px 18px}
+.bud2 #cats,.bud2 #payers{min-width:0}
+.acc-b .up{padding:9px 0}
 .ci{padding:8px 12px}
 }
 /* ---------- 축의대 매뉴얼 ---------- */
@@ -503,6 +503,122 @@ body[data-tab="ebook"] .eb-chk{font-size:9.2pt;line-height:1.5;page-break-inside
 body[data-tab="ebook"] .eb-chk.off{color:#444!important}
 body[data-tab="ebook"] .eb-kv li{font-size:9.2pt;line-height:1.5}
 }
+/* ================= 2026-12-14 · 모바일 가독성 개편 ================= */
+body{word-break:keep-all;overflow-wrap:break-word}
+/* 1줄 요약 아코디언 (홈·비용 공통) */
+details.sc,details.acc{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+details.sc>summary,details.acc>summary{list-style:none;display:flex;align-items:center;gap:7px;padding:10px 12px;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+details.sc>summary::-webkit-details-marker,details.acc>summary::-webkit-details-marker{display:none}
+details.sc>summary::marker,details.acc>summary::marker{content:''}
+.sc-ic,.acc-ic{font-size:15px;line-height:1;flex:0 0 auto}
+.sc-t,.acc-t{font-size:13.5px;font-weight:700;color:var(--ink);flex:0 0 auto;white-space:nowrap}
+.sc-v,.acc-v{margin-left:auto;min-width:0;font-size:12px;color:var(--mute);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sc-ar,.acc-ar{flex:0 0 auto;font-size:9px;color:var(--mute);transition:transform .18s;margin-left:1px}
+details[open]>summary .sc-ar,details[open]>summary .acc-ar{transform:rotate(180deg)}
+.sc-go{flex:0 0 auto;width:24px;height:24px;min-height:0;padding:0;border:0;border-radius:6px;background:none;color:var(--accent);font-size:16px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;opacity:.85}
+.sc-b{padding:8px 12px 11px;border-top:1px solid var(--line)}
+.acc-b{padding:8px 12px 12px;border-top:1px solid var(--line)}
+@supports (interpolate-size:allow-keywords){
+:root{interpolate-size:allow-keywords}
+details.sc::details-content,details.acc::details-content{height:0;overflow:hidden;transition:height .22s ease,content-visibility .22s allow-discrete}
+details.sc[open]::details-content,details.acc[open]::details-content{height:auto}
+}
+.sc-b .hrow{padding:6px 0;font-size:12.5px}
+.sc-b .hrow:first-child{border-top:0}
+/* 홈 */
+.hdday{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;margin-bottom:10px}
+.hdday .big{font-size:34px;margin:0;flex:0 0 auto}
+.hdday .hdh{min-width:0}
+.hdday .lbl{font-size:11.5px}
+.hdday .sub{font-size:12px;line-height:1.4;margin:1px 0 0}
+.hkpi .k .c{font-size:10.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ebb{display:flex;align-items:center;gap:8px;width:100%;background:var(--card);border:1px dashed var(--accent);border-radius:12px;padding:10px 13px;margin:0 0 10px;text-align:left;min-height:0}
+.ebb span{font-size:13px;font-weight:700;color:var(--accent);flex:1 1 auto}
+.ebb em{font-style:normal;font-size:16px;font-weight:800;color:var(--accent);opacity:.55}
+/* 비용: 예산 패널 */
+.acc-b .kpis{display:block;margin:0}
+.acc-b .kpi{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border:0;border-top:1px solid var(--line);border-radius:0;padding:7px 0;background:none}
+.acc-b .kpi:first-child{border-top:0}
+.acc-b .kpi.main{background:none}
+.acc-b .kpi .l{font-size:12px;flex:1 1 auto;min-width:0}
+.acc-b .kpi .v{font-size:15px;margin:0;text-align:right;white-space:nowrap}
+.acc-b .kpi .m{display:none}
+.acc-b .kpi input{width:132px;font-size:15px;text-align:right;padding:1px 2px}
+.acc-b .kpi .bar{margin-top:0;flex:0 0 46px;align-self:center}
+.bud2{display:grid;gap:11px;margin-top:4px}
+.bud2 #cats h2,.bud2 #payers h2{font-size:12.5px;color:var(--accent);margin:4px 0 2px;padding-top:10px;border-top:1px solid var(--line)}
+.bud2 #payers h2{border-top:0;padding-top:0}
+.bud2 .cat{padding:7px 0}
+.bud2 .cat .row.m{font-size:11px;gap:6px}
+.bud2 .cat .row.m span{white-space:nowrap}
+.exc-s b{font-weight:700}
+.exc-s b.warn{color:var(--warn)}
+.exc-s b.over{color:var(--bad)}
+.acc-b .up{padding:7px 0}
+/* 비용: 모바일 지출 카드 */
+#cards{display:none}
+@media (max-width:760px){
+#cards{display:flex;flex-direction:column;gap:8px}
+.exc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.exc.open{border-color:var(--accent)}
+.exc-h{display:flex;align-items:center;gap:7px;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:10px 11px 6px;min-height:0}
+.exc-c{flex:0 0 auto;max-width:86px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--soft);color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exc-n{flex:1 1 auto;min-width:0;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exc-a{flex:0 0 auto;font-size:14.5px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.exc-m{display:flex;align-items:center;gap:6px;padding:0 11px 9px;flex-wrap:nowrap}
+.exc-m .st{font-size:10.5px;padding:2px 8px;min-height:0;flex:0 0 auto;white-space:nowrap}
+.exc-d{flex:0 0 auto;font-size:10.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.exc-s{flex:1 1 auto;min-width:0;font-size:10.5px;color:var(--mute);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exc-x{flex:0 0 auto;display:flex;gap:1px}
+.exc-x .ic{font-size:11px;padding:2px 5px;min-height:0;white-space:nowrap}
+.exc-b{padding:8px 11px 10px;border-top:1px dashed var(--line);background:var(--bg);font-size:12px;color:var(--mute);line-height:1.6}
+.exc-b div{margin:1px 0}
+.exc-b .exc-note{color:var(--ink);white-space:pre-wrap;margin-top:4px;font-size:12px}
+.exc-b a{color:var(--accent);font-weight:700}
+.exsum{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 3px 0;font-size:12px;color:var(--mute)}
+.exsum b{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}
+.exsum2{display:block;padding:2px 3px 0;font-size:11px;color:var(--mute);text-align:right}
+}
+/* 체크 · 신랑 · 축의대 모바일 정리 */
+@media (max-width:760px){
+.ckf{gap:5px;padding-bottom:5px;margin-bottom:4px}
+.ckf button{font-size:11.5px;padding:5px 10px}
+.ckf button em{font-size:10px}
+#ckStats{overflow:visible}
+#ckStats button{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:6px 2px;white-space:nowrap}
+.cktools{margin:2px 0 8px;gap:6px}
+.cktools input{flex:1 1 130px;font-size:13px;padding:8px 9px}
+.cktools button{font-size:12.5px;padding:8px 12px}
+.ckprog{padding:11px 12px;margin-bottom:8px}
+.ckprog .pct{font-size:23px}
+.ckprog .cnt{font-size:11.5px;margin-top:2px}
+.cksh{padding:10px 11px;font-size:13px;gap:7px}
+.cksh .c{font-size:11px}
+.ci{padding:8px 11px;gap:8px}
+.ci-t{font-size:13.5px;line-height:1.35}
+.ci-s{margin-top:2px;font-size:11px}
+.ckcat{padding:6px 11px;font-size:11px}
+.cktip{padding:8px 11px;font-size:11.5px;line-height:1.55}
+.gprog{padding:11px 12px;margin-bottom:8px}
+.gprog .pct{font-size:23px}
+.gprog .cnt{font-size:11.5px}
+.gtools{gap:5px;margin-bottom:8px}
+.gtools button{font-size:12px;padding:7px 8px}
+.gtools #gPrint{font-size:12.5px;font-weight:700}
+.ghint{font-size:11px;line-height:1.55;margin:0 0 8px}
+.gph{padding:10px 11px;font-size:12.5px}
+.gi{padding:8px 11px;font-size:13px;line-height:1.4}
+.gtip{padding:8px 11px;font-size:11.5px;line-height:1.55}
+.mtips{font-size:11.5px;padding:9px 11px;line-height:1.55;margin:0 0 9px;border-radius:11px}
+.card{padding:12px;margin-bottom:10px;border-radius:12px}
+.mrr,.mrr tbody,.mrr tr,.mrr td{display:block;width:auto;min-width:0}
+.mrr{border-collapse:separate;font-size:13px}
+.mrr tr{border-top:1px solid var(--line);padding:8px 0}
+.mrr tr:first-child{border-top:0;padding-top:2px}
+.mrr td{border:0;padding:0;white-space:normal;line-height:1.5}
+.mrr td.k{width:auto;background:none;color:var(--accent);font-size:11px;font-weight:700;margin:0 0 1px}
+.mchk span{font-size:12px;padding:4px 9px}
+}
 </style>
 </head>
 <body data-tab="home">
@@ -525,79 +641,91 @@ body[data-tab="ebook"] .eb-kv li{font-size:9.2pt;line-height:1.5}
   <button type="button" data-t="ebook">📖 전자책</button>
 </nav>
 <section class="view" id="v-home">
-  <div class="hcol">
-    <div class="hdday"><div class="lbl">예식일</div><div class="big" id="hD">–</div><div class="sub" id="hDsub"></div></div>
-    <div class="hkpi" id="hKpi"></div>
-    <button type="button" class="ebbtn" id="ebOpen" data-go="ebook"><span>📖 전자책(PDF) 발행</span><em>지금까지 기록으로 한 권 만들기</em></button>
-    <div class="card"><div class="sec-h"><h2>💸 다가오는 잔금</h2><button type="button" class="hgo-btn" data-go="cost">비용 관리 ›</button></div><div id="hPay"></div></div>
-    <div class="card"><div class="sec-h"><h2>🎁 축의금 현황</h2><button type="button" class="hgo-btn" data-go="gift">축의금 관리 ›</button></div><div id="hGift"></div></div>
-  </div>
-  <div class="hcol">
-    <div class="card"><div class="sec-h"><h2>📋 체크리스트 진행률</h2><button type="button" class="hgo-btn" data-go="chk">전체 보기 ›</button></div><div id="hChk"></div></div>
-    <div class="card"><div class="sec-h"><h2>⏰ 체크리스트 마감 임박</h2><button type="button" class="hgo-btn" data-go="chk">체크리스트 ›</button></div><div id="hDue"></div></div>
-    <div class="card"><div class="sec-h"><h2>💌 축의대 매뉴얼</h2><button type="button" class="hgo-btn" data-go="mnl">매뉴얼 ›</button></div><div id="hMnl"></div></div>
-  </div>
+  <div class="hdday"><div class="big" id="hD">–</div><div class="hdh"><div class="lbl">예식일</div><div class="sub" id="hDsub"></div></div></div>
+  <div class="hkpi" id="hKpi"></div>
+  <button type="button" class="ebb" id="ebOpen" data-go="ebook"><span>📖 전자책(PDF) 발행</span><em>›</em></button>
+  <details class="sc" id="scPay">
+    <summary><span class="sc-ic">💸</span><span class="sc-t">다가오는 잔금</span><span class="sc-v" id="hPaySum">–</span><button type="button" class="sc-go" data-go="cost" aria-label="비용 관리로 이동">›</button><span class="sc-ar">▾</span></summary>
+    <div class="sc-b" id="hPay"></div>
+  </details>
+  <details class="sc" id="scGift">
+    <summary><span class="sc-ic">🎁</span><span class="sc-t">축의금 현황</span><span class="sc-v" id="hGiftSum">–</span><button type="button" class="sc-go" data-go="gift" aria-label="축의금으로 이동">›</button><span class="sc-ar">▾</span></summary>
+    <div class="sc-b" id="hGift"></div>
+  </details>
+  <details class="sc" id="scChk">
+    <summary><span class="sc-ic">📋</span><span class="sc-t">체크리스트 진행</span><span class="sc-v" id="hChkSum">–</span><button type="button" class="sc-go" data-go="chk" aria-label="체크리스트로 이동">›</button><span class="sc-ar">▾</span></summary>
+    <div class="sc-b" id="hChk"></div>
+  </details>
+  <details class="sc" id="scDue">
+    <summary><span class="sc-ic">⏰</span><span class="sc-t">마감 임박</span><span class="sc-v" id="hDueSum">–</span><button type="button" class="sc-go" data-go="chk" aria-label="체크리스트로 이동">›</button><span class="sc-ar">▾</span></summary>
+    <div class="sc-b" id="hDue"></div>
+  </details>
+  <details class="sc" id="scMnl">
+    <summary><span class="sc-ic">💌</span><span class="sc-t">축의대 매뉴얼</span><span class="sc-v" id="hMnlSum">–</span><button type="button" class="sc-go" data-go="mnl" aria-label="축의대 매뉴얼로 이동">›</button><span class="sc-ar">▾</span></summary>
+    <div class="sc-b" id="hMnl"></div>
+  </details>
 </section>
 <section class="view" id="v-cost" hidden>
-<div class="layout">
-<section class="band t-home">
-  <div class="card" id="sched"></div>
-  <div class="card" id="upcoming"></div>
-</section>
-<section class="kpis t-sum" id="kpis"></section>
-<main class="grid">
-  <aside class="t-sum">
-    <div class="card" id="cats"></div>
-    <div class="card" id="payers"></div>
-  </aside>
-  <section class="t-list">
-    <div class="card fcard" id="fcard">
-      <h2 id="ftitle">지출 추가</h2>
-      <form id="f" autocomplete="off">
-        <label>결제일(예정일)<input type="date" id="date" required></label>
-        <label>진행·이용일 (선택)<input type="date" id="udate"></label>
-        <label>분류<select id="cat"></select></label>
-        <label class="span2">항목<input id="item" placeholder="예: 웨딩홀 계약금" required></label>
-        <label>업체<input id="vendor" placeholder="업체명"></label>
-        <label>금액(원)<input id="amount" inputmode="text" placeholder="0 (할인은 -금액)" required></label>
-        <label>구분<select id="type"></select></label>
-        <label>부담<select id="side"></select></label>
-        <label>결제수단<select id="method"><option>카드</option><option>계좌이체</option><option>현금</option><option>기타</option></select></label>
-        <label>상태<select id="paid"><option value="0">결제 예정</option><option value="1">결제 완료</option></select></label>
-        <label class="span2">비고 (한 줄 요약)<input id="note" placeholder="예: 잔금 3/10까지"></label>
-        <label class="span2">링크 (견적서·계약서 등)<input id="link" placeholder="https://…"></label>
-        <label style="grid-column:1/-1">상세 메모 (계약 조건·환불 규정·옵션·담당자 등)<textarea id="detail" rows="3" placeholder="길게 적어도 돼요. 표에서는 접혀 있다가 ‘상세’를 누르면 펼쳐져요."></textarea></label>
-        <div class="btns"><button class="pri" type="submit" id="save">추가</button><button type="button" id="cancel" hidden>취소</button></div>
-      </form>
-    </div>
-    <div class="card">
-      <div class="tools">
-        <input id="q" placeholder="🔍 항목·업체·비고 검색">
-        <select id="fcat"></select>
-        <select id="fst"><option value="">전체 상태</option><option value="0">결제 예정</option><option value="1">결제 완료</option></select>
-        <select id="fside"></select>
-        <button id="copy" type="button">표 복사(엑셀용)</button>
-        <button id="bk" type="button">💾 백업 / 불러오기</button>
-      </div>
-      <div class="scroll"><table>
-        <thead><tr><th>결제일</th><th>진행·이용일</th><th>분류</th><th>항목 / 업체</th><th>구분</th><th>부담</th><th class="n">금액</th><th>수단</th><th>상태</th><th>비고</th><th></th></tr></thead>
-        <tbody id="rows"></tbody>
-        <tfoot id="foot"></tfoot>
-      </table></div>
-    </div>
-    <div class="card" id="bkp" hidden>
-      <h2>백업 / 불러오기</h2>
-      <p class="m" style="margin:0 0 8px">① 작성 중인 기기에서 “백업 코드 복사”를 눌러 카톡 등으로 나에게 보내세요. ② 다른 기기에서 이 페이지를 열고 아래 칸에 붙여넣은 뒤 “합치기” 또는 “전체 덮어쓰기”를 누르세요.</p>
-      <textarea id="bkt" rows="6" style="width:100%;font:12px/1.4 monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px" placeholder="여기에 백업 코드를 붙여넣기"></textarea>
-      <div class="tools" style="margin:8px 0 0">
-        <button id="bkc" type="button" class="pri">백업 코드 복사</button>
-        <button id="bkm1" type="button">합치기 (같은 항목은 덮어씀)</button>
-        <button id="bkm2" type="button">전체 덮어쓰기</button>
-        <span class="m" id="bkmsg" style="align-self:center"></span>
-      </div>
-    </div>
-  </section>
-</main>
+<details class="acc" id="accSched">
+  <summary><span class="acc-ic">📅</span><span class="acc-t">다가오는 일정</span><span class="acc-v" id="accSchedSum">0건</span><span class="acc-ar">▾</span></summary>
+  <div class="acc-b"><div id="sched"></div></div>
+</details>
+<details class="acc" id="accUp">
+  <summary><span class="acc-ic">💳</span><span class="acc-t">다가오는 결제</span><span class="acc-v" id="accUpSum">0건</span><span class="acc-ar">▾</span></summary>
+  <div class="acc-b"><div id="upcoming"></div></div>
+</details>
+<details class="acc" id="accBud">
+  <summary><span class="acc-ic">📊</span><span class="acc-t">예산 현황</span><span class="acc-v" id="accBudSum">–</span><span class="acc-ar">▾</span></summary>
+  <div class="acc-b">
+    <section class="kpis" id="kpis"></section>
+    <div class="bud2"><div id="cats"></div><div id="payers"></div></div>
+  </div>
+</details>
+<div class="card fcard" id="fcard">
+  <h2 id="ftitle" role="button" tabindex="0" aria-expanded="false">지출 추가</h2>
+  <form id="f" autocomplete="off">
+    <label>결제일(예정일)<input type="date" id="date" required></label>
+    <label>진행·이용일 (선택)<input type="date" id="udate"></label>
+    <label>분류<select id="cat"></select></label>
+    <label class="span2">항목<input id="item" placeholder="예: 웨딩홀 계약금" required></label>
+    <label>업체<input id="vendor" placeholder="업체명"></label>
+    <label>금액(원)<input id="amount" inputmode="text" placeholder="0 (할인은 -금액)" required></label>
+    <label>구분<select id="type"></select></label>
+    <label>부담<select id="side"></select></label>
+    <label>결제수단<select id="method"><option>카드</option><option>계좌이체</option><option>현금</option><option>기타</option></select></label>
+    <label>상태<select id="paid"><option value="0">결제 예정</option><option value="1">결제 완료</option></select></label>
+    <label class="span2">비고 (한 줄 요약)<input id="note" placeholder="예: 잔금 3/10까지"></label>
+    <label class="span2">링크 (견적서·계약서 등)<input id="link" placeholder="https://…"></label>
+    <label style="grid-column:1/-1">상세 메모 (계약 조건·환불 규정·옵션·담당자 등)<textarea id="detail" rows="3" placeholder="길게 적어도 돼요. 목록에서는 접혀 있다가 ‘더보기’를 누르면 펼쳐져요."></textarea></label>
+    <div class="btns"><button class="pri" type="submit" id="save">추가</button><button type="button" id="cancel" hidden>취소</button></div>
+  </form>
+</div>
+<div class="card" id="listcard">
+  <div class="tools">
+    <input id="q" placeholder="🔍 항목·업체·비고 검색">
+    <select id="fcat"></select>
+    <select id="fst"><option value="">전체 상태</option><option value="0">결제 예정</option><option value="1">결제 완료</option></select>
+    <select id="fside"></select>
+    <button id="copy" type="button">표 복사</button>
+    <button id="bk" type="button">💾 백업</button>
+  </div>
+  <div class="exlist" id="cards"></div>
+  <div class="scroll tablewrap"><table>
+    <thead><tr><th>결제일</th><th>진행·이용일</th><th>분류</th><th>항목 / 업체</th><th>구분</th><th>부담</th><th class="n">금액</th><th>수단</th><th>상태</th><th>비고</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot id="foot"></tfoot>
+  </table></div>
+</div>
+<div class="card" id="bkp" hidden>
+  <h2>백업 / 불러오기</h2>
+  <p class="m" style="margin:0 0 8px">① 작성 중인 기기에서 “백업 코드 복사”를 눌러 카톡 등으로 나에게 보내세요. ② 다른 기기에서 이 페이지를 열고 아래 칸에 붙여넣은 뒤 “합치기” 또는 “전체 덮어쓰기”를 누르세요.</p>
+  <textarea id="bkt" rows="6" style="width:100%;font:12px/1.4 monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px" placeholder="여기에 백업 코드를 붙여넣기"></textarea>
+  <div class="tools" style="margin:8px 0 0">
+    <button id="bkc" type="button" class="pri">백업 코드 복사</button>
+    <button id="bkm1" type="button">합치기 (같은 항목은 덮어씀)</button>
+    <button id="bkm2" type="button">전체 덮어쓰기</button>
+    <span class="m" id="bkmsg" style="align-self:center"></span>
+  </div>
 </div>
 </section>
 <section class="view" id="v-gift" hidden>
@@ -877,12 +1005,17 @@ function render(){
   $('#payers').innerHTML=ph;
 
   // upcoming
-  var up=expenses.filter(function(e){return !e.paid&&e.date}).sort(function(a,b){return a.date<b.date?-1:1}).slice(0,6);
-  $('#upcoming').innerHTML='<h2>다가오는 결제</h2>'+(up.length?up.map(function(e){
-    var n=dleft(e.date);return '<div class="up row"><div><b>'+esc(e.item)+'</b><div class="m">'+esc(e.date)+' · '+esc(e.cat)+'</div></div><div style="text-align:right"><b>'+won(e.amount)+'</b><div class="m '+(n<0?'over':'')+'">'+(n<0?'지연 '+(-n)+'일':n===0?'오늘':'D-'+n)+'</div></div></div>'}).join(''):'<div class="m">결제 예정 항목이 없어요</div>');
-  var sc=expenses.filter(function(e){return e.udate&&!e.udone}).sort(function(a,b){return a.udate<b.udate?-1:1}).slice(0,8);
-  $('#sched').innerHTML='<h2>다가오는 일정 <span class="m">(진행·이용일)</span></h2>'+(sc.length?sc.map(function(e){var n=dleft(e.udate);
-    return '<div class="up row"><div><b>'+esc(e.item)+'</b><div class="m">'+esc(e.udate)+' · '+esc(e.cat)+' · '+(e.paid?'<span class="good">결제 완료</span>':'<span style="color:var(--warn)">미결제</span>')+'</div></div><div style="text-align:right">'+dBadge(n)+(n<=0?'<div><button class="ic" data-id="'+e.id+'">완료로 표시</button></div>':'')+'</div></div>'}).join(''):'<div class="m">등록된 진행·이용일이 없어요</div>');
+  var upAll=expenses.filter(function(e){return !e.paid&&e.date}).sort(function(a,b){return a.date<b.date?-1:1});
+  var up=upAll.slice(0,6);
+  $('#upcoming').innerHTML=up.length?up.map(function(e){
+    var n=dleft(e.date);return '<div class="up row"><div><b>'+esc(e.item)+'</b><div class="m">'+esc(e.date)+' · '+esc(e.cat)+'</div></div><div style="text-align:right"><b>'+won(e.amount)+'</b><div class="m '+(n<0?'over':'')+'">'+(n<0?'지연 '+(-n)+'일':n===0?'오늘':'D-'+n)+'</div></div></div>'}).join('')+'<div class="up row m" style="border-top:1px solid var(--line);padding-top:8px">예정 합계 '+upAll.length+'건 · '+won(sum(upAll))+'</div>':'<div class="m" style="padding:6px 0">결제 예정 항목이 없어요</div>';
+  var scAll=expenses.filter(function(e){return e.udate&&!e.udone}).sort(function(a,b){return a.udate<b.udate?-1:1});
+  var sc=scAll.slice(0,8);
+  $('#sched').innerHTML=sc.length?sc.map(function(e){var n=dleft(e.udate);
+    return '<div class="up row"><div><b>'+esc(e.item)+'</b><div class="m">'+esc(e.udate)+' · '+esc(e.cat)+' · '+(e.paid?'<span class="good">결제 완료</span>':'<span style="color:var(--warn)">미결제</span>')+'</div></div><div style="text-align:right">'+dBadge(n)+(n<=0?'<div><button class="ic" data-id="'+e.id+'">완료로 표시</button></div>':'')+'</div></div>'}).join(''):'<div class="m" style="padding:6px 0">등록된 진행·이용일이 없어요</div>';
+  accSum('accSchedSum',scAll.length?scAll.length+'건':'0건');
+  accSum('accUpSum',upAll.length?upAll.length+'건 · '+won(sum(upAll)):'0건');
+  accSum('accBudSum',B?(pct>100?(pct.toFixed(1)+'% 사용 · 초과 '+won(-rem)):(pct.toFixed(1)+'% 사용 · 잔여 '+won(rem))):('총 예산 미입력 · 지출 '+won(tot)));
 
   // table
   var q=$('#q').value.trim().toLowerCase(),fc=$('#fcat').value,fs=$('#fst').value,fd=$('#fside').value;
@@ -896,6 +1029,7 @@ function render(){
   }).join(''):'<tr><td colspan="11" class="empty">표시할 지출이 없어요. 위에서 첫 지출을 추가해 보세요.</td></tr>';
   var lt=sum(list),lp=sum(list.filter(function(e){return e.paid}));
   $('#foot').innerHTML='<tr><td colspan="6">'+list.length+'건 합계</td><td class="n">'+won(lt)+'</td><td colspan="4" class="m">완료 '+won(lp)+' · 예정 '+won(lt-lp)+'</td></tr>';
+  $('#cards').innerHTML=list.length?list.map(exCardHtml).join('')+'<div class="exsum"><span>'+list.length+'건 합계</span><b>'+won(lt)+'</b></div><div class="exsum2">완료 '+won(lp)+' · 예정 '+won(lt-lp)+'</div>':'<div class="ckempty">표시할 지출이 없어요.<br>위 <b>지출 추가</b>로 첫 지출을 넣어 보세요.</div>';
   if(!$('#bkp').hidden)refreshCode();
   renderHome();
 }
@@ -912,9 +1046,43 @@ function detailRow(e){
   var l=/^https?:\/\//i.test(e.link||'')?'<div style="margin-top:6px">🔗 <a href="'+esc(e.link)+'" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">'+esc(e.link)+'</a></div>':(e.link?'<div class="m" style="margin-top:6px">🔗 '+esc(e.link)+'</div>':'');
   return '<tr class="dr"><td colspan="11">'+(e.detail?esc(e.detail):'<span class="m">상세 메모 없음</span>')+l+'</td></tr>';
 }
+/* ---------- 모바일 지출 카드 ---------- */
+function accSum(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
+function excBody(e){
+  var a=[];
+  if(e.vendor)a.push('<div>업체 '+esc(e.vendor)+'</div>');
+  if(e.note)a.push('<div>비고 '+esc(e.note)+'</div>');
+  if(e.type)a.push('<div>구분 '+esc(e.type)+'</div>');
+  if(e.method)a.push('<div>결제수단 '+esc(e.method)+'</div>');
+  if(e.udate)a.push('<div>진행·이용일 '+esc(e.udate)+'</div>');
+  if(e.detail)a.push('<div class="exc-note">'+esc(e.detail)+'</div>');
+  if(e.link)a.push(/^https?:\/\//i.test(e.link)?'<div><a href="'+esc(e.link)+'" target="_blank" rel="noopener noreferrer">🔗 링크 열기</a></div>':'<div>🔗 '+esc(e.link)+'</div>');
+  return a.join('')||'<div>추가 정보 없음</div>';
+}
+function exCardHtml(e){
+  var dd=String(e.date||'').slice(2).replace(/-/g,'.');
+  var udn=(e.udate&&!e.udone)?dleft(e.udate):null;
+  var ud=udn===null?'':' · <b class="'+(udn<0?'over':'warn')+'">이용 '+(udn<0?'지남':udn===0?'오늘':'D-'+udn)+'</b>';
+  var more=(e.detail||e.link||e.note||e.vendor||e.udate);
+  return '<div class="exc'+(openId[e.id]?' open':'')+'" data-id="'+e.id+'">'+
+   '<button type="button" class="exc-h" data-a="ed" data-id="'+e.id+'">'+
+    '<span class="exc-c">'+esc(e.cat)+'</span>'+
+    '<b class="exc-n">'+esc(e.item)+'</b>'+
+    '<span class="exc-a">'+won(e.amount)+'</span>'+
+   '</button>'+
+   '<div class="exc-m">'+
+    '<button type="button" class="st '+(e.paid?'p':'u')+'" data-a="tg" data-id="'+e.id+'">'+(e.paid?'결제 완료':'결제 예정')+'</button>'+
+    '<span class="exc-d">'+esc(dd)+'</span>'+
+    '<span class="exc-s">'+esc(e.side)+ud+'</span>'+
+    '<span class="exc-x">'+(more?'<button type="button" class="ic" data-a="dt" data-id="'+e.id+'">'+(openId[e.id]?'접기':'더보기')+'</button>':'')+
+    '<button type="button" class="ic d" data-a="dl" data-id="'+e.id+'">'+(pendingDel===e.id?'정말 삭제?':'삭제')+'</button></span>'+
+   '</div>'+
+   (openId[e.id]?'<div class="exc-b">'+excBody(e)+'</div>':'')+
+  '</div>';
+}
 /* ---------- events ---------- */
 var amt=$('#amount');amt.oninput=function(){var v=amt.value.trim(),neg=/^[-−]/.test(v),has=/\d/.test(v),n=num(v);amt.value=(neg?'-':'')+(has?n.toLocaleString('ko-KR'):'')};
-function resetForm(){$('#fcard').classList.remove('open');$('#f').reset();$('#date').value=today();$('#f').dataset.id='';$('#save').textContent='추가';$('#cancel').hidden=true;$('#ftitle').textContent='지출 추가'}
+function resetForm(){$('#fcard').classList.remove('open');$('#ftitle').setAttribute('aria-expanded','false');$('#f').reset();$('#date').value=today();$('#f').dataset.id='';$('#save').textContent='추가';$('#cancel').hidden=true;$('#ftitle').textContent='지출 추가'}
 $('#cancel').onclick=resetForm;
 $('#f').onsubmit=function(ev){
   ev.preventDefault();
@@ -923,7 +1091,9 @@ $('#f').onsubmit=function(ev){
   resetForm();
 };
 ['q','fcat','fst','fside'].forEach(function(i){$('#'+i).oninput=render});
-$('#rows').onclick=function(ev){
+$('#rows').onclick=exRowClick;
+$('#cards').onclick=exRowClick;
+function exRowClick(ev){
   var b=ev.target.closest('button');if(!b)return;
   var id=b.dataset.id,e=expenses.find(function(x){return x.id===id});if(!e)return;
   if(b.dataset.a==='dt'){openId[id]=!openId[id];render()}
@@ -931,11 +1101,11 @@ $('#rows').onclick=function(ev){
   else if(b.dataset.a==='ud'){e.udone=!e.udone;saveExp(e)}
   else if(b.dataset.a==='ed'){
     $('#f').dataset.id=id;$('#date').value=e.date;$('#cat').value=e.cat;$('#item').value=e.item;$('#vendor').value=e.vendor||'';amt.value=e.amount.toLocaleString('ko-KR');$('#type').value=e.type;$('#side').value=e.side;$('#method').value=e.method;$('#paid').value=e.paid?'1':'0';$('#note').value=e.note||'';$('#link').value=e.link||'';$('#detail').value=e.detail||'';$('#udate').value=e.udate||'';
-    $('#fcard').classList.add('open');$('#save').textContent='수정 저장';$('#cancel').hidden=false;$('#ftitle').textContent='지출 수정';$('#f').scrollIntoView({behavior:'smooth',block:'center'});
+    $('#fcard').classList.add('open');$('#ftitle').setAttribute('aria-expanded','true');$('#save').textContent='수정 저장';$('#cancel').hidden=false;$('#ftitle').textContent='지출 수정';$('#f').scrollIntoView({behavior:'smooth',block:'center'});
   }else if(b.dataset.a==='dl'){
     if(pendingDel===id){pendingDel=null;delExp(id)}else{pendingDel=id;render();setTimeout(function(){if(pendingDel===id){pendingDel=null;render()}},3000)}
   }
-};
+}
 $('#copy').onclick=function(){
   var rows=[['결제일','분류','항목','업체','구분','부담','금액','수단','상태','비고','상세 메모','링크','진행·이용일']].concat(expenses.slice().sort(function(a,b){return a.date<b.date?-1:1}).map(function(e){return [e.date,e.cat,e.item,e.vendor,e.type,e.side,e.amount,e.method,e.paid?'결제 완료':'결제 예정',e.note,e.detail,e.link,e.udate||'']}));
   var t=rows.map(function(r){return r.map(function(c){return String(c==null?'':c).replace(/[\t\n]/g,' ')}).join('\t')}).join('\n');
@@ -947,7 +1117,19 @@ $('#sched').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;
 $('#tabs').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;setTab(b.dataset.t)};
 $('#topnav').onclick=function(ev){var b=ev.target.closest('button');if(!b)return;setTab(b.dataset.t)};
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-go]');if(b)setTab(b.dataset.go)});
-$('#ftitle').onclick=function(){if(window.innerWidth<=760)$('#fcard').classList.toggle('open')};
+/* 아코디언 제목 안의 바로가기(›)는 펼치지 않고 이동만 */
+document.addEventListener('click',function(ev){
+  var g=ev.target.closest?ev.target.closest('[data-go]'):null;
+  if(g&&g.closest('summary')){ev.preventDefault();ev.stopPropagation();setTab(g.dataset.go)}
+},true);
+$('#ftitle').onclick=function(){
+  if(window.innerWidth>760)return;
+  var c=$('#fcard');
+  if(c.classList.contains('open')){c.classList.remove('open');this.setAttribute('aria-expanded','false');return}
+  if($('#f').dataset.id)resetForm();
+  c.classList.add('open');this.setAttribute('aria-expanded','true');
+};
+$('#ftitle').onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();this.click()}};
 /* ---------- backup / import ---------- */
 function bkMsg(t){$('#bkmsg').textContent=t}
 var codeCache='';
@@ -2364,12 +2546,10 @@ function renderHome(){
  var GT=giftTotals(gifts),net=tot-GT.total;
  var ck=checklist||[],ckt=ck.length,ckd=0;ck.forEach(function(it){if(it.status==='done')ckd++});
  var kp='';
- kp+='<div class="k main"><div class="l">실부담금 <span class="m">(지출−축의금)</span></div><div class="v">'+won(net)+'</div></div>';
- kp+='<div class="k"><div class="l">총 지출(예정 포함)</div><div class="v">'+won(tot)+'</div></div>';
- kp+='<div class="k"><div class="l">결제 완료</div><div class="v good">'+won(paid)+'</div></div>';
- kp+='<div class="k"><div class="l">총 예산</div><div class="v">'+(B?won(B):'미입력')+'</div></div>';
- kp+='<div class="k"><div class="l">남은 예산</div><div class="v '+(B&&rem<0?'over':'')+'">'+(B?won(rem):'–')+'</div></div>';
- kp+='<div class="k"><div class="l">체크리스트 완료</div><div class="v">'+(ckt?Math.round(ckd/ckt*100):0)+'% <span class="m">('+ckd+'/'+ckt+')</span></div></div>';
+ kp+='<div class="k main"><div class="l">실부담금</div><div class="v">'+won(net)+'</div><div class="c">지출 − 축의금</div></div>';
+ kp+='<div class="k"><div class="l">총 지출</div><div class="v">'+won(tot)+'</div><div class="c">결제 완료 '+won(paid)+'</div></div>';
+ kp+='<div class="k"><div class="l">총 축의금</div><div class="v good">'+won(GT.total)+'</div><div class="c">'+GT.n+'건</div></div>';
+ kp+='<div class="k"><div class="l">남은 예산</div><div class="v '+(B&&rem<0?'over':'')+'">'+(B?won(rem):'–')+'</div><div class="c">'+(B?'예산 '+won(B)+' 중 '+Math.round(tot/B*100)+'%':'예산 미입력')+'</div></div>';
  document.getElementById('hKpi').innerHTML=kp;
  var hc='<div class="ckbar" style="margin:0 0 10px"><i class="d" style="width:'+(ckt?ckd/ckt*100:0)+'%"></i></div>';
  CK_STAGES.forEach(function(s){
@@ -2394,6 +2574,11 @@ function renderHome(){
  document.getElementById('hDue').innerHTML=du.length?du.map(function(it){var n=dleft(it.due);return '<div class="hrow"><span>'+esc(it.title)+'</span><span class="m '+(n<0?'over':'')+'">'+(n<0?(-n)+'일 지남':n===0?'오늘':'D-'+n)+'</span></div>'}).join(''):'<div class="m">예정된 항목이 없어요.</div>';
  var M=manual||mnlDefault();
  document.getElementById('hMnl').innerHTML='<div class="hrow"><span>예식일시</span><span>'+esc((M.date||'')+' '+(M.time||''))+'</span></div><div class="hrow"><span>축의대 도착</span><span>'+esc(M.arrive||'미입력')+'</span></div><div class="hrow"><span>최종 인계자</span><span>'+esc(M.owner||'미입력')+'</span></div>';
+ accSum('hPaySum', bal.length?bal.length+'건 · '+won(balSum):'없음');
+ accSum('hGiftSum', won(GT.total)+' · '+GT.n+'건');
+ accSum('hChkSum', (ckt?Math.round(ckd/ckt*100):0)+'% '+ckd+'/'+ckt);
+ accSum('hDueSum', (function(){var soon=dfu.filter(function(it){return dleft(it.due)<=30}).length+dpa.length;return soon?soon+'건'+(dpa.length?' · 지남 '+dpa.length:''):'없음'})());
+ accSum('hMnlSum', M.owner?('인계자 '+M.owner):'인계자 미입력');
 }
 function setTab(t){
  var ids={home:'v-home',cost:'v-cost',gift:'v-gift',chk:'v-chk',groom:'v-groom',mnl:'v-mnl',ebook:'v-ebook'};
